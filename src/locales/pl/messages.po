@@ -96,7 +96,7 @@ msgstr "Dokument zawierający projekt ustawy."
 msgid "Druk"
 msgstr "Druk"
 
-#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:32
+#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:33
 #: src/components/shared/BillStageProgress/BillStageProgress.tsx:27
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Etap {currentStep} z {totalSteps}"
@@ -471,6 +471,10 @@ msgstr "Wnioskodawca uzasadnia projekt, posłowie zadają pytania i dyskutują o
 #: src/components/bills/AuthorshipType/AuthorshipType.tsx:54
 msgid "Wnioskodawca:"
 msgstr "Wnioskodawca:"
+
+#: src/components/shared/Back/Back.tsx:44
+msgid "Wróć"
+msgstr "Wróć"
 
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:44
