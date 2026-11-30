@@ -470,7 +470,7 @@ msgstr "The sponsor justifies the bill, and MPs ask questions and debate its pri
 
 #: src/components/bills/AuthorshipType/AuthorshipType.tsx:54
 msgid "Wnioskodawca:"
-msgstr ""
+msgstr "Sponsor:"
 
 #: src/components/shared/Back/Back.tsx:44
 msgid "Wróć"
