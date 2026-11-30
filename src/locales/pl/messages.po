@@ -96,7 +96,7 @@ msgstr "Dokument zawierający projekt ustawy."
 msgid "Druk"
 msgstr "Druk"
 
-#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:32
+#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:33
 #: src/components/shared/BillStageProgress/BillStageProgress.tsx:27
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Etap {currentStep} z {totalSteps}"
@@ -467,6 +467,10 @@ msgstr "wnioskodawca może wycofać projekt, także na posiedzeniu komisji"
 #: src/constants/education.ts:75
 msgid "Wnioskodawca uzasadnia projekt, posłowie zadają pytania i dyskutują o jego zasadach. O poszczególnych przepisach Sejm rozstrzyga później."
 msgstr "Wnioskodawca uzasadnia projekt, posłowie zadają pytania i dyskutują o jego zasadach. O poszczególnych przepisach Sejm rozstrzyga później."
+
+#: src/components/bills/AuthorshipType/AuthorshipType.tsx:54
+msgid "Wnioskodawca:"
+msgstr "Wnioskodawca:"
 
 #: src/components/shared/Back/Back.tsx:44
 msgid "Wróć"

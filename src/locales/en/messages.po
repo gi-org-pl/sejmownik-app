@@ -96,7 +96,7 @@ msgstr "A document containing a bill draft."
 msgid "Druk"
 msgstr "Print"
 
-#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:32
+#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:33
 #: src/components/shared/BillStageProgress/BillStageProgress.tsx:27
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Stage {currentStep} of {totalSteps}"
@@ -467,6 +467,10 @@ msgstr "the sponsor can withdraw the bill, including at a committee meeting"
 #: src/constants/education.ts:75
 msgid "Wnioskodawca uzasadnia projekt, posłowie zadają pytania i dyskutują o jego zasadach. O poszczególnych przepisach Sejm rozstrzyga później."
 msgstr "The sponsor justifies the bill, and MPs ask questions and debate its principles. The Sejm decides on individual provisions later."
+
+#: src/components/bills/AuthorshipType/AuthorshipType.tsx:54
+msgid "Wnioskodawca:"
+msgstr "Sponsor:"
 
 #: src/components/shared/Back/Back.tsx:44
 msgid "Wróć"
