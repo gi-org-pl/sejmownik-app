@@ -96,7 +96,7 @@ msgstr "A document containing a bill draft."
 msgid "Druk"
 msgstr "Print"
 
-#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:32
+#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:33
 #: src/components/shared/BillStageProgress/BillStageProgress.tsx:27
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Stage {currentStep} of {totalSteps}"
@@ -497,6 +497,10 @@ msgstr "a simple majority is enough: more votes “for” than “against”"
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:30
 msgid "vote-badge.yes"
 msgstr "Yes"
+
+#: src/components/shared/VoteAxis/VoteAxis.tsx:62
+msgid "Za: {forText}, Przeciw: {againstText}"
+msgstr "For: {forText}, Against: {againstText}"
 
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"

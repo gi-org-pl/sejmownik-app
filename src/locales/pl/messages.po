@@ -96,7 +96,7 @@ msgstr "Dokument zawierający projekt ustawy."
 msgid "Druk"
 msgstr "Druk"
 
-#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:32
+#: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:33
 #: src/components/shared/BillStageProgress/BillStageProgress.tsx:27
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Etap {currentStep} z {totalSteps}"
@@ -497,6 +497,10 @@ msgstr "wystarcza zwykła większość: więcej głosów „za” niż „przeci
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:30
 msgid "vote-badge.yes"
 msgstr "Za"
+
+#: src/components/shared/VoteAxis/VoteAxis.tsx:62
+msgid "Za: {forText}, Przeciw: {againstText}"
+msgstr "Za: {forText}, Przeciw: {againstText}"
 
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"
