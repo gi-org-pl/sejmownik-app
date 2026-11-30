@@ -1,6 +1,6 @@
 import { twMerge } from "tailwind-merge";
+import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
 import {
-  formatPillTabCount,
   PILL_TAB_BASE_CLASS_NAME,
   PILL_TAB_COUNT_CLASS_NAMES,
   PILL_TAB_HOVER_CLASS_NAMES,
@@ -39,7 +39,7 @@ export const PillTab = ({
       {count !== undefined ? " " : null}
       {count !== undefined ? (
         <span className={PILL_TAB_COUNT_CLASS_NAMES[variant]}>
-          {formatPillTabCount(count)}
+          {formatGroupedNumber(count)}
         </span>
       ) : null}
     </>

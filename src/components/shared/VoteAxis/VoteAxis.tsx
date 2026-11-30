@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import voteCheckIcon from "@/assets/vectors/vote-check.svg";
 import voteCrossIcon from "@/assets/vectors/vote-cross.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
   getAxisShares,
@@ -23,9 +24,6 @@ export const VOTE_AXIS_TEST_IDS = {
   againstMarker: "vote-axis-against-marker",
   track: "vote-axis-track",
 } as const;
-
-const formatCount = (count: number): string =>
-  String(count).replaceAll(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 const NUMBER_CLASS = "text-xs leading-3.5 font-bold whitespace-nowrap";
 
@@ -57,8 +55,8 @@ export const VoteAxis = ({
   const forVotes = toValidCount(forCount);
   const againstVotes = toValidCount(againstCount);
   const { forShare, againstShare } = getAxisShares(forCount, againstCount);
-  const forText = formatCount(forVotes);
-  const againstText = formatCount(againstVotes);
+  const forText = formatGroupedNumber(forVotes);
+  const againstText = formatGroupedNumber(againstVotes);
   const summary = t`Za: ${forText}, Przeciw: ${againstText}`;
   const label = ariaLabel ? `${ariaLabel}. ${summary}` : summary;
 
