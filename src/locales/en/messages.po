@@ -502,6 +502,10 @@ msgstr "a simple majority is enough: more votes “for” than “against”"
 msgid "vote-badge.yes"
 msgstr "Yes"
 
+#: src/components/shared/VoteAxis/VoteAxis.tsx:62
+msgid "Za: {forText}, Przeciw: {againstText}"
+msgstr "For: {forText}, Against: {againstText}"
+
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"
 msgstr "Before the second reading ends"

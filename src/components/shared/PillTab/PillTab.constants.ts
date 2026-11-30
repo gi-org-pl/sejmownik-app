@@ -24,12 +24,3 @@ export const PILL_TAB_COUNT_CLASS_NAMES: Record<PillTabVariant, string> = {
   inactive: "font-normal text-gi-gray",
   white: "font-normal text-gi-gray",
 };
-
-const THOUSANDS_PATTERN = /\B(?=(\d{3})+(?!\d))/g;
-const INTEGER_PART_PATTERN = /^-?\d+/;
-const NON_BREAKING_SPACE = " ";
-
-export const formatPillTabCount = (count: number): string =>
-  String(count).replace(INTEGER_PART_PATTERN, (integerPart) =>
-    integerPart.replace(THOUSANDS_PATTERN, NON_BREAKING_SPACE),
-  );
