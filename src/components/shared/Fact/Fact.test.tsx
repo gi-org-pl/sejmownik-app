@@ -119,9 +119,7 @@ describe("<Fact />", () => {
     it("omits the band when typicalRange is missing", () => {
       renderFact(position({ typicalRange: undefined } as Partial<FactProps>));
 
-      expect(
-        screen.queryByTestId("position-bar-band"),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByTestId("position-bar-band")).not.toBeInTheDocument();
       expect(screen.getByTestId("position-bar-marker")).toBeInTheDocument();
       expect(screen.getByTestId("position-bar-median")).toBeInTheDocument();
     });
@@ -160,16 +158,11 @@ describe("<Fact />", () => {
       [80, "powyżej mediany"],
       [20, "poniżej mediany"],
       [50, "na poziomie mediany"],
-    ])(
-      "describes position %i relative to the median in text",
-      (markerPosition, text) => {
-        renderFact(
-          position({ position: markerPosition } as Partial<FactProps>),
-        );
+    ])("describes position %i relative to the median in text", (markerPosition, text) => {
+      renderFact(position({ position: markerPosition } as Partial<FactProps>));
 
-        expect(screen.getByText(text)).toHaveClass("sr-only");
-      },
-    );
+      expect(screen.getByText(text)).toHaveClass("sr-only");
+    });
   });
 
   describe("given size", () => {

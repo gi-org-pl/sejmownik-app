@@ -60,26 +60,21 @@ describe("<PositionBar />", () => {
     it("renders no band but keeps the marker and the tick", () => {
       render(<PositionBar position={40} medianPosition={50} />);
 
-      expect(
-        screen.queryByTestId("position-bar-band"),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByTestId("position-bar-band")).not.toBeInTheDocument();
       expect(screen.getByTestId("position-bar-marker")).toBeInTheDocument();
       expect(screen.getByTestId("position-bar-median")).toBeInTheDocument();
     });
   });
 
   describe("given a position at the start or at the end", () => {
-    it.each([0, 100])(
-      "keeps the marker inside the scale at %i",
-      (position) => {
-        render(<PositionBar position={position} medianPosition={50} />);
+    it.each([0, 100])("keeps the marker inside the scale at %i", (position) => {
+      render(<PositionBar position={position} medianPosition={50} />);
 
-        const marker = screen.getByTestId("position-bar-marker");
+      const marker = screen.getByTestId("position-bar-marker");
 
-        expect(marker).toHaveStyle({ left: `${position}%` });
-        expect(marker.parentElement).toHaveClass("inset-x-2");
-      },
-    );
+      expect(marker).toHaveStyle({ left: `${position}%` });
+      expect(marker.parentElement).toHaveClass("inset-x-2");
+    });
   });
 
   describe("given a size", () => {
@@ -102,9 +97,7 @@ describe("<PositionBar />", () => {
 
       expect(screen.getByTestId("position-bar-band")).toHaveClass("h-3");
       expect(screen.getByTestId("position-bar-median")).toHaveClass("h-7");
-      expect(screen.getByTestId("position-bar-marker")).toHaveClass(
-        "size-5.5",
-      );
+      expect(screen.getByTestId("position-bar-marker")).toHaveClass("size-5.5");
     });
   });
 });

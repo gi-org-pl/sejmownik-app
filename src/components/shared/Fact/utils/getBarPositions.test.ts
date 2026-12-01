@@ -38,9 +38,9 @@ describe("getBarPositions()", () => {
   });
 
   it("keeps the marker inside the scale at 0 and 100", () => {
-    expect(
-      getBarPositions({ position: 0, medianPosition: 50 }).position,
-    ).toBe(0);
+    expect(getBarPositions({ position: 0, medianPosition: 50 }).position).toBe(
+      0,
+    );
     expect(
       getBarPositions({ position: 100, medianPosition: 50 }).position,
     ).toBe(100);
@@ -60,10 +60,7 @@ describe("getMedianRelation()", () => {
     [80, 50, "above"],
     [20, 50, "below"],
     [50, 50, "at"],
-  ] as const)(
-    "returns the relation of %i to the median %i",
-    (position, median, expected) => {
-      expect(getMedianRelation(position, median)).toBe(expected);
-    },
-  );
+  ] as const)("returns the relation of %i to the median %i", (position, median, expected) => {
+    expect(getMedianRelation(position, median)).toBe(expected);
+  });
 });
