@@ -127,7 +127,15 @@ export const Fact = (props: FactProps) => {
       layout={layout}
       label={label}
       stackedGap=""
-      value={value !== null ? i18n.number(value) : <Trans>brak danych</Trans>}
+      value={
+        value === null ? (
+          <Trans>brak danych</Trans>
+        ) : typeof value === "number" ? (
+          i18n.number(value)
+        ) : (
+          value
+        )
+      }
       note={
         relation ? (
           <span className="sr-only">{relationLabels[relation]}</span>

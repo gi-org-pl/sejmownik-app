@@ -116,6 +116,12 @@ describe("<Fact />", () => {
       expect(screen.getByTestId("position-bar-band")).toBeInTheDocument();
     });
 
+    it("renders a text value as given", () => {
+      renderFact(position({ value: "117 zł" } as Partial<FactProps>));
+
+      expect(screen.getByText("117 zł")).toBeInTheDocument();
+    });
+
     it("omits the band when typicalRange is missing", () => {
       renderFact(position({ typicalRange: undefined } as Partial<FactProps>));
 

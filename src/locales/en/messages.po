@@ -55,9 +55,10 @@ msgid "vote-badge.null"
 msgstr "no data"
 
 #: src/components/shared/Fact/Fact.tsx:91
-#: src/components/shared/Fact/Fact.tsx:130
+#: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
+#: src/components/shared/Stat/Stat.tsx:16
 msgid "brak danych"
 msgstr "no data"
 
@@ -309,6 +310,10 @@ msgstr "MPs of constituency no. {constituencyNumber}"
 #: src/components/shared/Fact/Fact.tsx:116
 msgid "powyżej mediany"
 msgstr "above the median"
+
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+msgid "poziom {current} z {total}"
+msgstr "level {current} of {total}"
 
 #: src/constants/education.ts:62
 #: src/constants/education.ts:210
