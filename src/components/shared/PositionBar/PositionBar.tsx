@@ -7,6 +7,7 @@ type SizeClassNames = {
   inset: string;
   tick: string;
   marker: string;
+  markerBorder: string;
 };
 
 const SIZE_CLASS_NAMES: Record<PositionBarSize, SizeClassNames> = {
@@ -17,6 +18,7 @@ const SIZE_CLASS_NAMES: Record<PositionBarSize, SizeClassNames> = {
     inset: "inset-x-2",
     tick: "h-5",
     marker: "top-0.5 size-4",
+    markerBorder: "border-2",
   },
   big: {
     wrapper: "",
@@ -25,6 +27,7 @@ const SIZE_CLASS_NAMES: Record<PositionBarSize, SizeClassNames> = {
     inset: "inset-x-2.75",
     tick: "h-7",
     marker: "top-[3px] size-5.5",
+    markerBorder: "border-3",
   },
 };
 
@@ -55,13 +58,13 @@ export const PositionBar = ({
           ) : null}
           <div
             data-testid="position-bar-median"
-            className={`absolute top-0 w-0.5 -translate-x-1/2 bg-gi-primary ${classNames.tick}`}
+            className={`absolute top-0 w-[2px] -translate-x-1/2 bg-gi-primary ${classNames.tick}`}
             style={{ left: `${medianPosition}%` }}
           />
           {position !== null ? (
             <div
               data-testid="position-bar-marker"
-              className={`absolute -translate-x-1/2 rounded-full border-2 border-white bg-gi-primary ${classNames.marker}`}
+              className={`absolute -translate-x-1/2 rounded-full border-white bg-gi-primary ${classNames.markerBorder} ${classNames.marker}`}
               style={{ left: `${position}%` }}
             />
           ) : null}

@@ -85,6 +85,13 @@ describe("<PositionBar />", () => {
       expect(screen.getByTestId("position-bar-marker")).toHaveClass("size-4");
     });
 
+    it("draws a 2px tick and a 2px marker border in the normal bar", () => {
+      render(<PositionBar position={40} medianPosition={50} />);
+
+      expect(screen.getByTestId("position-bar-median")).toHaveClass("w-[2px]");
+      expect(screen.getByTestId("position-bar-marker")).toHaveClass("border-2");
+    });
+
     it("renders the big bar when size is big", () => {
       render(
         <PositionBar
@@ -98,6 +105,13 @@ describe("<PositionBar />", () => {
       expect(screen.getByTestId("position-bar-band")).toHaveClass("h-3");
       expect(screen.getByTestId("position-bar-median")).toHaveClass("h-7");
       expect(screen.getByTestId("position-bar-marker")).toHaveClass("size-5.5");
+    });
+
+    it("draws a 2px tick and a 3px marker border in the big bar", () => {
+      render(<PositionBar position={40} medianPosition={50} size="big" />);
+
+      expect(screen.getByTestId("position-bar-median")).toHaveClass("w-[2px]");
+      expect(screen.getByTestId("position-bar-marker")).toHaveClass("border-3");
     });
   });
 });
