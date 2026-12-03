@@ -58,6 +58,7 @@ msgstr "brak danych"
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
+#: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:16
 msgid "brak danych"
 msgstr "brak danych"
