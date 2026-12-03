@@ -503,7 +503,7 @@ msgstr "a simple majority is enough: more votes “for” than “against”"
 msgid "vote-badge.yes"
 msgstr "Yes"
 
-#: src/components/shared/VoteAxis/VoteAxis.tsx:62
+#: src/components/shared/VoteAxis/VoteAxis.tsx:60
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
