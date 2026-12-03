@@ -54,8 +54,11 @@ msgstr "without a 3/5 majority the act fails"
 msgid "vote-badge.null"
 msgstr "no data"
 
+#: src/components/shared/Fact/Fact.tsx:91
+#: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
+#: src/components/shared/Stat/Stat.tsx:16
 msgid "brak danych"
 msgstr "no data"
 
@@ -207,6 +210,10 @@ msgstr "at a sitting of the Sejm for bills amending the Constitution, budget, ta
 msgid "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek Sejmu"
 msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bill there"
 
+#: src/components/shared/Fact/Fact.tsx:118
+msgid "na poziomie mediany"
+msgstr "at the median"
+
 #: src/pages/poslowie.tsx:79
 msgid "Nazwisko A–Ż"
 msgstr "Surname A–Z"
@@ -280,6 +287,10 @@ msgstr "the signed act is published in the Journal of Laws"
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 
+#: src/components/shared/Fact/Fact.tsx:117
+msgid "poniżej mediany"
+msgstr "below the median"
+
 #: src/constants/education.ts:198
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
@@ -295,6 +306,14 @@ msgstr "MPs of the Sejm, term {term}. Find your constituency by town or an MP by
 #: src/pages/poslowie.tsx:106
 msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "MPs of constituency no. {constituencyNumber}"
+
+#: src/components/shared/Fact/Fact.tsx:116
+msgid "powyżej mediany"
+msgstr "above the median"
+
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+msgid "poziom {current} z {total}"
+msgstr "level {current} of {total}"
 
 #: src/constants/education.ts:62
 #: src/constants/education.ts:210
@@ -502,7 +521,7 @@ msgstr "a simple majority is enough: more votes “for” than “against”"
 msgid "vote-badge.yes"
 msgstr "Yes"
 
-#: src/components/shared/VoteAxis/VoteAxis.tsx:62
+#: src/components/shared/VoteAxis/VoteAxis.tsx:60
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
