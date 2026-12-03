@@ -54,9 +54,12 @@ msgstr "bez większości 3/5 ustawa nie dochodzi do skutku"
 msgid "vote-badge.null"
 msgstr "brak danych"
 
+#: src/components/shared/Fact/Fact.tsx:91
+#: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
 #: src/components/shared/SplitBar/SplitBar.tsx:95
+#: src/components/shared/Stat/Stat.tsx:16
 msgid "brak danych"
 msgstr "brak danych"
 
@@ -208,6 +211,10 @@ msgstr "na posiedzeniu Sejmu przy projektach zmiany Konstytucji, budżetowych, p
 msgid "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek Sejmu"
 msgstr "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek Sejmu"
 
+#: src/components/shared/Fact/Fact.tsx:118
+msgid "na poziomie mediany"
+msgstr "na poziomie mediany"
+
 #: src/pages/poslowie.tsx:79
 msgid "Nazwisko A–Ż"
 msgstr "Nazwisko A–Ż"
@@ -281,6 +288,10 @@ msgstr "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Pokaż wszystkich ({totalCount})"
 
+#: src/components/shared/Fact/Fact.tsx:117
+msgid "poniżej mediany"
+msgstr "poniżej mediany"
+
 #: src/constants/education.ts:198
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
@@ -296,6 +307,14 @@ msgstr "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości a
 #: src/pages/poslowie.tsx:106
 msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "Posłowie okręgu nr {constituencyNumber}"
+
+#: src/components/shared/Fact/Fact.tsx:116
+msgid "powyżej mediany"
+msgstr "powyżej mediany"
+
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+msgid "poziom {current} z {total}"
+msgstr "poziom {current} z {total}"
 
 #: src/constants/education.ts:62
 #: src/constants/education.ts:210
