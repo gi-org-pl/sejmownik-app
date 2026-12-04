@@ -102,9 +102,7 @@ export const normalizePoints = (points: TimeChartPoint[]): NormalizedPoints => {
     );
   }
 
-  const isIncomplete = [gaps, duplicates, malformed, invalidValues].some(
-    (found) => found.length > 0,
-  );
+  const isIncomplete = gaps.length > 0 || invalidValues.length > 0;
 
   return { months, rows: [...rows, ...malformed], problems, isIncomplete };
 };

@@ -310,6 +310,23 @@ describe("<TimeChart />", () => {
     });
   });
 
+  describe("given repeated or malformed rows beside valid months", () => {
+    it.each([
+      [2, "Okres: styczeń 2024. Łącznie: 2. Najwięcej: styczeń 2024 (2)."],
+      [0, "Okres: styczeń 2024. Wartość w każdym miesiącu: 0."],
+    ])("does not say that data is missing", (value, description) => {
+      renderTimeChart({
+        points: [
+          { month: "2024-01", value },
+          { month: "2024-01", value: 5 },
+          { month: "2024-13", value: 4 },
+        ],
+      });
+
+      expect(screen.getByRole("img")).toHaveAccessibleDescription(description);
+    });
+  });
+
   describe("given a blank aria-label", () => {
     it("uses the default name", () => {
       renderTimeChart({ points: TERM, "aria-label": "  " });

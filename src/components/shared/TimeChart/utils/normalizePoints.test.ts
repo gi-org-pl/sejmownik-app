@@ -105,7 +105,7 @@ describe("normalizePoints()", () => {
         "repeated months, only the first is drawn (2024-01)",
         "malformed months not drawn (2024-13)",
       ]);
-      expect(isIncomplete).toBe(true);
+      expect(isIncomplete).toBe(false);
     });
   });
 
