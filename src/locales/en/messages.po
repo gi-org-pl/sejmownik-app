@@ -281,7 +281,6 @@ msgstr "Constituency no. {number} · {name}"
 msgid "Okres: {period}."
 msgstr "Period: {period}."
 
-#: src/components/shared/TimeChart/TimeChart.tsx:47
 #: src/components/shared/TimeChart/TimeChart.tsx:48
 msgid "Okres: {period}. Łącznie: {total}. Najwięcej: {peakMonth} ({peakValue})."
 msgstr "Period: {period}. Total: {total}. Highest: {peakMonth} ({peakValue})."
@@ -559,6 +558,10 @@ msgstr "Yes"
 #: src/components/shared/VoteAxis/VoteAxis.tsx:60
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
+
+#: src/components/mps/MpTabs/MpTabs.tsx:57
+msgid "Zakładki profilu posła"
+msgstr "MP profile tabs"
 
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"
