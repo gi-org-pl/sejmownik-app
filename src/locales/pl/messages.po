@@ -281,7 +281,6 @@ msgstr "Okręg nr {number} · {name}"
 msgid "Okres: {period}."
 msgstr "Okres: {period}."
 
-#: src/components/shared/TimeChart/TimeChart.tsx:47
 #: src/components/shared/TimeChart/TimeChart.tsx:48
 msgid "Okres: {period}. Łącznie: {total}. Najwięcej: {peakMonth} ({peakValue})."
 msgstr "Okres: {period}. Łącznie: {total}. Najwięcej: {peakMonth} ({peakValue})."
@@ -559,6 +558,10 @@ msgstr "Za"
 #: src/components/shared/VoteAxis/VoteAxis.tsx:60
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "Za: {forText}, Przeciw: {againstText}"
+
+#: src/components/mps/MpTabs/MpTabs.tsx:57
+msgid "Zakładki profilu posła"
+msgstr "Zakładki profilu posła"
 
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"
