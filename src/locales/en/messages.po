@@ -55,11 +55,7 @@ msgid "vote-badge.null"
 msgstr "no data"
 
 #: src/components/shared/Fact/Fact.tsx:91
- feature/fact-63
-#: src/components/shared/Fact/Fact.tsx:130
-
 #: src/components/shared/Fact/Fact.tsx:132
- main
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
 #: src/components/shared/SplitBar/SplitBar.tsx:95
@@ -341,13 +337,10 @@ msgstr "MPs of constituency no. {constituencyNumber}"
 msgid "powyżej mediany"
 msgstr "above the median"
 
- feature/fact-63
-
 #: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
 msgid "poziom {current} z {total}"
 msgstr "level {current} of {total}"
 
-  main
 #: src/constants/education.ts:62
 #: src/constants/education.ts:210
 msgid "Prezydent"
