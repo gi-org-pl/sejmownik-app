@@ -55,11 +55,22 @@ msgid "vote-badge.null"
 msgstr "brak danych"
 
 #: src/components/shared/Fact/Fact.tsx:91
+ feature/fact-63
 #: src/components/shared/Fact/Fact.tsx:130
+
+#: src/components/shared/Fact/Fact.tsx:132
+ main
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
+#: src/components/shared/SplitBar/SplitBar.tsx:95
+#: src/components/shared/Stat/Stat.tsx:16
+#: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "brak danych"
+
+#: src/components/shared/TimeChart/TimeChart.tsx:68
+msgid "Brak danych do wykresu"
+msgstr "Brak danych do wykresu"
 
 #: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:18
 msgid "Brak danych o kadencji"
@@ -77,6 +88,10 @@ msgstr "Brak danych o posłach"
 #: src/components/mps/MpCard/MpCardHeader/MpCardHeader.tsx:28
 msgid "Brak klubu"
 msgstr "Brak klubu"
+
+#: src/components/shared/TimeChart/TimeChart.tsx:37
+msgid "Brak poprawnych danych dla części miesięcy."
+msgstr "Brak poprawnych danych dla części miesięcy."
 
 #: src/constants/education.ts:66
 msgid "co najmniej 100 000 obywateli mających prawo wybierania do Sejmu"
@@ -201,6 +216,10 @@ msgstr "Marszałek Sejmu przekazuje uchwaloną ustawę Marszałkowi Senatu. Sena
 msgid "mediana: {formattedMedian}"
 msgstr "mediana: {formattedMedian}"
 
+#: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:21
+msgid "Miesiąc"
+msgstr "Miesiąc"
+
 #: src/constants/education.ts:87
 msgid "na posiedzeniu Sejmu przy projektach zmiany Konstytucji, budżetowych, podatkowych, wyborczych, ustrojowych i przy kodeksach"
 msgstr "na posiedzeniu Sejmu przy projektach zmiany Konstytucji, budżetowych, podatkowych, wyborczych, ustrojowych i przy kodeksach"
@@ -262,6 +281,18 @@ msgstr "Ogłoszenie"
 msgid "Okręg nr {number} · {name}"
 msgstr "Okręg nr {number} · {name}"
 
+#: src/components/shared/TimeChart/TimeChart.tsx:41
+msgid "Okres: {period}."
+msgstr "Okres: {period}."
+
+#: src/components/shared/TimeChart/TimeChart.tsx:48
+msgid "Okres: {period}. Łącznie: {total}. Najwięcej: {peakMonth} ({peakValue})."
+msgstr "Okres: {period}. Łącznie: {total}. Najwięcej: {peakMonth} ({peakValue})."
+
+#: src/components/shared/TimeChart/TimeChart.tsx:42
+msgid "Okres: {period}. Wartość w każdym miesiącu: 0."
+msgstr "Okres: {period}. Wartość w każdym miesiącu: 0."
+
 #: src/constants/education.ts:23
 msgid "Omówienie projektu ustawy w Sejmie."
 msgstr "Omówienie projektu ustawy w Sejmie."
@@ -310,6 +341,13 @@ msgstr "Posłowie okręgu nr {constituencyNumber}"
 msgid "powyżej mediany"
 msgstr "powyżej mediany"
 
+ feature/fact-63
+
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+msgid "poziom {current} z {total}"
+msgstr "poziom {current} z {total}"
+
+ main
 #: src/constants/education.ts:62
 #: src/constants/education.ts:210
 msgid "Prezydent"
@@ -454,6 +492,10 @@ msgstr "w sali musi być co najmniej połowa ustawowej liczby posłów, czyli 23
 msgid "W trybie pilnym Senat ma 14 dni, a Prezydent 7 dni na podpis. Tryb ten nie obejmuje projektów podatkowych, wyborczych, ustrojowych i kodeksów."
 msgstr "W trybie pilnym Senat ma 14 dni, a Prezydent 7 dni na podpis. Tryb ten nie obejmuje projektów podatkowych, wyborczych, ustrojowych i kodeksów."
 
+#: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:24
+msgid "Wartość"
+msgstr "Wartość"
+
 #: src/constants/education.ts:277
 msgid "wchodzi w życie w terminie w niej wskazanym"
 msgstr "wchodzi w życie w terminie w niej wskazanym"
@@ -499,6 +541,10 @@ msgstr "Wstrzymał się"
 msgid "Wszystkie"
 msgstr "Wszystkie"
 
+#: src/components/shared/TimeChart/TimeChart.tsx:28
+msgid "Wykres miesięczny"
+msgstr "Wykres miesięczny"
+
 #: src/pages/poslowie.tsx:143
 msgid "Wyniki dla „{trimmedQuery}”"
 msgstr "Wyniki dla „{trimmedQuery}”"
@@ -519,6 +565,10 @@ msgstr "Za"
 #: src/components/shared/VoteAxis/VoteAxis.tsx:60
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "Za: {forText}, Przeciw: {againstText}"
+
+#: src/components/mps/MpTabs/MpTabs.tsx:57
+msgid "Zakładki profilu posła"
+msgstr "Zakładki profilu posła"
 
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"

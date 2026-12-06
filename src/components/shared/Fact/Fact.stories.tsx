@@ -75,7 +75,11 @@ type PositionFactProps = {
   label: string;
   layout?: FactLayout;
   size?: FactSize;
+ feature/fact-63
   value: number | null; // text of the value; null = no data
+=======
+  value: number | string | null; // number: formatted; string: as given; null = no data
+ main
   position: number | null; // marker, 0-100; null = no marker
   medianPosition: number; // tick, 0-100
   typicalRange?: { from: number; to: number }; // band, 0-100
@@ -94,7 +98,12 @@ type PositionFactProps = {
       table: { type: { summary: '"fill" | "position"' } },
     },
     label: {
+ feature/fact-63
       description: "Name of the metric. Comes from the parent, already translated.",
+
+      description:
+        "Name of the metric. Comes from the parent, already translated.",
+ main
       control: "text",
       table: { type: { summary: "string" } },
     },

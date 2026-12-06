@@ -55,11 +55,22 @@ msgid "vote-badge.null"
 msgstr "no data"
 
 #: src/components/shared/Fact/Fact.tsx:91
+ feature/fact-63
 #: src/components/shared/Fact/Fact.tsx:130
+
+#: src/components/shared/Fact/Fact.tsx:132
+ main
 #: src/components/shared/MetricBar/MetricBar.tsx:77
 #: src/components/shared/MetricBar/MetricBar.tsx:117
+#: src/components/shared/SplitBar/SplitBar.tsx:95
+#: src/components/shared/Stat/Stat.tsx:16
+#: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "no data"
+
+#: src/components/shared/TimeChart/TimeChart.tsx:68
+msgid "Brak danych do wykresu"
+msgstr "No data for the chart"
 
 #: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:18
 msgid "Brak danych o kadencji"
@@ -77,6 +88,10 @@ msgstr "No MP data available"
 #: src/components/mps/MpCard/MpCardHeader/MpCardHeader.tsx:28
 msgid "Brak klubu"
 msgstr "No club"
+
+#: src/components/shared/TimeChart/TimeChart.tsx:37
+msgid "Brak poprawnych danych dla części miesięcy."
+msgstr "No valid data for some months."
 
 #: src/constants/education.ts:66
 msgid "co najmniej 100 000 obywateli mających prawo wybierania do Sejmu"
@@ -201,6 +216,10 @@ msgstr "The Marshal of the Sejm passes the adopted act to the Marshal of the Sen
 msgid "mediana: {formattedMedian}"
 msgstr "median: {formattedMedian}"
 
+#: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:21
+msgid "Miesiąc"
+msgstr "Month"
+
 #: src/constants/education.ts:87
 msgid "na posiedzeniu Sejmu przy projektach zmiany Konstytucji, budżetowych, podatkowych, wyborczych, ustrojowych i przy kodeksach"
 msgstr "at a sitting of the Sejm for bills amending the Constitution, budget, tax, electoral and political-system bills, and codes"
@@ -262,6 +281,18 @@ msgstr "Publication"
 msgid "Okręg nr {number} · {name}"
 msgstr "Constituency no. {number} · {name}"
 
+#: src/components/shared/TimeChart/TimeChart.tsx:41
+msgid "Okres: {period}."
+msgstr "Period: {period}."
+
+#: src/components/shared/TimeChart/TimeChart.tsx:48
+msgid "Okres: {period}. Łącznie: {total}. Najwięcej: {peakMonth} ({peakValue})."
+msgstr "Period: {period}. Total: {total}. Highest: {peakMonth} ({peakValue})."
+
+#: src/components/shared/TimeChart/TimeChart.tsx:42
+msgid "Okres: {period}. Wartość w każdym miesiącu: 0."
+msgstr "Period: {period}. Value in every month: 0."
+
 #: src/constants/education.ts:23
 msgid "Omówienie projektu ustawy w Sejmie."
 msgstr "Discussion of a bill in the Sejm."
@@ -310,6 +341,13 @@ msgstr "MPs of constituency no. {constituencyNumber}"
 msgid "powyżej mediany"
 msgstr "above the median"
 
+ feature/fact-63
+
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+msgid "poziom {current} z {total}"
+msgstr "level {current} of {total}"
+
+  main
 #: src/constants/education.ts:62
 #: src/constants/education.ts:210
 msgid "Prezydent"
@@ -454,6 +492,10 @@ msgstr "at least half of the statutory number of MPs must be present, i.e. 230 o
 msgid "W trybie pilnym Senat ma 14 dni, a Prezydent 7 dni na podpis. Tryb ten nie obejmuje projektów podatkowych, wyborczych, ustrojowych i kodeksów."
 msgstr "In the urgent procedure the Senate has 14 days and the President 7 days to sign. It does not apply to tax, electoral or political-system bills, or to codes."
 
+#: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:24
+msgid "Wartość"
+msgstr "Value"
+
 #: src/constants/education.ts:277
 msgid "wchodzi w życie w terminie w niej wskazanym"
 msgstr "it enters into force on the date it specifies"
@@ -499,6 +541,10 @@ msgstr "Abstained"
 msgid "Wszystkie"
 msgstr "All"
 
+#: src/components/shared/TimeChart/TimeChart.tsx:28
+msgid "Wykres miesięczny"
+msgstr "Monthly chart"
+
 #: src/pages/poslowie.tsx:143
 msgid "Wyniki dla „{trimmedQuery}”"
 msgstr "Results for “{trimmedQuery}”"
@@ -519,6 +565,10 @@ msgstr "Yes"
 #: src/components/shared/VoteAxis/VoteAxis.tsx:60
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
+
+#: src/components/mps/MpTabs/MpTabs.tsx:57
+msgid "Zakładki profilu posła"
+msgstr "MP profile tabs"
 
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"

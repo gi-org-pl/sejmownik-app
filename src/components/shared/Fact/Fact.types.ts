@@ -17,7 +17,12 @@ export type FillFactProps = FactBaseProps & {
 
 export type PositionFactProps = FactBaseProps & {
   kind: "position";
+ feature/fact-63
   value: number | null;
+
+  // A number is formatted by Fact; a string is shown as given.
+  value: number | string | null;
+ main
   position: number | null;
   medianPosition: number;
   typicalRange?: PositionBarRange;
