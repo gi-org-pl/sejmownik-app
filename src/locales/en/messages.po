@@ -41,6 +41,10 @@ msgstr "{mpCount} MPs in the Sejm. Find your constituency by town or an MP by su
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
 
+#: src/components/education/SupportSlider/SupportSlider.tsx:109
+msgid "{spoken} procent"
+msgstr "{spoken} percent"
+
 #: src/components/mps/MpsList/MpsList.tsx:119
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# MP} other {# MPs}}"
@@ -54,6 +58,8 @@ msgstr "without a 3/5 majority the act fails"
 msgid "vote-badge.null"
 msgstr "no data"
 
+#: src/components/education/SupportSlider/SupportSlider.tsx:109
+#: src/components/education/SupportSlider/SupportSlider.tsx:158
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/MetricBar/MetricBar.tsx:77

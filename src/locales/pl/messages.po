@@ -41,6 +41,10 @@ msgstr "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo pos
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 
+#: src/components/education/SupportSlider/SupportSlider.tsx:109
+msgid "{spoken} procent"
+msgstr "{spoken} procent"
+
 #: src/components/mps/MpsList/MpsList.tsx:119
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -54,6 +58,8 @@ msgstr "bez większości 3/5 ustawa nie dochodzi do skutku"
 msgid "vote-badge.null"
 msgstr "brak danych"
 
+#: src/components/education/SupportSlider/SupportSlider.tsx:109
+#: src/components/education/SupportSlider/SupportSlider.tsx:158
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/MetricBar/MetricBar.tsx:77
