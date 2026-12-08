@@ -20,6 +20,7 @@ export const VOTE_SPLIT_BAR_TEST_IDS = {
   for: "vote-split-bar-for",
   against: "vote-split-bar-against",
   abstain: "vote-split-bar-abstain",
+  absent: "vote-split-bar-absent",
   marker: "vote-split-bar-marker",
 } as const;
 
@@ -102,8 +103,11 @@ export const VoteSplitBar = ({
     { forCount, againstCount, abstainCount, absentCount },
     fill,
   );
-  const isAgainstLeading =
-    toValidCount(againstCount) > toValidCount(forCount);
+  const absentShare =
+    fill === "partial" && toValidCount(absentCount) > 0
+      ? 1 - shares.for - shares.against - shares.abstain
+      : 0;
+  const isAgainstLeading = toValidCount(againstCount) > toValidCount(forCount);
   const [forSegment, againstSegment, abstainSegment] = SEGMENTS;
   const orderedSegments = isAgainstLeading
     ? [againstSegment, forSegment, abstainSegment]
@@ -130,13 +134,19 @@ export const VoteSplitBar = ({
               "h-full",
               className,
               marker && index === 0 ? "min-w-5" : "",
-              visibleSegments.length === 1 ? "rounded-full" : "",
             ]
               .filter(Boolean)
               .join(" ")}
             style={{ width: `${shares[key] * 100}%` }}
           />
         ))}
+        {absentShare > 0 && (
+          <div
+            data-testid={VOTE_SPLIT_BAR_TEST_IDS.absent}
+            className="h-full shrink-0"
+            style={{ width: `${absentShare * 100}%` }}
+          />
+        )}
       </div>
       {marker && (
         <span

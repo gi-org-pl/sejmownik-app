@@ -26,7 +26,7 @@ const renderBar = (props: Partial<VoteSplitBarProps> = {}) =>
 const getSegmentIds = () =>
   Array.from(screen.getByTestId(IDS.segments).children, (segment) =>
     segment.getAttribute("data-testid"),
-  );
+  ).filter((id) => id !== IDS.absent);
 
 const spyOnWarn = () => vi.spyOn(console, "warn").mockImplementation(() => {});
 
@@ -130,10 +130,11 @@ describe("<VoteSplitBar />", () => {
   });
 
   describe("given only one non-zero segment", () => {
-    it("rounds both of its ends", () => {
+    it("keeps its end flat before the empty part", () => {
       renderBar({ againstCount: 0, abstainCount: 0 });
 
-      expect(screen.getByTestId(IDS.for)).toHaveClass("rounded-full");
+      expect(screen.getByTestId(IDS.for)).not.toHaveClass("rounded-full");
+      expect(screen.getByTestId(IDS.segments)).toHaveClass("rounded-full");
     });
   });
 
@@ -152,9 +153,27 @@ describe("<VoteSplitBar />", () => {
     });
   });
 
+  describe("given a small first segment and a few absent", () => {
+    it("reserves the empty part so it cannot be taken over", () => {
+      renderBar({
+        forCount: 1,
+        againstCount: 0,
+        abstainCount: 150,
+        absentCount: 3,
+      });
+
+      const absent = screen.getByTestId(IDS.absent);
+
+      expect(absent).toHaveClass("shrink-0");
+      expect(Number.parseFloat(absent.style.width)).toBeCloseTo(2, 1);
+    });
+  });
+
   describe("given everyone voted", () => {
     it("leaves no empty part in the partial bar", () => {
       renderBar({ forCount: 50, againstCount: 50, absentCount: 0 });
+
+      expect(screen.queryByTestId(IDS.absent)).not.toBeInTheDocument();
 
       expect(screen.getByTestId(IDS.for)).toHaveStyle({
         width: `${(50 / 110) * 100}%`,

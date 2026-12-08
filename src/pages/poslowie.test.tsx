@@ -18,10 +18,9 @@ const renderPage = () => {
 };
 
 const search = (value: string) =>
-  fireEvent.change(
-    screen.getByRole("textbox", { name: "Szukaj posła" }),
-    { target: { value } },
-  );
+  fireEvent.change(screen.getByRole("textbox", { name: "Szukaj posła" }), {
+    target: { value },
+  });
 
 // Nazwa listy to "20 posłów" lub "1 poseł", dlatego pose?ł łapie obie formy.
 const getMpsGrid = () => screen.getByRole("list", { name: /^\d+ pose?ł/ });

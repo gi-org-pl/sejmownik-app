@@ -22,7 +22,8 @@ const getListItems = (mps: MpCardProps[]): MpsListItem[] => {
     seen.set(mp.id, occurrence + 1);
 
     return {
-      key: occurrence === 0 ? String(mp.id) : `${mp.id}-duplicate-${occurrence}`,
+      key:
+        occurrence === 0 ? String(mp.id) : `${mp.id}-duplicate-${occurrence}`,
       mp,
     };
   });
