@@ -97,6 +97,10 @@ msgstr "co najmniej 100 000 obywateli mających prawo wybierania do Sejmu"
 msgid "co najmniej 15 posłów"
 msgstr "co najmniej 15 posłów"
 
+#: src/components/shared/ModuleHead/ModuleHead.tsx:36
+msgid "Co to znaczy?"
+msgstr "Co to znaczy?"
+
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Czytanie"

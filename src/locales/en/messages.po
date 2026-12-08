@@ -97,6 +97,10 @@ msgstr "at least 100,000 citizens with the right to vote in Sejm elections"
 msgid "co najmniej 15 posłów"
 msgstr "at least 15 MPs"
 
+#: src/components/shared/ModuleHead/ModuleHead.tsx:36
+msgid "Co to znaczy?"
+msgstr "What does this mean?"
+
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Reading"
