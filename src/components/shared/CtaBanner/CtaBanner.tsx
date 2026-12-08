@@ -27,7 +27,7 @@ export const CtaBanner = ({ title, description, href }: CtaBannerProps) => {
   const linkProps = {
     "aria-labelledby": titleId,
     "aria-describedby": descriptionId,
-    className: `flex w-full items-center gap-3 rounded-3xl bg-gi-primary p-6 no-underline [&:hover>span:last-child]:bg-gi-primary-hover ${FOCUS_CLASS_NAME}`,
+    className: `flex w-full items-center gap-3 rounded-3xl bg-gi-primary p-6 no-underline ${FOCUS_CLASS_NAME}`,
   };
 
   const content = (
