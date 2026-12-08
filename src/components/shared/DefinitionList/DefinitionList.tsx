@@ -1,5 +1,6 @@
-import { useEffect } from "react";
-import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
+import { Modal } from "@gi-org-pl/athena";
+import { useEffect, useState } from "react";
+import { ModuleHead } from "@/components/shared/ModuleHead/ModuleHead";
 import { SourceLink } from "@/components/shared/SourceLink/SourceLink";
 import type { DefinitionListProps } from "./DefinitionList.types";
 
@@ -27,8 +28,10 @@ export const DefinitionList = ({
   emptyMessage,
   info,
   source,
-  headingLevel,
+  headingLevel = 2,
 }: DefinitionListProps) => {
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
+
   useEffect(() => {
     warnDuplicateKeys(items.map((item) => item.key));
   }, [items]);
@@ -38,7 +41,11 @@ export const DefinitionList = ({
   return (
     <div className="flex w-full flex-col gap-4">
       <section className="flex w-full flex-col gap-4 rounded-2xl border border-gi-ash bg-background p-4">
-        <SectionHeader title={title} info={info} headingLevel={headingLevel} />
+        <ModuleHead
+          title={title}
+          as={`h${headingLevel}`}
+          onInfoClick={info ? () => setIsInfoOpen(true) : undefined}
+        />
 
         {items.length === 0 ? (
           emptyMessage ? (
@@ -75,6 +82,16 @@ export const DefinitionList = ({
       </section>
 
       {source ? <SourceLink text={source.label} href={source.href} /> : null}
+
+      {info ? (
+        <Modal
+          title={title}
+          isOpen={isInfoOpen}
+          onClose={() => setIsInfoOpen(false)}
+        >
+          {info}
+        </Modal>
+      ) : null}
     </div>
   );
 };

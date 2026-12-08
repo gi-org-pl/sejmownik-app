@@ -1,8 +1,21 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { render, screen } from "@testing-library/react";
+import {
+  fireEvent,
+  render as renderBase,
+  screen,
+} from "@testing-library/react";
+import type { ReactElement, ReactNode } from "react";
 import { DefinitionList } from "./DefinitionList";
 import type { DefinitionListItem } from "./DefinitionList.types";
+
+const Wrapper = ({ children }: { children: ReactNode }) => (
+  <I18nProvider i18n={i18n}>{children}</I18nProvider>
+);
+
+const render = (ui: ReactElement) => renderBase(ui, { wrapper: Wrapper });
+
+const INFO = "Krótki opis kluczowych pojęć.";
 
 const threeItems: DefinitionListItem[] = [
   {
@@ -144,16 +157,14 @@ describe("<DefinitionList />", () => {
   describe("given a source with a link", () => {
     it("renders the source label as a link", () => {
       render(
-        <I18nProvider i18n={i18n}>
-          <DefinitionList
-            title="Szczegóły"
-            items={threeItems}
-            source={{
-              label: "Źródło danych: api.sejm.gov.pl",
-              href: "https://api.sejm.gov.pl",
-            }}
-          />
-        </I18nProvider>,
+        <DefinitionList
+          title="Szczegóły"
+          items={threeItems}
+          source={{
+            label: "Źródło danych: api.sejm.gov.pl",
+            href: "https://api.sejm.gov.pl",
+          }}
+        />,
       );
 
       expect(
@@ -161,6 +172,51 @@ describe("<DefinitionList />", () => {
           name: "Źródło danych: api.sejm.gov.pl otwiera się w nowej karcie",
         }),
       ).toHaveAttribute("href", "https://api.sejm.gov.pl");
+    });
+  });
+
+  describe("given a title", () => {
+    it("renders a level 2 heading by default and no info button", () => {
+      render(<DefinitionList title="Słowniczek" items={threeItems} />);
+
+      expect(
+        screen.getByRole("heading", { level: 2, name: "Słowniczek" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("renders the heading at the given level", () => {
+      render(
+        <DefinitionList
+          title="Słowniczek"
+          items={threeItems}
+          headingLevel={3}
+        />,
+      );
+
+      expect(
+        screen.getByRole("heading", { level: 3, name: "Słowniczek" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe("given an info text", () => {
+    it("opens it in a dialog on info click and closes it again", () => {
+      render(
+        <DefinitionList title="Słowniczek" items={threeItems} info={INFO} />,
+      );
+
+      expect(screen.queryByText(INFO)).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Co to znaczy?" }));
+
+      const dialog = screen.getByRole("dialog");
+      expect(dialog).toHaveTextContent(INFO);
+
+      fireEvent.keyDown(dialog, { key: "Escape" });
+      fireEvent.transitionEnd(dialog.parentElement as HTMLElement);
+
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
   });
 
