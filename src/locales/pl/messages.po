@@ -567,6 +567,10 @@ msgstr "Za"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "Za: {forText}, Przeciw: {againstText}"
 
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:96
+msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
+msgstr "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
+
 #: src/components/mps/MpTabs/MpTabs.tsx:57
 msgid "Zakładki profilu posła"
 msgstr "Zakładki profilu posła"

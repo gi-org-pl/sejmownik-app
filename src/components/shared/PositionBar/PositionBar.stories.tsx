@@ -53,7 +53,8 @@ type PositionBarProps = {
       table: { type: { summary: "number | null" } },
     },
     medianPosition: {
-      description: "Where the median tick sits, as a share of the scale (0-100).",
+      description:
+        "Where the median tick sits, as a share of the scale (0-100).",
       control: { type: "range", min: 0, max: 100 },
       table: { type: { summary: "number" } },
     },

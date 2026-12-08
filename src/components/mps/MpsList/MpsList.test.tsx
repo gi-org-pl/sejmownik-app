@@ -103,7 +103,9 @@ describe("<MpsList />", () => {
       renderList({ mps: createMps(6) });
 
       expect(screen.getAllByRole("listitem")).toHaveLength(6);
-      expect(screen.getByRole("list", { name: "6 posłów" })).toBeInTheDocument();
+      expect(
+        screen.getByRole("list", { name: "6 posłów" }),
+      ).toBeInTheDocument();
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
   });
