@@ -1,8 +1,6 @@
 import { useEffect } from "react";
-import linkIcon from "@/assets/vectors/link.svg";
 import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
-import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { SourceLink } from "@/components/shared/SourceLink/SourceLink";
 import type { DefinitionListProps } from "./DefinitionList.types";
 
 const warnDuplicateKeys = (keys: string[]) => {
@@ -76,22 +74,7 @@ export const DefinitionList = ({
         )}
       </section>
 
-      {source ? (
-        <div className="flex items-center gap-2 text-sm leading-5 font-normal text-gi-dark-gray">
-          <span
-            aria-hidden="true"
-            className={`${LINK_ICON_MASK_CLASS_NAME} h-3 w-4 mask-contain`}
-            style={getIconMaskStyle(linkIcon)}
-          />
-          {source.href ? (
-            <a href={source.href} className="text-inherit no-underline">
-              {source.label}
-            </a>
-          ) : (
-            <span>{source.label}</span>
-          )}
-        </div>
-      ) : null}
+      {source ? <SourceLink text={source.label} href={source.href} /> : null}
     </div>
   );
 };

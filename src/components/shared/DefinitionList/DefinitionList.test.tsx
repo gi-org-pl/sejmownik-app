@@ -1,3 +1,5 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 import { render, screen } from "@testing-library/react";
 import { DefinitionList } from "./DefinitionList";
 import type { DefinitionListItem } from "./DefinitionList.types";
@@ -142,18 +144,22 @@ describe("<DefinitionList />", () => {
   describe("given a source with a link", () => {
     it("renders the source label as a link", () => {
       render(
-        <DefinitionList
-          title="Szczegóły"
-          items={threeItems}
-          source={{
-            label: "Źródło danych: api.sejm.gov.pl",
-            href: "https://api.sejm.gov.pl",
-          }}
-        />,
+        <I18nProvider i18n={i18n}>
+          <DefinitionList
+            title="Szczegóły"
+            items={threeItems}
+            source={{
+              label: "Źródło danych: api.sejm.gov.pl",
+              href: "https://api.sejm.gov.pl",
+            }}
+          />
+        </I18nProvider>,
       );
 
       expect(
-        screen.getByRole("link", { name: "Źródło danych: api.sejm.gov.pl" }),
+        screen.getByRole("link", {
+          name: "Źródło danych: api.sejm.gov.pl otwiera się w nowej karcie",
+        }),
       ).toHaveAttribute("href", "https://api.sejm.gov.pl");
     });
   });

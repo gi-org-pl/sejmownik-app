@@ -297,6 +297,10 @@ msgstr "Discussion of a bill in the Sejm."
 msgid "orzeczenie o zgodności z Konstytucją zobowiązuje Prezydenta do podpisu"
 msgstr "a ruling that the act is constitutional obliges the President to sign it"
 
+#: src/components/shared/SourceLink/SourceLink.tsx:71
+msgid "otwiera się w nowej karcie"
+msgstr "opens in a new tab"
+
 #: src/constants/education.ts:259
 msgid "po ponownym uchwaleniu Prezydent podpisuje ustawę w ciągu 7 dni i nie może zawetować jej drugi raz ani skierować do Trybunału"
 msgstr "once the act is passed again, the President signs it within 7 days and cannot veto it a second time or refer it to the Tribunal"
