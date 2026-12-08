@@ -1,6 +1,31 @@
+import { Modal } from "@gi-org-pl/athena";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { fn } from "storybook/test";
 import { ModuleHead } from "./ModuleHead";
+import type { ModuleHeadProps } from "./ModuleHead.types";
+
+const ModuleHeadWithModal = ({ onInfoClick, ...props }: ModuleHeadProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleInfoClick = () => {
+    onInfoClick?.();
+    setIsOpen(true);
+  };
+
+  return (
+    <>
+      <ModuleHead {...props} onInfoClick={handleInfoClick} />
+      <Modal
+        title={props.title}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      >
+        Przykładowe wyjaśnienie. Właściwą treść przekazuje rodzic modułu.
+      </Modal>
+    </>
+  );
+};
 
 const meta = {
   title: "Shared/ModuleHead",
@@ -22,6 +47,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  render: (args) => <ModuleHeadWithModal {...args} />,
   args: {
     title: "Wydatki",
     onInfoClick: fn(),
@@ -43,6 +69,7 @@ export const LongTitle: Story = {
 };
 
 export const InsideModule: Story = {
+  render: (args) => <ModuleHeadWithModal {...args} />,
   args: {
     title: "Wydatki",
     as: "h2",
