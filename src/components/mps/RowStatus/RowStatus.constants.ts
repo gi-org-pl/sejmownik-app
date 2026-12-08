@@ -36,6 +36,6 @@ export const ROW_STATUS_ICON_BY_TONE: Record<RowStatusTone, RowStatusIcon> = {
   overdue: {
     iconUrl: voteAbsentIcon,
     maskClassName: "mask-size-[8px_2px]",
-    className: "border border-red-700 bg-white text-red-700",
+    className: "border border-gi-red-hover bg-white text-gi-red-hover",
   },
 };
