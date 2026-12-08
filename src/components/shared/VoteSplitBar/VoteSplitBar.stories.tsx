@@ -131,7 +131,13 @@ export const TinySegment: Story = {
 };
 
 export const AllZero: Story = {
-  args: { forCount: 0, againstCount: 0, abstainCount: 0, absentCount: 0 },
+  args: {
+    forCount: 0,
+    againstCount: 0,
+    abstainCount: 0,
+    absentCount: 0,
+    result: "against",
+  },
 };
 
 export const Narrow: Story = {

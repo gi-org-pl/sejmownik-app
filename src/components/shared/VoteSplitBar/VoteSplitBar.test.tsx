@@ -36,10 +36,28 @@ describe("<VoteSplitBar />", () => {
   });
 
   describe("given fill partial", () => {
-    it("renders the segments in the order for, against, abstained", () => {
+    it("renders for before against when there are more votes for", () => {
       renderBar();
 
       expect(getSegmentIds()).toEqual([IDS.for, IDS.against, IDS.abstain]);
+    });
+
+    it("renders against first when there are more votes against", () => {
+      renderBar({ forCount: 30, againstCount: 40 });
+
+      expect(getSegmentIds()).toEqual([IDS.against, IDS.for, IDS.abstain]);
+    });
+
+    it("keeps for first when both are equal", () => {
+      renderBar({ forCount: 35, againstCount: 35 });
+
+      expect(getSegmentIds()).toEqual([IDS.for, IDS.against, IDS.abstain]);
+    });
+
+    it("keeps abstained last even when it is the biggest", () => {
+      renderBar({ forCount: 10, againstCount: 20, abstainCount: 50 });
+
+      expect(getSegmentIds()).toEqual([IDS.against, IDS.for, IDS.abstain]);
     });
 
     it("leaves the rest of the track empty for people who did not vote", () => {
@@ -127,10 +145,10 @@ describe("<VoteSplitBar />", () => {
     });
 
     it("keeps a small first segment visible beside the marker", () => {
-      renderBar({ forCount: 1, againstCount: 150 });
+      renderBar({ forCount: 1, againstCount: 0, abstainCount: 150 });
 
       expect(screen.getByTestId(IDS.for)).toHaveClass("min-w-5");
-      expect(screen.getByTestId(IDS.against)).not.toHaveClass("min-w-5");
+      expect(screen.getByTestId(IDS.abstain)).not.toHaveClass("min-w-5");
     });
   });
 

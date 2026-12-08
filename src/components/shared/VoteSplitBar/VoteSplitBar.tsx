@@ -102,7 +102,13 @@ export const VoteSplitBar = ({
     { forCount, againstCount, abstainCount, absentCount },
     fill,
   );
-  const visibleSegments = SEGMENTS.filter(({ key }) => shares[key] > 0);
+  const isAgainstLeading =
+    toValidCount(againstCount) > toValidCount(forCount);
+  const [forSegment, againstSegment, abstainSegment] = SEGMENTS;
+  const orderedSegments = isAgainstLeading
+    ? [againstSegment, forSegment, abstainSegment]
+    : SEGMENTS;
+  const visibleSegments = orderedSegments.filter(({ key }) => shares[key] > 0);
 
   return (
     <div role="img" aria-label={label} className="relative h-8 w-full">
