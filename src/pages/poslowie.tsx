@@ -5,9 +5,9 @@ import { Header } from "@/components/layout/Header/Header";
 import { ConstituencySummary } from "@/components/mps/ConstituencySummary/ConstituencySummary";
 import { formatMpCount } from "@/components/mps/ConstituencySummary/utils/formatMpCount";
 import { MpsList } from "@/components/mps/MpsList/MpsList";
-import { MpsPageHeader } from "@/components/mps/MpsPageHeader/MpsPageHeader";
 import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
 import { MetricLegend } from "@/components/shared/MetricLegend/MetricLegend";
+import { PageTitle } from "@/components/shared/PageTitle/PageTitle";
 import { SearchToolbar } from "@/components/shared/SearchToolbar/SearchToolbar";
 import type { SearchToolbarSortOption } from "@/components/shared/SearchToolbar/SearchToolbar.types";
 import {
@@ -112,10 +112,7 @@ const Poslowie = () => {
       <Header />
       <main className="flex-1">
         <div className="mx-auto box-content flex max-w-300 flex-col gap-6 px-4 py-8 md:px-8">
-          <MpsPageHeader
-            termNumber={MPS_FIXTURE.termNumber}
-            mpCount={totalMpCount}
-          />
+          <PageTitle title={t`Posłowie`} />
 
           <SearchToolbar
             query={query}
