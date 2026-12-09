@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { CalloutWhatChanged } from "./CalloutWhatChanged";
+import { EducationTermCallout } from "./EducationTermCallout";
 
 const TITLE = "Co to jest interpelacja?";
 const FIRST_PARAGRAPH =
@@ -7,13 +7,13 @@ const FIRST_PARAGRAPH =
 const SECOND_PARAGRAPH =
   "Odpowiedź należy się w ciągu 21 dni. Zapytanie to krótsza wersja.";
 
-describe("<CalloutWhatChanged />", () => {
+describe("<EducationTermCallout />", () => {
   describe("given a title and a paragraph", () => {
     it("renders the title as a level 3 heading by default", () => {
       render(
-        <CalloutWhatChanged title={TITLE}>
+        <EducationTermCallout title={TITLE}>
           <p>{FIRST_PARAGRAPH}</p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       expect(
@@ -23,9 +23,9 @@ describe("<CalloutWhatChanged />", () => {
 
     it("renders the paragraph", () => {
       render(
-        <CalloutWhatChanged title={TITLE}>
+        <EducationTermCallout title={TITLE}>
           <p>{FIRST_PARAGRAPH}</p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       expect(screen.getByText(FIRST_PARAGRAPH).tagName).toBe("P");
@@ -35,9 +35,9 @@ describe("<CalloutWhatChanged />", () => {
   describe("given a heading level", () => {
     it.each([2, 4] as const)("renders the title at level %i", (level) => {
       render(
-        <CalloutWhatChanged title={TITLE} headingLevel={level}>
+        <EducationTermCallout title={TITLE} headingLevel={level}>
           <p>{FIRST_PARAGRAPH}</p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       expect(
@@ -49,10 +49,10 @@ describe("<CalloutWhatChanged />", () => {
   describe("given two paragraphs", () => {
     it("renders both in order", () => {
       render(
-        <CalloutWhatChanged title={TITLE}>
+        <EducationTermCallout title={TITLE}>
           <p>{FIRST_PARAGRAPH}</p>
           <p>{SECOND_PARAGRAPH}</p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       const paragraphs = screen
@@ -66,12 +66,12 @@ describe("<CalloutWhatChanged />", () => {
   describe("given a paragraph with a link", () => {
     it("renders the link inside the text", () => {
       render(
-        <CalloutWhatChanged title={TITLE}>
+        <EducationTermCallout title={TITLE}>
           <p>
             Zobacz <a href="/zrozum/interpelacje">pełne wyjaśnienie</a> tego
             pojęcia.
           </p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       const link = screen.getByRole("link", { name: "pełne wyjaśnienie" });
@@ -87,9 +87,9 @@ describe("<CalloutWhatChanged />", () => {
     it("renders nothing", () => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
       const { container } = render(
-        <CalloutWhatChanged title="   ">
+        <EducationTermCallout title="   ">
           <p>{FIRST_PARAGRAPH}</p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       expect(container).toBeEmptyDOMElement();
@@ -107,7 +107,7 @@ describe("<CalloutWhatChanged />", () => {
     ])("renders nothing for %s", (_label, children) => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
       const { container } = render(
-        <CalloutWhatChanged title={TITLE}>{children}</CalloutWhatChanged>,
+        <EducationTermCallout title={TITLE}>{children}</EducationTermCallout>,
       );
 
       expect(container).toBeEmptyDOMElement();
@@ -123,9 +123,9 @@ describe("<CalloutWhatChanged />", () => {
       const longParagraph = "Bardzo długi opis ".repeat(60).trim();
 
       render(
-        <CalloutWhatChanged title={longTitle}>
+        <EducationTermCallout title={longTitle}>
           <p>{longParagraph}</p>
-        </CalloutWhatChanged>,
+        </EducationTermCallout>,
       );
 
       expect(

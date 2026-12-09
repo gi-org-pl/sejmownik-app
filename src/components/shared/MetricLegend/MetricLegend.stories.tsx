@@ -4,6 +4,7 @@ import { MetricLegend } from "./MetricLegend";
 const meta: Meta<typeof MetricLegend> = {
   title: "Shared/MetricLegend",
   component: MetricLegend,
+  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {

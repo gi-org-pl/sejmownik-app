@@ -3,9 +3,9 @@ import { useMemo } from "react";
 import { EducationStepAccordion } from "@/components/education/EducationStepAccordion/EducationStepAccordion";
 import type { EducationStep } from "@/components/education/EducationStepAccordion/EducationStepAccordion.types";
 import { EducationStepNotes } from "@/components/education/EducationStepNotes/EducationStepNotes";
-import { DefinitionList } from "@/components/shared/DefinitionList/DefinitionList";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
+import { DefinitionList } from "@/components/shared/DefinitionList/DefinitionList";
 import {
   EDUCATION_GLOSSARY_INFO,
   EDUCATION_GLOSSARY_ITEMS,

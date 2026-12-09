@@ -1,18 +1,18 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import type { MockInstance } from "vitest";
-import { CtaBanner } from "./CtaBanner";
-import type { CtaBannerProps } from "./CtaBanner.types";
+import { EducationLinkBanner } from "./EducationLinkBanner";
+import type { EducationLinkBannerProps } from "./EducationLinkBanner.types";
 
 const TITLE = "Co oznacza „bunt” w klubie?";
 const DESCRIPTION =
   "Dyscyplina klubowa, głosowanie sumienia, wstrzymanie się. Wyjaśniamy na przykładach.";
 const HREF = "/zrozum/bunt";
 
-const renderBanner = (props: Partial<CtaBannerProps> = {}) =>
+const renderBanner = (props: Partial<EducationLinkBannerProps> = {}) =>
   render(
     <MemoryRouter>
-      <CtaBanner
+      <EducationLinkBanner
         title={TITLE}
         description={DESCRIPTION}
         href={HREF}
@@ -21,7 +21,7 @@ const renderBanner = (props: Partial<CtaBannerProps> = {}) =>
     </MemoryRouter>,
   );
 
-describe("<CtaBanner />", () => {
+describe("<EducationLinkBanner />", () => {
   let warn: MockInstance<typeof console.warn>;
 
   beforeEach(() => {
@@ -67,7 +67,13 @@ describe("<CtaBanner />", () => {
   describe("given an external href", () => {
     it("renders a plain anchor that opens in the same tab", () => {
       const href = "https://www.sejm.gov.pl";
-      render(<CtaBanner title={TITLE} description={DESCRIPTION} href={href} />);
+      render(
+        <EducationLinkBanner
+          title={TITLE}
+          description={DESCRIPTION}
+          href={href}
+        />,
+      );
 
       expect(screen.getByRole("link", { name: TITLE })).toHaveAttribute(
         "href",
