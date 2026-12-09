@@ -2,15 +2,15 @@ import { useEffect } from "react";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
-  ROW_KIND_ICON_BY_KIND,
-  ROW_KIND_ICON_TEST_ID,
-} from "./RowKind.constants";
-import type { RowKindProps } from "./RowKind.types";
+  APPEARANCE_KIND_ICON_BY_KIND,
+  APPEARANCE_KIND_ICON_TEST_ID,
+} from "./AppearanceKind.constants";
+import type { AppearanceKindProps } from "./AppearanceKind.types";
 
-export const RowKind = ({ kind, label }: RowKindProps) => {
+export const AppearanceKind = ({ kind, label }: AppearanceKindProps) => {
   const hasLabel = label.trim() !== "";
-  const iconUrl = Object.hasOwn(ROW_KIND_ICON_BY_KIND, kind)
-    ? ROW_KIND_ICON_BY_KIND[kind]
+  const iconUrl = Object.hasOwn(APPEARANCE_KIND_ICON_BY_KIND, kind)
+    ? APPEARANCE_KIND_ICON_BY_KIND[kind]
     : null;
 
   useEffect(() => {
@@ -18,11 +18,13 @@ export const RowKind = ({ kind, label }: RowKindProps) => {
       return;
     }
     if (!hasLabel) {
-      console.warn("RowKind: empty label, nothing is rendered.");
+      console.warn("AppearanceKind: empty label, nothing is rendered.");
       return;
     }
     if (!iconUrl) {
-      console.warn(`RowKind: unknown kind "${kind}", no icon is rendered.`);
+      console.warn(
+        `AppearanceKind: unknown kind "${kind}", no icon is rendered.`,
+      );
     }
   }, [hasLabel, iconUrl, kind]);
 
@@ -34,7 +36,7 @@ export const RowKind = ({ kind, label }: RowKindProps) => {
     <span className="inline-flex max-w-full items-start gap-2">
       {iconUrl ? (
         <span
-          data-testid={ROW_KIND_ICON_TEST_ID}
+          data-testid={APPEARANCE_KIND_ICON_TEST_ID}
           className="relative size-6 shrink-0 rounded-full bg-gi-ash text-gi-light-primary"
           aria-hidden="true"
         >

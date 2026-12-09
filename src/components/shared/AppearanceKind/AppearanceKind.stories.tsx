@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RowKind } from "./RowKind";
+import { AppearanceKind } from "./AppearanceKind";
 
 const meta = {
-  title: "Mps/RowKind",
-  component: RowKind,
+  title: "Shared/AppearanceKind",
+  component: AppearanceKind,
   parameters: {
     layout: "padded",
   },
@@ -14,7 +14,7 @@ const meta = {
       options: ["debate", "statement", "question", "procedural"],
     },
   },
-} satisfies Meta<typeof RowKind>;
+} satisfies Meta<typeof AppearanceKind>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -43,7 +43,7 @@ export const LongLabel: Story = {
   },
   render: (args) => (
     <div className="w-56">
-      <RowKind {...args} />
+      <AppearanceKind {...args} />
     </div>
   ),
 };
@@ -52,10 +52,10 @@ export const AllKinds: Story = {
   args: { kind: "debate", label: "Debata" },
   render: (args) => (
     <div className="flex flex-col items-start gap-3">
-      <RowKind {...args} />
-      <RowKind kind="statement" label="Oświadczenie" />
-      <RowKind kind="question" label="Pytanie" />
-      <RowKind kind="procedural" label="Sprawa formalna" />
+      <AppearanceKind {...args} />
+      <AppearanceKind kind="statement" label="Oświadczenie" />
+      <AppearanceKind kind="question" label="Pytanie" />
+      <AppearanceKind kind="procedural" label="Sprawa formalna" />
     </div>
   ),
 };

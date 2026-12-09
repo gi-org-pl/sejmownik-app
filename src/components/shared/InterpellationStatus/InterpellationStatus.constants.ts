@@ -2,17 +2,20 @@ import voteAbsentIcon from "@/assets/vectors/vote-absent.svg";
 import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
 import voteCheckIcon from "@/assets/vectors/vote-check.svg";
 import voteCrossIcon from "@/assets/vectors/vote-cross.svg";
-import type { RowStatusTone } from "./RowStatus.types";
+import type { InterpellationStatusName } from "./InterpellationStatus.types";
 
-export const ROW_STATUS_ICON_TEST_ID = "row-status-icon";
+export const INTERPELLATION_STATUS_ICON_TEST_ID = "interpellation-status-icon";
 
-type RowStatusIcon = {
+type InterpellationStatusIcon = {
   iconUrl: string;
   className: string;
   maskClassName: string;
 };
 
-export const ROW_STATUS_ICON_BY_TONE: Record<RowStatusTone, RowStatusIcon> = {
+export const INTERPELLATION_STATUS_ICON_BY_STATUS: Record<
+  InterpellationStatusName,
+  InterpellationStatusIcon
+> = {
   positive: {
     iconUrl: voteCheckIcon,
     maskClassName: "mask-size-[12px_12px]",

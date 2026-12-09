@@ -2,15 +2,18 @@ import { useEffect } from "react";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
-  ROW_STATUS_ICON_BY_TONE,
-  ROW_STATUS_ICON_TEST_ID,
-} from "./RowStatus.constants";
-import type { RowStatusProps } from "./RowStatus.types";
+  INTERPELLATION_STATUS_ICON_BY_STATUS,
+  INTERPELLATION_STATUS_ICON_TEST_ID,
+} from "./InterpellationStatus.constants";
+import type { InterpellationStatusProps } from "./InterpellationStatus.types";
 
-export const RowStatus = ({ tone, label }: RowStatusProps) => {
+export const InterpellationStatus = ({
+  status,
+  label,
+}: InterpellationStatusProps) => {
   const hasLabel = label.trim() !== "";
-  const icon = Object.hasOwn(ROW_STATUS_ICON_BY_TONE, tone)
-    ? ROW_STATUS_ICON_BY_TONE[tone]
+  const icon = Object.hasOwn(INTERPELLATION_STATUS_ICON_BY_STATUS, status)
+    ? INTERPELLATION_STATUS_ICON_BY_STATUS[status]
     : null;
 
   useEffect(() => {
@@ -18,13 +21,15 @@ export const RowStatus = ({ tone, label }: RowStatusProps) => {
       return;
     }
     if (!hasLabel) {
-      console.warn("RowStatus: empty label, nothing is rendered.");
+      console.warn("InterpellationStatus: empty label, nothing is rendered.");
       return;
     }
     if (!icon) {
-      console.warn(`RowStatus: unknown tone "${tone}", no icon is rendered.`);
+      console.warn(
+        `InterpellationStatus: unknown status "${status}", no icon is rendered.`,
+      );
     }
-  }, [hasLabel, icon, tone]);
+  }, [hasLabel, icon, status]);
 
   if (!hasLabel) {
     return null;
@@ -34,7 +39,7 @@ export const RowStatus = ({ tone, label }: RowStatusProps) => {
     <span className="inline-flex max-w-full items-start gap-2">
       {icon ? (
         <span
-          data-testid={ROW_STATUS_ICON_TEST_ID}
+          data-testid={INTERPELLATION_STATUS_ICON_TEST_ID}
           className={`relative size-6 shrink-0 rounded-full ${icon.className}`}
           aria-hidden="true"
         >

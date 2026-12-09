@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import type { MockInstance } from "vitest";
-import { RowStatus } from "./RowStatus";
-import { ROW_STATUS_ICON_TEST_ID } from "./RowStatus.constants";
-import type { RowStatusTone } from "./RowStatus.types";
+import { InterpellationStatus } from "./InterpellationStatus";
+import { INTERPELLATION_STATUS_ICON_TEST_ID } from "./InterpellationStatus.constants";
+import type { InterpellationStatusName } from "./InterpellationStatus.types";
 
-const CASES: [RowStatusTone, string][] = [
+const CASES: [InterpellationStatusName, string][] = [
   ["positive", "Odpowiedź"],
   ["partial", "Odpowiedź częściowa"],
   ["negative", "Odmowa"],
@@ -14,7 +14,7 @@ const CASES: [RowStatusTone, string][] = [
 const LONG_LABEL =
   "Odpowiedź częściowa, uzupełnienie zapowiedziane po zakończeniu kontroli w ministerstwie";
 
-describe("<RowStatus />", () => {
+describe("<InterpellationStatus />", () => {
   let warn: MockInstance<typeof console.warn>;
 
   beforeEach(() => {
@@ -26,18 +26,22 @@ describe("<RowStatus />", () => {
     vi.unstubAllEnvs();
   });
 
-  describe("given each tone", () => {
-    it.each(CASES)("renders the label as text for %s", (tone, label) => {
-      render(<RowStatus tone={tone} label={label} />);
+  describe("given each status", () => {
+    it.each(CASES)("renders the label as text for %s", (status, label) => {
+      render(<InterpellationStatus status={status} label={label} />);
 
       expect(screen.getByText(label)).toBeInTheDocument();
       expect(warn).not.toHaveBeenCalled();
     });
 
-    it("renders a different decorative icon for each tone", () => {
-      const icons = CASES.map(([tone, label]) => {
-        const { unmount } = render(<RowStatus tone={tone} label={label} />);
-        const markup = screen.getByTestId(ROW_STATUS_ICON_TEST_ID).outerHTML;
+    it("renders a different decorative icon for each status", () => {
+      const icons = CASES.map(([status, label]) => {
+        const { unmount } = render(
+          <InterpellationStatus status={status} label={label} />,
+        );
+        const markup = screen.getByTestId(
+          INTERPELLATION_STATUS_ICON_TEST_ID,
+        ).outerHTML;
         unmount();
         return markup;
       });
@@ -46,19 +50,18 @@ describe("<RowStatus />", () => {
     });
   });
 
-  describe("given any tone", () => {
-    it.each(CASES)("marks the %s icon aria-hidden", (tone, label) => {
-      render(<RowStatus tone={tone} label={label} />);
+  describe("given any status", () => {
+    it.each(CASES)("marks the %s icon aria-hidden", (status, label) => {
+      render(<InterpellationStatus status={status} label={label} />);
 
-      expect(screen.getByTestId(ROW_STATUS_ICON_TEST_ID)).toHaveAttribute(
-        "aria-hidden",
-        "true",
-      );
+      expect(
+        screen.getByTestId(INTERPELLATION_STATUS_ICON_TEST_ID),
+      ).toHaveAttribute("aria-hidden", "true");
     });
 
     it("reads the label once", () => {
       const { container } = render(
-        <RowStatus tone="positive" label="Odpowiedź" />,
+        <InterpellationStatus status="positive" label="Odpowiedź" />,
       );
 
       expect(screen.getAllByText("Odpowiedź")).toHaveLength(1);
@@ -67,7 +70,7 @@ describe("<RowStatus />", () => {
 
     it("renders no focusable elements", () => {
       const { container } = render(
-        <RowStatus tone="negative" label="Odmowa" />,
+        <InterpellationStatus status="negative" label="Odmowa" />,
       );
 
       expect(
@@ -78,7 +81,7 @@ describe("<RowStatus />", () => {
 
   describe("given a long label", () => {
     it("keeps the full label in the DOM", () => {
-      render(<RowStatus tone="partial" label={LONG_LABEL} />);
+      render(<InterpellationStatus status="partial" label={LONG_LABEL} />);
 
       expect(screen.getByText(LONG_LABEL)).toBeInTheDocument();
     });
@@ -86,28 +89,35 @@ describe("<RowStatus />", () => {
 
   describe("given an empty label", () => {
     it.each(["", "   "])("renders nothing and warns for %j", (label) => {
-      const { container } = render(<RowStatus tone="positive" label={label} />);
+      const { container } = render(
+        <InterpellationStatus status="positive" label={label} />,
+      );
 
       expect(container).toBeEmptyDOMElement();
       expect(warn).toHaveBeenCalledWith(
-        "RowStatus: empty label, nothing is rendered.",
+        "InterpellationStatus: empty label, nothing is rendered.",
       );
     });
   });
 
-  describe("given an unknown tone", () => {
+  describe("given an unknown status", () => {
     it.each([
       "unknown",
       "toString",
-    ])("renders the label without an icon and warns for %s", (tone) => {
-      render(<RowStatus tone={tone as RowStatusTone} label="Odpowiedź" />);
+    ])("renders the label without an icon and warns for %s", (status) => {
+      render(
+        <InterpellationStatus
+          status={status as InterpellationStatusName}
+          label="Odpowiedź"
+        />,
+      );
 
       expect(screen.getByText("Odpowiedź")).toBeInTheDocument();
       expect(
-        screen.queryByTestId(ROW_STATUS_ICON_TEST_ID),
+        screen.queryByTestId(INTERPELLATION_STATUS_ICON_TEST_ID),
       ).not.toBeInTheDocument();
       expect(warn).toHaveBeenCalledWith(
-        `RowStatus: unknown tone "${tone}", no icon is rendered.`,
+        `InterpellationStatus: unknown status "${status}", no icon is rendered.`,
       );
     });
   });
@@ -116,7 +126,7 @@ describe("<RowStatus />", () => {
     it("does not warn", () => {
       vi.stubEnv("DEV", false);
 
-      render(<RowStatus tone="positive" label="" />);
+      render(<InterpellationStatus status="positive" label="" />);
 
       expect(warn).not.toHaveBeenCalled();
     });
