@@ -4,7 +4,7 @@ import type { MedianMetricProps, PercentMetricProps } from "./MetricBar.types";
 import { MetricBarGroup } from "./MetricBarGroup/MetricBarGroup";
 
 const meta: Meta<typeof MetricBar> = {
-  title: "Shared/MetricBar",
+  title: "Shared/Data Visualization/MetricBar",
   component: MetricBar,
   tags: ["autodocs"],
   parameters: {

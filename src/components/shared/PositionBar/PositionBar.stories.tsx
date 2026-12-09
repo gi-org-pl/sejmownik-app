@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PositionBar } from "./PositionBar";
 
 const meta = {
-  title: "Shared/PositionBar",
+  title: "Shared/Data Visualization/PositionBar",
   component: PositionBar,
   tags: ["autodocs"],
   parameters: {

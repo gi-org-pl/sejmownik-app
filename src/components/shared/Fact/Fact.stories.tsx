@@ -11,7 +11,7 @@ const POSITION_ARGS = {
 } as const;
 
 const meta: Meta<typeof Fact> = {
-  title: "Shared/Fact",
+  title: "Shared/Data Visualization/Fact",
   component: Fact,
   tags: ["autodocs"],
   parameters: {

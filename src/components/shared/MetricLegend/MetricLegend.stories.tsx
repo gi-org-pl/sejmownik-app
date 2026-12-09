@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MetricLegend } from "./MetricLegend";
 
 const meta: Meta<typeof MetricLegend> = {
-  title: "Shared/MetricLegend",
+  title: "Shared/Data Visualization/MetricLegend",
   component: MetricLegend,
   tags: ["autodocs"],
   parameters: {

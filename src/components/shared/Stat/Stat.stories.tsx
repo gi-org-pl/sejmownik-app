@@ -6,7 +6,7 @@ const VALUE = "412 zł";
 const DESCRIPTION = "Opis";
 
 const meta: Meta<typeof Stat> = {
-  title: "Shared/Stat",
+  title: "Shared/Data Visualization/Stat",
   component: Stat,
   tags: ["autodocs"],
   parameters: {

@@ -17,7 +17,7 @@ const votes = (...values: number[]): SplitBarSegment[] => [
 ];
 
 const meta = {
-  title: "Shared/SplitBar",
+  title: "Shared/Data Visualization/SplitBar",
   component: SplitBar,
   tags: ["autodocs"],
   parameters: {

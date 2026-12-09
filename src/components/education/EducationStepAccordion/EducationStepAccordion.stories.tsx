@@ -59,7 +59,7 @@ const STEPS: EducationStep[] = [
 ];
 
 const meta = {
-  title: "education/EducationStepAccordion",
+  title: "Education/EducationStepAccordion",
   component: EducationStepAccordion,
   tags: ["autodocs"],
   parameters: {

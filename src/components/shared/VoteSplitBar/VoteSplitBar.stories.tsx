@@ -3,7 +3,7 @@ import { VoteSplitBar } from "./VoteSplitBar";
 import type { VoteSplitBarProps } from "./VoteSplitBar.types";
 
 const meta = {
-  title: "Shared/VoteSplitBar",
+  title: "Shared/Data Visualization/VoteSplitBar",
   component: VoteSplitBar,
   tags: ["autodocs"],
   parameters: {
