@@ -12,14 +12,6 @@ const meta = {
       description: {
         component: `
 Short label that says where a bill is right now. Presentational: the parent maps the bill's status to a label and translates it; the component has no list of known stages and one look only. The stage is conveyed by words, not colour. Labels are short, so the text stays on one line and the badge simply grows with it (no width limit, never truncated). An empty or whitespace-only label renders nothing (and warns in development).
-
-### Types
-
-\`\`\`ts
-type BadgeStageProps = {
-  label: string; // "W komisji", "Uchwalona przez Sejm", "W tym tygodniu: II czytanie"
-};
-\`\`\`
         `,
       },
     },

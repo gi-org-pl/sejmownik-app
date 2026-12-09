@@ -5,7 +5,18 @@ import { EducationQuizCard } from "./EducationQuizCard";
 const meta = {
   title: "Education/EducationQuizCard",
   component: EducationQuizCard,
+  tags: ["autodocs"],
   parameters: {
+    docs: {
+      description: {
+        component: `
+Promo card for a quiz: eyebrow, title, short description, pills with the number of questions and the duration, and a start link. Presentational: all text and numbers come from the parent.
+
+Without \`startHref\` the card is shown without the start link.
+
+`,
+      },
+    },
     layout: "padded",
   },
   decorators: [

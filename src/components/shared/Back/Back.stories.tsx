@@ -13,15 +13,6 @@ const meta = {
       description: {
         component: `
 Back link of a detail page. One link (arrow and label) that always leads to \`href\`; it does not use the browser history. The label and the target are built by the parent.
-
-### Types
-
-\`\`\`ts
-type BackProps = {
-  label: string; // "Posłowie · okręg nr 19", "Ustawy"; empty → fallback "Wróć"
-  href: string; // "/poslowie"; empty → nothing is rendered
-};
-\`\`\`
         `,
       },
     },
@@ -60,9 +51,4 @@ export const LongLabel: Story = {
       </div>
     ),
   ],
-};
-
-export const Mobile: Story = {
-  globals: { viewport: { value: "mobile1", isRotated: false } },
-  parameters: { layout: "padded" },
 };

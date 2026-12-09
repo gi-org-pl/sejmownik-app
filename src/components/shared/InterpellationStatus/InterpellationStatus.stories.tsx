@@ -5,6 +5,13 @@ const meta = {
   title: "Shared/InterpellationStatus",
   component: InterpellationStatus,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Status of an interpellation: a round icon and a bold label. The icon and its colour depend on \`status\`; the label is passed by the parent. With an empty label nothing is rendered. An unknown \`status\` shows the label without an icon.
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],

@@ -38,6 +38,17 @@ const SearchToolbarStory = ({
 const meta: Meta<typeof SearchToolbarStory> = {
   title: "Shared/SearchToolbar",
   component: SearchToolbarStory,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+Toolbar of a list: a search field and a sort select. Controlled: the parent keeps \`query\` and \`sort\` and reacts in \`onQueryChange\` and \`onSortChange\`. The sort value type is generic.
+
+`,
+      },
+    },
+  },
 };
 
 export default meta;

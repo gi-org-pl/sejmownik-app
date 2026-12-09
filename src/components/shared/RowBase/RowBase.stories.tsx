@@ -42,6 +42,14 @@ const meta: Meta<typeof RowBase> = {
   title: "Shared/RowBase",
   component: RowBase,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Base of a list row: a title, an optional value, and either a row of tags or one caption (not both). \`end\` is a slot on the right for a status, a kind or a link. \`as\` chooses \`li\` (inside a list) or \`div\`.
+
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],

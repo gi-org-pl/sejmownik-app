@@ -4,6 +4,17 @@ import { ConstituencySummary } from "./ConstituencySummary";
 const meta: Meta<typeof ConstituencySummary> = {
   title: "Mps/ConstituencySummary",
   component: ConstituencySummary,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+One-line summary of a constituency: its number, name and the number of MPs elected there. \`includesAbroadVotes\` adds the note that votes cast abroad are counted in it.
+
+`,
+      },
+    },
+  },
 };
 
 export default meta;

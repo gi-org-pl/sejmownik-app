@@ -17,61 +17,6 @@ const meta: Meta<typeof Stat> = {
 One key figure as a tile: its name, its value and, where useful, a small graphic: a fill bar, a position among all MPs or a six-step level. Presentational: the parent computes percent, position, median and level, formats the value (currency, grouping, percent) and passes text.
 
 The Stat has no fixed width. It fills its column (3 or 4 per row on profile pages) and the graphics stretch with it.
-
-### Variants
-
-| Figma \`Bar\` | Props |
-| --- | --- |
-| None | default variant, \`bar\` none, no \`description\` |
-| Description | default variant, \`bar\` none, with \`description\` |
-| Position | \`bar: { type: "position", ... }\`, caption in \`description\` |
-| Vertical | \`bar: { type: "steps", level }\` |
-| Fill | \`bar: { type: "fill", percent }\` |
-| Kafelek | \`variant: "tile"\` |
-
-The fill and position graphics are drawn by \`Fact\` (\`layout: "barOnly"\`, \`size: "big"\`). The steps are drawn by \`StepsBar\`, used only here.
-
-### Missing and odd data
-
-- \`value: null\` shows "brak danych" in the value's place and draws the graphic empty (fill 0, no marker, level 0). \`0\` is never shown for missing data.
-- \`percent\`, \`position\` and \`level\` set to \`null\` draw an empty graphic.
-- \`percent\` and \`position\` outside 0-100 are clamped for drawing only.
-- \`level\` outside 0-6 or not an integer is clamped and rounded for drawing only.
-- A long value wraps and keeps all its digits. A long label or description wraps and the tile grows in height.
-
-### Accessibility
-
-Label and value are real text (\`dt\` and \`dd\`), read as a pair. The graphics are \`aria-hidden\`. With a position bar a hidden sentence says whether the value is above, below or at the median. With steps a hidden sentence says the level ("poziom 4 z 6"). Colour is never the only carrier of meaning. There are no focusable elements: any link is the parent's job.
-
-### Types
-
-\`\`\`ts
-type StatPosition = {
-  position: number | null; // marker, 0-100
-  medianPosition: number; // tick, 0-100
-  typicalRange?: { from: number; to: number }; // band, 0-100
-};
-
-type StatBar =
-  | { type: "none" }
-  | { type: "fill"; percent: number | null }
-  | ({ type: "position" } & StatPosition)
-  | { type: "steps"; level: number | null }; // 0-6
-
-type StatDefaultProps = {
-  variant?: "default";
-  label: string;
-  value: string | null; // already formatted
-  description?: string; // caption under the graphic
-  bar?: StatBar; // default: none
-};
-
-type StatTileProps = {
-  variant: "tile";
-  value: string | null;
-  caption: string;
-};
-\`\`\`
 `,
       },
     },

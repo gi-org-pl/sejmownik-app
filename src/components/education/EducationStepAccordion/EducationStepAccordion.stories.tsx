@@ -61,7 +61,16 @@ const STEPS: EducationStep[] = [
 const meta = {
   title: "education/EducationStepAccordion",
   component: EducationStepAccordion,
+  tags: ["autodocs"],
   parameters: {
+    docs: {
+      description: {
+        component: `
+Accordion of the numbered steps of the legislative path. Each step has a number, a title, a short description and optional content shown when the step is open. \`initialOpenKey\` opens one step on the first render.
+
+`,
+      },
+    },
     layout: "padded",
   },
   decorators: [

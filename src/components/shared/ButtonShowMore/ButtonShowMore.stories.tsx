@@ -13,17 +13,6 @@ const meta = {
       description: {
         component: `
 Button at the end of a long list that loads the next part. Presentational: the parent decides what "more" means, translates the label, hides the button when nothing is left and shows its own loading state. Placement is chosen by the parent. An empty label renders nothing.
-
-### Types
-
-\`\`\`ts
-type ButtonShowMoreProps = {
-  label: string; // "Pokaż 16 kolejnych", "Starsze głosowania"
-  onClick: () => void;
-  showIcon?: boolean; // chevron after the label; default true
-  disabled?: boolean;
-};
-\`\`\`
         `,
       },
     },

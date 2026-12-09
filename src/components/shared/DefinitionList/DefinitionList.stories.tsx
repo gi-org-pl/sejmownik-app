@@ -5,6 +5,14 @@ const meta = {
   title: "Shared/DefinitionList",
   component: DefinitionList,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Titled list of terms and their descriptions, with an optional info tooltip next to the title and an optional source link under the list. A term with \`description: null\` shows no value. An empty list shows \`emptyMessage\`.
+
+`,
+      },
+    },
     layout: "padded",
   },
   decorators: [

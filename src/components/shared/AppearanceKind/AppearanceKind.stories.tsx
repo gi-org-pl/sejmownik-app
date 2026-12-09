@@ -5,6 +5,13 @@ const meta = {
   title: "Shared/AppearanceKind",
   component: AppearanceKind,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Kind of a parliamentary appearance: a round icon and a bold label. The icon depends on \`kind\`; the label is passed by the parent. With an empty label nothing is rendered. An unknown \`kind\` shows the label without an icon.
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],

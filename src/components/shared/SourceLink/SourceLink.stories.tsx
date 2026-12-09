@@ -5,6 +5,14 @@ const meta = {
   title: "Shared/SourceLink",
   component: SourceLink,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Line with the source of the data. With \`href\` the text is a link, without it plain text.
+
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],

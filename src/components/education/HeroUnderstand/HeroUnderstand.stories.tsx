@@ -4,7 +4,16 @@ import { HeroUnderstand } from "./HeroUnderstand";
 const meta = {
   title: "Education/HeroUnderstand",
   component: HeroUnderstand,
+  tags: ["autodocs"],
   parameters: {
+    docs: {
+      description: {
+        component: `
+Hero of the "Understand" education module: a title and an optional description above the interactive content. Presentational: the text comes from the parent.
+
+`,
+      },
+    },
     layout: "padded",
   },
   decorators: [

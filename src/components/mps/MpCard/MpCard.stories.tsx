@@ -16,6 +16,19 @@ const baseArgs: MpCardProps = {
 const meta: Meta<typeof MpCard> = {
   title: "Mps/MpCard",
   component: MpCard,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+Card of one MP in the list: photo, name, club, participation in votes and a comparison of the MP's interpellations with the median and the typical range. The card links to the MP's profile. Presentational: percent and quartiles are computed by the parent.
+
+\`clubName\`, \`photoUrl\`, \`participationPercent\` and \`interpellations.count\` can be \`null\` when the data is missing.
+
+`,
+      },
+    },
+  },
   decorators: [
     (Story) => (
       <MemoryRouter>
