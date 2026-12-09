@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PageTitle } from "./PageTitle";
+import { SectionHeader } from "./SectionHeader";
 
-const meta: Meta<typeof PageTitle> = {
-  title: "Shared/PageTitle",
-  component: PageTitle,
+const meta: Meta<typeof SectionHeader> = {
+  title: "Shared/SectionHeader",
+  component: SectionHeader,
   tags: ["autodocs"],
   parameters: {
     layout: "padded",
@@ -11,7 +11,7 @@ const meta: Meta<typeof PageTitle> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof PageTitle>;
+type Story = StoryObj<typeof SectionHeader>;
 
 export const Default: Story = {
   args: { title: "Posłowie" },

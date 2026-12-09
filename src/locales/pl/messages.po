@@ -17,13 +17,13 @@ msgstr "{0} kadencja"
 msgid "{0} kadencja, obecna"
 msgstr "{0} kadencja, obecna"
 
-#: src/components/mps/ConstituencySummary/utils/formatMpCount.ts:4
+#: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:22
-msgid "{count} · także głosy oddane za granicą"
-msgstr "{count} · także głosy oddane za granicą"
+#~ msgid "{count} · także głosy oddane za granicą"
+#~ msgstr "{count} · także głosy oddane za granicą"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:30
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
@@ -116,7 +116,7 @@ msgstr "Druk"
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Etap {currentStep} z {totalSteps}"
 
-#: src/pages/poslowie.tsx:151
+#: src/pages/poslowie.tsx:141
 msgid "Filtruj według klubu"
 msgstr "Filtruj według klubu"
 
@@ -140,7 +140,7 @@ msgstr "Gdzie się odbywa"
 msgid "Głosowania"
 msgstr "Głosowania"
 
-#: src/pages/poslowie.tsx:93
+#: src/pages/poslowie.tsx:92
 msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 msgstr "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 
@@ -152,7 +152,7 @@ msgstr "Głosowanie w Sejmie"
 msgid "I czytanie"
 msgstr "I czytanie"
 
-#: src/pages/poslowie.tsx:121
+#: src/pages/poslowie.tsx:120
 msgid "Imię lub nazwisko posła"
 msgstr "Imię lub nazwisko posła"
 
@@ -168,7 +168,7 @@ msgstr "Inne tryby"
 msgid "Interpelacje"
 msgstr "Interpelacje"
 
-#: src/pages/poslowie.tsx:97
+#: src/pages/poslowie.tsx:96
 msgid "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
 msgstr "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
 
@@ -230,11 +230,11 @@ msgstr "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek S
 msgid "na poziomie mediany"
 msgstr "na poziomie mediany"
 
-#: src/pages/poslowie.tsx:79
+#: src/pages/poslowie.tsx:78
 msgid "Nazwisko A–Ż"
 msgstr "Nazwisko A–Ż"
 
-#: src/pages/poslowie.tsx:80
+#: src/pages/poslowie.tsx:79
 msgid "Nazwisko Ż–A"
 msgstr "Nazwisko Ż–A"
 
@@ -276,8 +276,8 @@ msgid "Ogłoszenie"
 msgstr "Ogłoszenie"
 
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:16
-msgid "Okręg nr {number} · {name}"
-msgstr "Okręg nr {number} · {name}"
+#~ msgid "Okręg nr {number} · {name}"
+#~ msgstr "Okręg nr {number} · {name}"
 
 #: src/components/shared/TimeChart/TimeChart.tsx:41
 msgid "Okres: {period}."
@@ -327,7 +327,7 @@ msgstr "poniżej mediany"
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 
-#: src/pages/poslowie.tsx:115
+#: src/pages/poslowie.tsx:114
 msgid "Posłowie"
 msgstr "Posłowie"
 
@@ -335,7 +335,7 @@ msgstr "Posłowie"
 #~ msgid "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 
-#: src/pages/poslowie.tsx:106
+#: src/pages/poslowie.tsx:105
 msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "Posłowie okręgu nr {constituencyNumber}"
 
@@ -446,7 +446,7 @@ msgstr "Sortuj: {currentSortLabel}"
 msgid "Sprawozdanie komisji zawiera"
 msgstr "Sprawozdanie komisji zawiera"
 
-#: src/pages/poslowie.tsx:120
+#: src/pages/poslowie.tsx:119
 msgid "Szukaj posła"
 msgstr "Szukaj posła"
 
@@ -544,11 +544,11 @@ msgstr "Wszystkie"
 msgid "Wykres miesięczny"
 msgstr "Wykres miesięczny"
 
-#: src/pages/poslowie.tsx:140
+#: src/pages/poslowie.tsx:130
 msgid "Wyniki dla „{trimmedQuery}”"
 msgstr "Wyniki dla „{trimmedQuery}”"
 
-#: src/pages/poslowie.tsx:105
+#: src/pages/poslowie.tsx:104
 msgid "Wyniki wyszukiwania"
 msgstr "Wyniki wyszukiwania"
 

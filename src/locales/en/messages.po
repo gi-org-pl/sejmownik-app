@@ -17,13 +17,13 @@ msgstr "{0} term"
 msgid "{0} kadencja, obecna"
 msgstr "{0} term, current"
 
-#: src/components/mps/ConstituencySummary/utils/formatMpCount.ts:4
+#: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{count, plural, one {# MP} other {# MPs}}"
 
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:22
-msgid "{count} · także głosy oddane za granicą"
-msgstr "{count} · including votes cast abroad"
+#~ msgid "{count} · także głosy oddane za granicą"
+#~ msgstr "{count} · including votes cast abroad"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:30
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
@@ -116,7 +116,7 @@ msgstr "Print"
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Stage {currentStep} of {totalSteps}"
 
-#: src/pages/poslowie.tsx:151
+#: src/pages/poslowie.tsx:141
 msgid "Filtruj według klubu"
 msgstr "Filter by club"
 
@@ -140,7 +140,7 @@ msgstr "Where it takes place"
 msgid "Głosowania"
 msgstr "Votes"
 
-#: src/pages/poslowie.tsx:93
+#: src/pages/poslowie.tsx:92
 msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 msgstr "Votes: share of all votes held in this term"
 
@@ -152,7 +152,7 @@ msgstr "Vote in the Sejm"
 msgid "I czytanie"
 msgstr "First reading"
 
-#: src/pages/poslowie.tsx:121
+#: src/pages/poslowie.tsx:120
 msgid "Imię lub nazwisko posła"
 msgstr "MP's first or last name"
 
@@ -168,7 +168,7 @@ msgstr "Other procedures"
 msgid "Interpelacje"
 msgstr "Interpellations"
 
-#: src/pages/poslowie.tsx:97
+#: src/pages/poslowie.tsx:96
 msgid "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
 msgstr "Interpellations: position among {totalMpCount} MPs, the line = Sejm median ({medianLabel})"
 
@@ -230,11 +230,11 @@ msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bi
 msgid "na poziomie mediany"
 msgstr "at the median"
 
-#: src/pages/poslowie.tsx:79
+#: src/pages/poslowie.tsx:78
 msgid "Nazwisko A–Ż"
 msgstr "Surname A–Z"
 
-#: src/pages/poslowie.tsx:80
+#: src/pages/poslowie.tsx:79
 msgid "Nazwisko Ż–A"
 msgstr "Surname Z–A"
 
@@ -276,8 +276,8 @@ msgid "Ogłoszenie"
 msgstr "Publication"
 
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:16
-msgid "Okręg nr {number} · {name}"
-msgstr "Constituency no. {number} · {name}"
+#~ msgid "Okręg nr {number} · {name}"
+#~ msgstr "Constituency no. {number} · {name}"
 
 #: src/components/shared/TimeChart/TimeChart.tsx:41
 msgid "Okres: {period}."
@@ -327,7 +327,7 @@ msgstr "below the median"
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
 
-#: src/pages/poslowie.tsx:115
+#: src/pages/poslowie.tsx:114
 msgid "Posłowie"
 msgstr "MPs"
 
@@ -335,7 +335,7 @@ msgstr "MPs"
 #~ msgid "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "MPs of the Sejm, term {term}. Find your constituency by town or an MP by surname."
 
-#: src/pages/poslowie.tsx:106
+#: src/pages/poslowie.tsx:105
 msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "MPs of constituency no. {constituencyNumber}"
 
@@ -446,7 +446,7 @@ msgstr "Sort: {currentSortLabel}"
 msgid "Sprawozdanie komisji zawiera"
 msgstr "The committee report contains"
 
-#: src/pages/poslowie.tsx:120
+#: src/pages/poslowie.tsx:119
 msgid "Szukaj posła"
 msgstr "Search for an MP"
 
@@ -544,11 +544,11 @@ msgstr "All"
 msgid "Wykres miesięczny"
 msgstr "Monthly chart"
 
-#: src/pages/poslowie.tsx:140
+#: src/pages/poslowie.tsx:130
 msgid "Wyniki dla „{trimmedQuery}”"
 msgstr "Results for “{trimmedQuery}”"
 
-#: src/pages/poslowie.tsx:105
+#: src/pages/poslowie.tsx:104
 msgid "Wyniki wyszukiwania"
 msgstr "Search results"
 

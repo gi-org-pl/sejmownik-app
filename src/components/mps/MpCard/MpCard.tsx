@@ -42,9 +42,7 @@ export const MpCard = ({
           kind="position"
           label={t`Interpelacje`}
           value={count}
-          position={
-            count === null ? null : getScalePosition(count, scaleMax)
-          }
+          position={count === null ? null : getScalePosition(count, scaleMax)}
           medianPosition={getScalePosition(median, scaleMax)}
           typicalRange={{
             from: getScalePosition(q1, scaleMax),
