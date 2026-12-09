@@ -41,7 +41,7 @@ msgstr "{mpCount} MPs in the Sejm. Find your constituency by town or an MP by su
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
 
-#: src/components/mps/MpsList/MpsList.tsx:119
+#: src/components/mps/MpsList/MpsList.tsx:120
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# MP} other {# MPs}}"
 
@@ -56,8 +56,6 @@ msgstr "no data"
 
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
-#: src/components/shared/MetricBar/MetricBar.tsx:77
-#: src/components/shared/MetricBar/MetricBar.tsx:117
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:16
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
@@ -76,11 +74,11 @@ msgstr "No data about the term"
 msgid "Brak danych o klubie"
 msgstr "No data about the club"
 
-#: src/components/mps/MpsList/MpsList.tsx:108
+#: src/components/mps/MpsList/MpsList.tsx:109
 msgid "Brak danych o posłach"
 msgstr "No MP data available"
 
-#: src/components/mps/MpCard/MpCard.tsx:19
+#: src/components/mps/MpCard/MpCard.tsx:20
 #: src/components/mps/MpCard/MpCardHeader/MpCardHeader.tsx:28
 msgid "Brak klubu"
 msgstr "No club"
@@ -138,7 +136,7 @@ msgstr "if no date is set, it enters into force 14 days after publication"
 msgid "Gdzie się odbywa"
 msgstr "Where it takes place"
 
-#: src/components/mps/MpCard/MpCard.tsx:37
+#: src/components/mps/MpCard/MpCard.tsx:38
 msgid "Głosowania"
 msgstr "Votes"
 
@@ -213,8 +211,8 @@ msgid "Marszałek Sejmu przekazuje uchwaloną ustawę Marszałkowi Senatu. Senat
 msgstr "The Marshal of the Sejm passes the adopted act to the Marshal of the Senate. The Senate has 30 days to take a position."
 
 #: src/components/shared/MetricBar/MetricBar.tsx:150
-msgid "mediana: {formattedMedian}"
-msgstr "median: {formattedMedian}"
+#~ msgid "mediana: {formattedMedian}"
+#~ msgstr "median: {formattedMedian}"
 
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:21
 msgid "Miesiąc"
@@ -249,11 +247,11 @@ msgstr "Did not vote"
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "pass no resolution: the act then keeps the Sejm's wording and goes to the President"
 
-#: src/components/mps/MpsList/MpsList.tsx:105
+#: src/components/mps/MpsList/MpsList.tsx:106
 msgid "Nie znaleziono posłów"
 msgstr "No MPs found"
 
-#: src/components/mps/MpsList/MpsList.tsx:103
+#: src/components/mps/MpsList/MpsList.tsx:104
 msgid "Nie znaleziono posłów dla „{query}”"
 msgstr "No MPs found for “{query}”"
 
@@ -317,7 +315,7 @@ msgstr "sign the act and order its publication in the Journal of Laws"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "the signed act is published in the Journal of Laws"
 
-#: src/components/mps/MpsList/MpsList.tsx:154
+#: src/components/mps/MpsList/MpsList.tsx:155
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 
@@ -567,7 +565,7 @@ msgstr "Yes"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
-#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:96
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:97
 msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 msgstr "For: {forText}, Against: {againstText}, Abstained: {abstainText}, Did not vote: {absentText}"
 

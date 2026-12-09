@@ -1,10 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import { Link } from "react-router";
-import { MetricBar } from "@/components/shared/MetricBar/MetricBar";
+import { Fact } from "@/components/shared/Fact/Fact";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { PATHS } from "@/constants/paths";
 import type { MpCardProps } from "./MpCard.types";
 import { MpCardHeader } from "./MpCardHeader/MpCardHeader";
+import { getScalePosition } from "./utils/getScalePosition";
 
 export const MpCard = ({
   id,
@@ -17,6 +18,7 @@ export const MpCard = ({
 }: MpCardProps) => {
   const { t } = useLingui();
   const accessibleName = `${firstName} ${lastName}, ${clubName ?? t`Brak klubu`}`;
+  const { count, median, q1, q3, scaleMax } = interpellations;
 
   return (
     <Link
@@ -31,21 +33,23 @@ export const MpCard = ({
         photoUrl={photoUrl}
       />
       <div className="flex flex-col gap-4">
-        <MetricBar
-          variant="percent"
-          layout="stacked"
+        <Fact
+          kind="fill"
           label={t`Głosowania`}
           percent={participationPercent}
         />
-        <MetricBar
-          variant="median"
-          layout="stacked"
+        <Fact
+          kind="position"
           label={t`Interpelacje`}
-          value={interpellations.count}
-          median={interpellations.median}
-          q1={interpellations.q1}
-          q3={interpellations.q3}
-          scaleMax={interpellations.scaleMax}
+          value={count}
+          position={
+            count === null ? null : getScalePosition(count, scaleMax)
+          }
+          medianPosition={getScalePosition(median, scaleMax)}
+          typicalRange={{
+            from: getScalePosition(q1, scaleMax),
+            to: getScalePosition(q3, scaleMax),
+          }}
         />
       </div>
     </Link>

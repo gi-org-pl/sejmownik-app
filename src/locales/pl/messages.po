@@ -41,7 +41,7 @@ msgstr "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo pos
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 
-#: src/components/mps/MpsList/MpsList.tsx:119
+#: src/components/mps/MpsList/MpsList.tsx:120
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 
@@ -56,8 +56,6 @@ msgstr "brak danych"
 
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
-#: src/components/shared/MetricBar/MetricBar.tsx:77
-#: src/components/shared/MetricBar/MetricBar.tsx:117
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:16
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
@@ -76,11 +74,11 @@ msgstr "Brak danych o kadencji"
 msgid "Brak danych o klubie"
 msgstr "Brak danych o klubie"
 
-#: src/components/mps/MpsList/MpsList.tsx:108
+#: src/components/mps/MpsList/MpsList.tsx:109
 msgid "Brak danych o posłach"
 msgstr "Brak danych o posłach"
 
-#: src/components/mps/MpCard/MpCard.tsx:19
+#: src/components/mps/MpCard/MpCard.tsx:20
 #: src/components/mps/MpCard/MpCardHeader/MpCardHeader.tsx:28
 msgid "Brak klubu"
 msgstr "Brak klubu"
@@ -138,7 +136,7 @@ msgstr "gdy terminu nie ma, wchodzi w życie po 14 dniach od ogłoszenia"
 msgid "Gdzie się odbywa"
 msgstr "Gdzie się odbywa"
 
-#: src/components/mps/MpCard/MpCard.tsx:37
+#: src/components/mps/MpCard/MpCard.tsx:38
 msgid "Głosowania"
 msgstr "Głosowania"
 
@@ -213,8 +211,8 @@ msgid "Marszałek Sejmu przekazuje uchwaloną ustawę Marszałkowi Senatu. Senat
 msgstr "Marszałek Sejmu przekazuje uchwaloną ustawę Marszałkowi Senatu. Senat ma 30 dni na stanowisko."
 
 #: src/components/shared/MetricBar/MetricBar.tsx:150
-msgid "mediana: {formattedMedian}"
-msgstr "mediana: {formattedMedian}"
+#~ msgid "mediana: {formattedMedian}"
+#~ msgstr "mediana: {formattedMedian}"
 
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:21
 msgid "Miesiąc"
@@ -249,11 +247,11 @@ msgstr "Nie głosował"
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 
-#: src/components/mps/MpsList/MpsList.tsx:105
+#: src/components/mps/MpsList/MpsList.tsx:106
 msgid "Nie znaleziono posłów"
 msgstr "Nie znaleziono posłów"
 
-#: src/components/mps/MpsList/MpsList.tsx:103
+#: src/components/mps/MpsList/MpsList.tsx:104
 msgid "Nie znaleziono posłów dla „{query}”"
 msgstr "Nie znaleziono posłów dla „{query}”"
 
@@ -317,7 +315,7 @@ msgstr "podpisać ustawę i zarządzić jej ogłoszenie w Dzienniku Ustaw"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 
-#: src/components/mps/MpsList/MpsList.tsx:154
+#: src/components/mps/MpsList/MpsList.tsx:155
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Pokaż wszystkich ({totalCount})"
 
@@ -567,7 +565,7 @@ msgstr "Za"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "Za: {forText}, Przeciw: {againstText}"
 
-#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:96
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:97
 msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 msgstr "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 
