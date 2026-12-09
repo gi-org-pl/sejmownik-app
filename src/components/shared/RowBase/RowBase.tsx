@@ -50,9 +50,9 @@ export const RowBase = ({
   }
 
   return (
-    <Element className="flex w-full list-none flex-col items-start gap-4 py-3 md:flex-row md:items-center md:gap-6">
-      <div className="flex w-full min-w-0 flex-col gap-1.5 md:w-auto md:flex-1">
-        <p className="m-0 text-base leading-5 font-bold wrap-anywhere text-gi-primary">
+    <Element className="flex w-full list-none flex-col items-start gap-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6">
+      <div className="flex w-full min-w-0 flex-col gap-1.5 md:w-auto md:max-w-3/5 md:flex-1">
+        <p className="m-0 line-clamp-2 text-base leading-5 font-bold wrap-anywhere text-gi-primary">
           {title}
         </p>
 
@@ -67,7 +67,7 @@ export const RowBase = ({
         ) : null}
 
         {hasCaption ? (
-          <p className="m-0 text-sm leading-4 font-normal wrap-anywhere text-gi-dark-gray">
+          <p className="m-0 line-clamp-2 text-sm leading-4 font-normal wrap-anywhere text-gi-dark-gray">
             {caption}
           </p>
         ) : null}
@@ -76,7 +76,7 @@ export const RowBase = ({
       {hasValue || hasEnd ? (
         <div className="flex max-w-full flex-col items-start gap-4 has-[>:only-child:empty]:hidden md:max-w-3/5 md:shrink-0 md:flex-row md:items-center md:justify-end md:gap-6">
           {hasValue ? (
-            <p className="m-0 max-w-full min-w-0 text-base leading-5 font-bold wrap-anywhere text-gi-primary md:text-right">
+            <p className="m-0 line-clamp-2 max-w-full min-w-0 text-base leading-5 font-bold wrap-anywhere text-gi-primary md:text-right">
               {value}
             </p>
           ) : null}

@@ -145,6 +145,15 @@ export const LongValue: Story = {
   },
 };
 
+export const LongBothSides: Story = {
+  args: {
+    title:
+      "Interpelacja nr 1234 w sprawie dostępności leków onkologicznych i szczepionek refundowanych dla dzieci i osób starszych w województwach przygranicznych",
+    value:
+      "poniedziałek i środa 9:00-17:00, wtorek i czwartek 11:00-19:00, piątek 9:00-14:00 po wcześniejszym umówieniu telefonicznym",
+  },
+};
+
 export const Caption: Story = {
   args: MEMBERSHIP,
 };

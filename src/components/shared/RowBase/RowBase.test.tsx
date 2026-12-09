@@ -239,6 +239,23 @@ describe("<RowBase />", () => {
     });
   });
 
+  describe("given long texts on both sides", () => {
+    it("limits the title and the value to two lines", () => {
+      renderRow({ title: LONG_TEXT, value: `${LONG_TEXT} zł` });
+
+      expect(screen.getByText(LONG_TEXT)).toHaveClass("line-clamp-2");
+      expect(screen.getByText(`${LONG_TEXT} zł`)).toHaveClass("line-clamp-2");
+    });
+  });
+
+  describe("given a long caption", () => {
+    it("limits the caption to two lines", () => {
+      renderRow({ title: TITLE, caption: LONG_TEXT });
+
+      expect(screen.getByText(LONG_TEXT)).toHaveClass("line-clamp-2");
+    });
+  });
+
   describe("given an empty value", () => {
     it.each([
       "",
