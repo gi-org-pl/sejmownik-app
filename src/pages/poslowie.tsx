@@ -5,8 +5,8 @@ import { formatMpCount } from "@/components/mps/ConstituencySummary/utils/format
 import { MpsList } from "@/components/mps/MpsList/MpsList";
 import { MpsPageHeader } from "@/components/mps/MpsPageHeader/MpsPageHeader";
 import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
-import { Footer } from "@/components/shared/Footer/Footer";
-import { Header } from "@/components/shared/Header/Header";
+import { Footer } from "@/components/layout/Footer/Footer";
+import { Header } from "@/components/layout/Header/Header";
 import { MetricLegend } from "@/components/shared/MetricLegend/MetricLegend";
 import { SearchToolbar } from "@/components/shared/SearchToolbar/SearchToolbar";
 import type { SearchToolbarSortOption } from "@/components/shared/SearchToolbar/SearchToolbar.types";

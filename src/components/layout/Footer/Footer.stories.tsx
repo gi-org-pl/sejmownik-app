@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router";
 import { Footer } from "./Footer";
 
 const meta: Meta<typeof Footer> = {
-  title: "Shared/Footer",
+  title: "Layout/Footer",
   component: Footer,
   decorators: [
     (Story) => (

@@ -4,8 +4,8 @@ import { EducationStepAccordion } from "@/components/education/EducationStepAcco
 import type { EducationStep } from "@/components/education/EducationStepAccordion/EducationStepAccordion.types";
 import { EducationStepNotes } from "@/components/education/EducationStepNotes/EducationStepNotes";
 import { DefinitionList } from "@/components/shared/DefinitionList/DefinitionList";
-import { Footer } from "@/components/shared/Footer/Footer";
-import { Header } from "@/components/shared/Header/Header";
+import { Footer } from "@/components/layout/Footer/Footer";
+import { Header } from "@/components/layout/Header/Header";
 import {
   EDUCATION_GLOSSARY_INFO,
   EDUCATION_GLOSSARY_ITEMS,
