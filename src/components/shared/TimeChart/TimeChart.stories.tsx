@@ -3,7 +3,7 @@ import { TimeChart } from "./TimeChart";
 import { series, TERM } from "./TimeChart.fixtures";
 
 const meta = {
-  title: "Shared/TimeChart",
+  title: "Shared/Data Visualization/TimeChart",
   component: TimeChart,
   tags: ["autodocs"],
   parameters: {

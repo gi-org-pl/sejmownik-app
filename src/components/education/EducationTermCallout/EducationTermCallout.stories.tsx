@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CalloutWhatChanged } from "./CalloutWhatChanged";
+import { EducationTermCallout } from "./EducationTermCallout";
 
 const meta = {
-  title: "Shared/CalloutWhatChanged",
-  component: CalloutWhatChanged,
+  title: "Education/EducationTermCallout",
+  component: EducationTermCallout,
+  tags: ["autodocs"],
   parameters: {
     layout: "padded",
     docs: {
@@ -35,7 +36,7 @@ const meta = {
       </>
     ),
   },
-} satisfies Meta<typeof CalloutWhatChanged>;
+} satisfies Meta<typeof EducationTermCallout>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -81,18 +82,4 @@ export const LongText: Story = {
       </p>
     ),
   },
-};
-
-export const HeadingLevel2: Story = {
-  args: { headingLevel: 2 },
-};
-
-export const Narrow: Story = {
-  decorators: [
-    (Story) => (
-      <div style={{ width: 320 }}>
-        <Story />
-      </div>
-    ),
-  ],
 };

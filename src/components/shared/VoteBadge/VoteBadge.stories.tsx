@@ -12,27 +12,6 @@ const meta = {
       description: {
         component: `
 Badge showing how an MP voted. Meaning comes from the icon **and** the text label (not colour alone).
-
-### Types
-
-\`\`\`ts
-type Vote = "yes" | "no" | "abstain" | "absent";
-
-type VoteBadgeProps = {
-  vote: Vote | null; // null = no vote recorded → "brak danych"
-  showLabel?: boolean; // default true; false = visual icon only (label remains as sr-only text)
-};
-\`\`\`
-
-### Vote → UI
-
-| \`vote\` | Label | Icon |
-| --- | --- | --- |
-| \`"yes"\` | Za | Green circle + check |
-| \`"no"\` | Przeciw | Red circle + cross |
-| \`"abstain"\` | Wstrzymał się | Ash circle + dark tilde |
-| \`"absent"\` | Nie głosował | Outlined circle + minus |
-| \`null\` | brak danych | Outlined circle, no icon |
         `,
       },
     },

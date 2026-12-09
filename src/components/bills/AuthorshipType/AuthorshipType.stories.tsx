@@ -13,17 +13,6 @@ const meta = {
       description: {
         component: `
 One line that says who submitted a bill. Without \`onClick\` it is plain text; with \`onClick\` it is a disclosure button with a chevron that opens the list of MPs, which the parent draws and whose state it passes as \`expanded\`. The parent words the submitter; an empty one renders nothing. The seven Figma types differ only in the submitter and in \`onClick\`.
-
-### Types
-
-\`\`\`ts
-type AuthorshipTypeProps = {
-  submitter: string; // "Rada Ministrów", "Senat RP", "Grupa posłów (17)"
-  onClick?: () => void; // present = the line is a button
-  expanded?: boolean; // state of the list; only used with onClick
-  ariaControls?: string; // id of the list; only used with onClick
-};
-\`\`\`
         `,
       },
     },

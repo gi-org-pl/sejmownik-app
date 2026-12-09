@@ -50,6 +50,17 @@ const FilterChipsStory = ({
 const meta: Meta<typeof FilterChipsStory> = {
   title: "Shared/FilterChips",
   component: FilterChipsStory,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+Row of chips that filter a list by one option, e.g. a club. The first chip clears the filter and shows \`totalCount\`; the others show the count of their option. Controlled: the parent keeps \`selectedId\` (\`null\` means no filter) and reacts in \`onSelect\`.
+
+`,
+      },
+    },
+  },
 };
 
 export default meta;

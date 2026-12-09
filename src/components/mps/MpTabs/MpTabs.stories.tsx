@@ -37,6 +37,14 @@ const meta = {
     ),
   ],
   parameters: {
+    docs: {
+      description: {
+        component: `
+Tabs of an MP profile. Each tab is a link, and \`activeId\` marks the current one. Presentational: the parent builds the tabs and the hrefs.
+
+`,
+      },
+    },
     layout: "padded",
   },
   args: {
@@ -64,9 +72,4 @@ export const FewerTabs: Story = {
       ["overview", "votings", "contact"].includes(tab.id),
     ),
   },
-};
-
-export const Mobile: Story = {
-  args: { activeId: "expenses" },
-  globals: { viewport: { value: "mobile1", isRotated: false } },
 };

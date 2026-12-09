@@ -3,7 +3,7 @@ import { VoteAxis } from "./VoteAxis";
 import type { VoteAxisProps } from "./VoteAxis.types";
 
 const meta = {
-  title: "Shared/VoteAxis",
+  title: "Shared/Data Visualization/VoteAxis",
   component: VoteAxis,
   tags: ["autodocs"],
   parameters: {

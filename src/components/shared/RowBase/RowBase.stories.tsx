@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RowKind } from "@/components/mps/RowKind/RowKind";
-import { RowStatus } from "@/components/mps/RowStatus/RowStatus";
+import { AppearanceKind } from "@/components/shared/AppearanceKind/AppearanceKind";
+import { InterpellationStatus } from "@/components/shared/InterpellationStatus/InterpellationStatus";
 import { PillTab } from "../PillTab/PillTab";
 import { RowBase } from "./RowBase";
 import type { RowBaseProps } from "./RowBase.types";
@@ -12,13 +12,13 @@ const COMMITTEE = "Komisja Sprawiedliwości i Praw Człowieka";
 const INTERPELLATION: RowBaseProps = {
   title: INTERPELLATION_TITLE,
   tags: ["Do: Ministra Zdrowia", "złożona 3.10.2026", "odpowiedź 12.10.2026"],
-  end: <RowStatus tone="positive" label="Odpowiedź" />,
+  end: <InterpellationStatus status="positive" label="Odpowiedź" />,
 };
 
 const SPEECH: RowBaseProps = {
   title: "Projekt ustawy o zmianie ustawy o podatku dochodowym",
   tags: SPEECH_TAGS,
-  end: <RowKind kind="debate" label="Debata" />,
+  end: <AppearanceKind kind="debate" label="Debata" />,
 };
 
 const EXPENSE: RowBaseProps = {
@@ -42,6 +42,14 @@ const meta: Meta<typeof RowBase> = {
   title: "Shared/RowBase",
   component: RowBase,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Base of a list row: a title, an optional value, and either a row of tags or one caption (not both). \`end\` is a slot on the right for a status, a kind or a link. \`as\` chooses \`li\` (inside a list) or \`div\`.
+
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],
@@ -55,8 +63,8 @@ const meta: Meta<typeof RowBase> = {
       options: ["none", "status", "speech", "bill"],
       mapping: {
         none: undefined,
-        status: <RowStatus tone="positive" label="Odpowiedź" />,
-        speech: <RowKind kind="debate" label="Debata" />,
+        status: <InterpellationStatus status="positive" label="Odpowiedź" />,
+        speech: <AppearanceKind kind="debate" label="Debata" />,
         bill: (
           <div className="flex flex-wrap gap-2">
             <PillTab label="Sprawozdawczyni" />
@@ -93,7 +101,7 @@ export const InterpellationPending: Story = {
   args: {
     title: INTERPELLATION_TITLE,
     tags: ["Do: Ministra Zdrowia", "złożona 10.11.2026", "termin 1.12.2026"],
-    end: <RowStatus tone="pending" label="Zostało 9 dni" />,
+    end: <InterpellationStatus status="pending" label="Zostało 9 dni" />,
   },
 };
 

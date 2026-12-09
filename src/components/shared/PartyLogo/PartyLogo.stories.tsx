@@ -13,21 +13,6 @@ const meta = {
       description: {
         component: `
 A party shown by its logo, optionally with its name. Logo and name come from the data; there is no variant per party.
-
-### Types
-
-\`\`\`ts
-type PartyLogoSize = "large" | "small";
-
-type PartyLogoProps = {
-  name: string; // empty = renders nothing (warns in development)
-  logoSrc?: string; // absent or failing to load = circle with the first letter
-  size?: PartyLogoSize; // default "large"
-  showName?: boolean; // default false
-};
-\`\`\`
-
-With \`showName\` the name is the text and the logo is decorative; without it the logo is named by the party name.
         `,
       },
     },

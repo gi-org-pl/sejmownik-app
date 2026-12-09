@@ -47,6 +47,17 @@ const createMps = (count: number): MpCardProps[] =>
 const meta: Meta<typeof MpsList> = {
   title: "Mps/MpsList",
   component: MpsList,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+Grid of MP cards with a "show all" button. The list arrives already filtered and sorted by the parent page. It shows the first \`initialVisibleCount\` cards (default 12) and the button reveals the rest. When the list is empty it shows a message chosen by \`emptyReason\`.
+
+`,
+      },
+    },
+  },
   decorators: [
     (Story) => (
       <MemoryRouter>

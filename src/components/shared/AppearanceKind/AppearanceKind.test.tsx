@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import type { MockInstance } from "vitest";
-import { RowKind } from "./RowKind";
-import { ROW_KIND_ICON_TEST_ID } from "./RowKind.constants";
-import type { RowKindName } from "./RowKind.types";
+import { AppearanceKind } from "./AppearanceKind";
+import { APPEARANCE_KIND_ICON_TEST_ID } from "./AppearanceKind.constants";
+import type { AppearanceKindName } from "./AppearanceKind.types";
 
-const CASES: [RowKindName, string][] = [
+const CASES: [AppearanceKindName, string][] = [
   ["debate", "Debata"],
   ["statement", "Oświadczenie"],
   ["question", "Pytanie"],
@@ -13,7 +13,7 @@ const CASES: [RowKindName, string][] = [
 const LONG_LABEL =
   "Sprawa formalna dotycząca przerwy w obradach i zwołania Konwentu Seniorów";
 
-describe("<RowKind />", () => {
+describe("<AppearanceKind />", () => {
   let warn: MockInstance<typeof console.warn>;
 
   beforeEach(() => {
@@ -27,7 +27,7 @@ describe("<RowKind />", () => {
 
   describe("given each kind", () => {
     it.each(CASES)("renders the label as text for %s", (kind, label) => {
-      render(<RowKind kind={kind} label={label} />);
+      render(<AppearanceKind kind={kind} label={label} />);
 
       expect(screen.getByText(label)).toBeInTheDocument();
       expect(warn).not.toHaveBeenCalled();
@@ -35,8 +35,12 @@ describe("<RowKind />", () => {
 
     it("renders a different decorative icon for each kind", () => {
       const icons = CASES.map(([kind, label]) => {
-        const { unmount } = render(<RowKind kind={kind} label={label} />);
-        const markup = screen.getByTestId(ROW_KIND_ICON_TEST_ID).outerHTML;
+        const { unmount } = render(
+          <AppearanceKind kind={kind} label={label} />,
+        );
+        const markup = screen.getByTestId(
+          APPEARANCE_KIND_ICON_TEST_ID,
+        ).outerHTML;
         unmount();
         return markup;
       });
@@ -47,23 +51,27 @@ describe("<RowKind />", () => {
 
   describe("given any kind", () => {
     it.each(CASES)("marks the %s icon aria-hidden", (kind, label) => {
-      render(<RowKind kind={kind} label={label} />);
+      render(<AppearanceKind kind={kind} label={label} />);
 
-      expect(screen.getByTestId(ROW_KIND_ICON_TEST_ID)).toHaveAttribute(
+      expect(screen.getByTestId(APPEARANCE_KIND_ICON_TEST_ID)).toHaveAttribute(
         "aria-hidden",
         "true",
       );
     });
 
     it("reads the label once", () => {
-      const { container } = render(<RowKind kind="debate" label="Debata" />);
+      const { container } = render(
+        <AppearanceKind kind="debate" label="Debata" />,
+      );
 
       expect(screen.getAllByText("Debata")).toHaveLength(1);
       expect(container).toHaveTextContent(/^Debata$/);
     });
 
     it("renders no focusable elements", () => {
-      const { container } = render(<RowKind kind="question" label="Pytanie" />);
+      const { container } = render(
+        <AppearanceKind kind="question" label="Pytanie" />,
+      );
 
       expect(
         container.querySelector("a, button, input, [tabindex]"),
@@ -73,7 +81,7 @@ describe("<RowKind />", () => {
 
   describe("given a long label", () => {
     it("keeps the full label in the DOM", () => {
-      render(<RowKind kind="procedural" label={LONG_LABEL} />);
+      render(<AppearanceKind kind="procedural" label={LONG_LABEL} />);
 
       expect(screen.getByText(LONG_LABEL)).toBeInTheDocument();
     });
@@ -81,11 +89,13 @@ describe("<RowKind />", () => {
 
   describe("given an empty label", () => {
     it.each(["", "   "])("renders nothing and warns for %j", (label) => {
-      const { container } = render(<RowKind kind="debate" label={label} />);
+      const { container } = render(
+        <AppearanceKind kind="debate" label={label} />,
+      );
 
       expect(container).toBeEmptyDOMElement();
       expect(warn).toHaveBeenCalledWith(
-        "RowKind: empty label, nothing is rendered.",
+        "AppearanceKind: empty label, nothing is rendered.",
       );
     });
   });
@@ -95,14 +105,16 @@ describe("<RowKind />", () => {
       "unknown",
       "toString",
     ])("renders the label without an icon and warns for %s", (kind) => {
-      render(<RowKind kind={kind as RowKindName} label="Korekta" />);
+      render(
+        <AppearanceKind kind={kind as AppearanceKindName} label="Korekta" />,
+      );
 
       expect(screen.getByText("Korekta")).toBeInTheDocument();
       expect(
-        screen.queryByTestId(ROW_KIND_ICON_TEST_ID),
+        screen.queryByTestId(APPEARANCE_KIND_ICON_TEST_ID),
       ).not.toBeInTheDocument();
       expect(warn).toHaveBeenCalledWith(
-        `RowKind: unknown kind "${kind}", no icon is rendered.`,
+        `AppearanceKind: unknown kind "${kind}", no icon is rendered.`,
       );
     });
   });
@@ -111,7 +123,7 @@ describe("<RowKind />", () => {
     it("does not warn", () => {
       vi.stubEnv("DEV", false);
 
-      render(<RowKind kind="debate" label="" />);
+      render(<AppearanceKind kind="debate" label="" />);
 
       expect(warn).not.toHaveBeenCalled();
     });

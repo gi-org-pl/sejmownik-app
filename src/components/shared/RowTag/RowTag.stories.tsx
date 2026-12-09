@@ -5,6 +5,14 @@ const meta = {
   title: "Shared/RowTag",
   component: RowTag,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Small tag in a list row, e.g. a date or a topic. Its text is passed as \`children\`.
+
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],

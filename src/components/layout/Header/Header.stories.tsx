@@ -15,7 +15,7 @@ const HeaderStory = ({ initialPath }: HeaderStoryProps) => (
 );
 
 const meta: Meta<typeof HeaderStory> = {
-  title: "Shared/Header",
+  title: "Layout/Header",
   component: HeaderStory,
   parameters: {
     layout: "fullscreen",

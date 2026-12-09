@@ -31,6 +31,14 @@ const meta = {
   title: "Shared/ModuleHead",
   component: ModuleHead,
   parameters: {
+    docs: {
+      description: {
+        component: `
+Heading of a page module, with an optional info button. The button appears when \`onInfoClick\` is given and is named by \`infoLabel\`. \`as\` sets the heading level.
+
+`,
+      },
+    },
     layout: "padded",
   },
   tags: ["autodocs"],

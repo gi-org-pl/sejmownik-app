@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from "react";
-import type { CalloutWhatChangedProps } from "./CalloutWhatChanged.types";
+import type { EducationTermCalloutProps } from "./EducationTermCallout.types";
 
 const LINK_CLASS_NAME =
   "[&_a]:font-medium [&_a]:text-white [&_a]:underline [&_a]:underline-offset-2 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-white";
@@ -9,14 +9,14 @@ const hasContent = (children: ReactNode) =>
     (child) => typeof child !== "string" || child.trim() !== "",
   );
 
-export const CalloutWhatChanged = ({
+export const EducationTermCallout = ({
   title,
   children,
   headingLevel = 3,
-}: CalloutWhatChangedProps) => {
+}: EducationTermCalloutProps) => {
   if (!title || title.trim() === "" || !hasContent(children)) {
     if (import.meta.env.DEV) {
-      console.warn("CalloutWhatChanged: title or children are missing");
+      console.warn("EducationTermCallout: title or children are missing");
     }
     return null;
   }

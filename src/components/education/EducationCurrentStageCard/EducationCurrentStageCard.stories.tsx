@@ -31,7 +31,18 @@ const EducationCurrentStageCardStory = (
 const meta = {
   title: "Education/EducationCurrentStageCard",
   component: EducationCurrentStageCardStory,
+  tags: ["autodocs"],
   parameters: {
+    docs: {
+      description: {
+        component: `
+Card that shows where a bill is right now, for the education page. A badge with a label, the bill title, a progress bar over the legislative steps, an optional status line and a link to the bill. Presentational: the parent passes the bill and the link.
+
+Without a bill (\`bill: null\` or omitted) the card has nothing to show about progress. \`currentStep\` empty means the bill has not started.
+
+`,
+      },
+    },
     layout: "fullscreen",
   },
   args: {

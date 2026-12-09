@@ -33,6 +33,7 @@ const currentMp: MpProfileHeaderProps = {
 const meta = {
   title: "Mps/MpProfileHeader",
   component: MpProfileHeader,
+  tags: ["autodocs"],
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -41,6 +42,14 @@ const meta = {
     ),
   ],
   parameters: {
+    docs: {
+      description: {
+        component: `
+Header of an MP profile page: photo, name, a link to the club and the list of terms with the current one marked. Presentational: the parent passes the data and the links.
+
+`,
+      },
+    },
     layout: "fullscreen",
   },
   args: currentMp,

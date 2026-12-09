@@ -1,11 +1,15 @@
 import { useEffect, useId } from "react";
 import { Link } from "react-router";
+import { ArrowButton } from "@/components/shared/ArrowButton/ArrowButton";
+import { EXTERNAL_HREF_PATTERN } from "@/components/shared/ArrowButton/ArrowButton.constants";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import { ArrowButton } from "../ArrowButton/ArrowButton";
-import { EXTERNAL_HREF_PATTERN } from "../ArrowButton/ArrowButton.constants";
-import type { CtaBannerProps } from "./CtaBanner.types";
+import type { EducationLinkBannerProps } from "./EducationLinkBanner.types";
 
-export const CtaBanner = ({ title, description, href }: CtaBannerProps) => {
+export const EducationLinkBanner = ({
+  title,
+  description,
+  href,
+}: EducationLinkBannerProps) => {
   const titleId = useId();
   const descriptionId = useId();
   const isComplete = [title, description, href].every((value) =>
@@ -15,7 +19,7 @@ export const CtaBanner = ({ title, description, href }: CtaBannerProps) => {
   useEffect(() => {
     if (import.meta.env.DEV && !isComplete) {
       console.warn(
-        "CtaBanner: missing title, description or href, nothing is rendered.",
+        "EducationLinkBanner: missing title, description or href, nothing is rendered.",
       );
     }
   }, [isComplete]);
