@@ -38,21 +38,52 @@ const MEMBERSHIP: RowBaseProps = {
   value: "11 z 12 posiedzeń",
 };
 
-const meta = {
+const meta: Meta<typeof RowBase> = {
   title: "Shared/RowBase",
   component: RowBase,
   parameters: {
     layout: "padded",
   },
   tags: ["autodocs"],
+  argTypes: {
+    as: {
+      control: "inline-radio",
+      options: ["li", "div"],
+    },
+    end: {
+      control: "select",
+      options: ["none", "status", "speech", "bill"],
+      mapping: {
+        none: undefined,
+        status: <RowStatus tone="positive" label="Odpowiedź" />,
+        speech: <RowKind kind="debate" label="Debata" />,
+        bill: (
+          <div className="flex flex-wrap gap-2">
+            <PillTab label="Sprawozdawczyni" />
+            <PillTab label="Uchwalona przez Sejm" variant="active" />
+          </div>
+        ),
+      },
+    },
+  },
+  decorators: [
+    (Story, { args }) =>
+      args.as === "div" ? (
+        <Story />
+      ) : (
+        <ul className="m-0 list-none p-0">
+          <Story />
+        </ul>
+      ),
+  ],
   args: {
     title: "Tytuł wiersza",
     as: "div",
   },
-} satisfies Meta<typeof RowBase>;
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof RowBase>;
 
 export const Interpellation: Story = {
   args: INTERPELLATION,
@@ -68,14 +99,6 @@ export const InterpellationPending: Story = {
 
 export const Speech: Story = {
   args: SPEECH,
-};
-
-export const Expense: Story = {
-  args: EXPENSE,
-};
-
-export const Contact: Story = {
-  args: CONTACT,
 };
 
 export const ValueOnly: Story = {
@@ -102,22 +125,6 @@ export const ThreeTags: Story = {
   args: {
     title: "Tytuł z trzema tagami",
     tags: SPEECH_TAGS,
-    value: "Wartość",
-  },
-};
-
-export const ManyTags: Story = {
-  args: {
-    tags: [
-      ...SPEECH_TAGS,
-      "Do: Ministra Zdrowia",
-      "Do: Ministra Rodziny, Pracy i Polityki Społecznej",
-      "złożona 3.10.2026",
-      "odpowiedź 12.10.2026",
-      "termin 1.12.2026",
-      COMMITTEE,
-      "Druk nr 1190",
-    ],
     value: "Wartość",
   },
 };

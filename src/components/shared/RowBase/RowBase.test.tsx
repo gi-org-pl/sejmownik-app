@@ -102,7 +102,9 @@ describe("<RowBase />", () => {
       expect(getRow().lastElementChild).toHaveClass(
         "has-[>:only-child:empty]:hidden",
       );
-      expect(getRow().lastElementChild?.firstElementChild).toBeEmptyDOMElement();
+      expect(
+        getRow().lastElementChild?.firstElementChild,
+      ).toBeEmptyDOMElement();
     });
   });
 
