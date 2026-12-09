@@ -41,7 +41,7 @@ msgstr "{mpCount} MPs in the Sejm. Find your constituency by town or an MP by su
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
 
-#: src/components/mps/MpsList/MpsList.tsx:120
+#: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# MP} other {# MPs}}"
 
@@ -74,7 +74,7 @@ msgstr "No data about the term"
 msgid "Brak danych o klubie"
 msgstr "No data about the club"
 
-#: src/components/mps/MpsList/MpsList.tsx:109
+#: src/components/mps/MpsList/MpsList.tsx:106
 msgid "Brak danych o posłach"
 msgstr "No MP data available"
 
@@ -247,11 +247,11 @@ msgstr "Did not vote"
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "pass no resolution: the act then keeps the Sejm's wording and goes to the President"
 
-#: src/components/mps/MpsList/MpsList.tsx:106
+#: src/components/mps/MpsList/MpsList.tsx:103
 msgid "Nie znaleziono posłów"
 msgstr "No MPs found"
 
-#: src/components/mps/MpsList/MpsList.tsx:104
+#: src/components/mps/MpsList/MpsList.tsx:101
 msgid "Nie znaleziono posłów dla „{query}”"
 msgstr "No MPs found for “{query}”"
 
@@ -315,7 +315,7 @@ msgstr "sign the act and order its publication in the Journal of Laws"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "the signed act is published in the Journal of Laws"
 
-#: src/components/mps/MpsList/MpsList.tsx:155
+#: src/components/mps/MpsList/MpsList.tsx:140
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 

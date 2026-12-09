@@ -41,7 +41,7 @@ msgstr "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo pos
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 
-#: src/components/mps/MpsList/MpsList.tsx:120
+#: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 
@@ -74,7 +74,7 @@ msgstr "Brak danych o kadencji"
 msgid "Brak danych o klubie"
 msgstr "Brak danych o klubie"
 
-#: src/components/mps/MpsList/MpsList.tsx:109
+#: src/components/mps/MpsList/MpsList.tsx:106
 msgid "Brak danych o posłach"
 msgstr "Brak danych o posłach"
 
@@ -247,11 +247,11 @@ msgstr "Nie głosował"
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 
-#: src/components/mps/MpsList/MpsList.tsx:106
+#: src/components/mps/MpsList/MpsList.tsx:103
 msgid "Nie znaleziono posłów"
 msgstr "Nie znaleziono posłów"
 
-#: src/components/mps/MpsList/MpsList.tsx:104
+#: src/components/mps/MpsList/MpsList.tsx:101
 msgid "Nie znaleziono posłów dla „{query}”"
 msgstr "Nie znaleziono posłów dla „{query}”"
 
@@ -315,7 +315,7 @@ msgstr "podpisać ustawę i zarządzić jej ogłoszenie w Dzienniku Ustaw"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 
-#: src/components/mps/MpsList/MpsList.tsx:155
+#: src/components/mps/MpsList/MpsList.tsx:140
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Pokaż wszystkich ({totalCount})"
 
