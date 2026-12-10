@@ -43,7 +43,7 @@ const FactRow = ({
 
   if (layout === "inline") {
     return (
-      <div className="flex w-full items-center gap-2 text-xs">
+      <div className="flex w-full items-center gap-2 text-sm">
         <span className="w-18 shrink-0 truncate text-gi-dark-gray">
           {label}
         </span>

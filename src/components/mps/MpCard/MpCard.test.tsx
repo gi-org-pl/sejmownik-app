@@ -50,6 +50,45 @@ describe("<MpCard />", () => {
     });
   });
 
+  describe("given interpellation statistics", () => {
+    it("places the marker, median and typical range on the scale", () => {
+      renderCard();
+
+      expect(screen.getByTestId("position-bar-marker")).toHaveStyle({
+        left: "58.5%",
+      });
+      expect(screen.getByTestId("position-bar-median")).toHaveStyle({
+        left: "15.25%",
+      });
+      expect(screen.getByTestId("position-bar-band")).toHaveStyle({
+        left: "2.5%",
+        width: "37.5%",
+      });
+    });
+  });
+
+  describe("given no participation data", () => {
+    it('renders "brak danych" and no fill', () => {
+      renderCard({ participationPercent: null });
+
+      expect(screen.getByText("brak danych")).toBeInTheDocument();
+      expect(screen.queryByTestId("fact-fill")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given no interpellation count", () => {
+    it('renders "brak danych" and no marker', () => {
+      renderCard({
+        interpellations: { ...baseProps.interpellations, count: null },
+      });
+
+      expect(screen.getByText("brak danych")).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("position-bar-marker"),
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("given a very long name", () => {
     it("wraps the name without truncating it", () => {
       renderCard({

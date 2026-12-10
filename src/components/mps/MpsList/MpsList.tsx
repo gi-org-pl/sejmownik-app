@@ -1,12 +1,9 @@
-import { Button } from "@gi-org-pl/athena";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useRef, useState } from "react";
-import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import { MpCard } from "@/components/mps/MpCard/MpCard";
 import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
-import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { ButtonShowMore } from "@/components/shared/ButtonShowMore/ButtonShowMore";
 import { INITIAL_VISIBLE_COUNT } from "./MpsList.constants";
 import type { MpsListProps } from "./MpsList.types";
 
@@ -139,21 +136,10 @@ export const MpsList = ({
       </ul>
 
       {hasHiddenItems ? (
-        <Button
-          type="ghost"
-          variant="primary"
-          className="font-bold"
+        <ButtonShowMore
+          label={t`Pokaż wszystkich (${totalCount})`}
           onClick={handleShowAll}
-          RightIcon={
-            <span
-              aria-hidden="true"
-              className={`${BUTTON_ICON_MASK_CLASS_NAME} h-4 w-3 mask-contain`}
-              style={getIconMaskStyle(chevronDownIcon)}
-            />
-          }
-        >
-          <Trans>Pokaż wszystkich ({totalCount})</Trans>
-        </Button>
+        />
       ) : null}
     </div>
   );

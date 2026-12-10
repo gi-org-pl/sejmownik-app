@@ -17,31 +17,31 @@ msgstr "{0} term"
 msgid "{0} kadencja, obecna"
 msgstr "{0} term, current"
 
-#: src/components/mps/ConstituencySummary/utils/formatMpCount.ts:4
+#: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{count, plural, one {# MP} other {# MPs}}"
 
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:22
-msgid "{count} · także głosy oddane za granicą"
-msgstr "{count} · including votes cast abroad"
+#~ msgid "{count} · także głosy oddane za granicą"
+#~ msgstr "{count} · including votes cast abroad"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:30
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
 msgstr "{durationMinutes, plural, one {# min} other {# min}}"
 
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:12
-msgid "{mpCount} posłów {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
-msgstr "{mpCount} MPs in the Sejm, term {term}. Find your constituency by town or an MP by surname."
+#~ msgid "{mpCount} posłów {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
+#~ msgstr "{mpCount} MPs in the Sejm, term {term}. Find your constituency by town or an MP by surname."
 
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:20
-msgid "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
-msgstr "{mpCount} MPs in the Sejm. Find your constituency by town or an MP by surname."
+#~ msgid "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
+#~ msgstr "{mpCount} MPs in the Sejm. Find your constituency by town or an MP by surname."
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:19
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
 
-#: src/components/mps/MpsList/MpsList.tsx:119
+#: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# MP} other {# MPs}}"
 
@@ -56,8 +56,6 @@ msgstr "no data"
 
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
-#: src/components/shared/MetricBar/MetricBar.tsx:77
-#: src/components/shared/MetricBar/MetricBar.tsx:117
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:16
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
@@ -76,11 +74,11 @@ msgstr "No data about the term"
 msgid "Brak danych o klubie"
 msgstr "No data about the club"
 
-#: src/components/mps/MpsList/MpsList.tsx:108
+#: src/components/mps/MpsList/MpsList.tsx:106
 msgid "Brak danych o posłach"
 msgstr "No MP data available"
 
-#: src/components/mps/MpCard/MpCard.tsx:19
+#: src/components/mps/MpCard/MpCard.tsx:20
 #: src/components/mps/MpCard/MpCardHeader/MpCardHeader.tsx:28
 msgid "Brak klubu"
 msgstr "No club"
@@ -118,7 +116,7 @@ msgstr "Print"
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Stage {currentStep} of {totalSteps}"
 
-#: src/pages/poslowie.tsx:154
+#: src/pages/poslowie.tsx:141
 msgid "Filtruj według klubu"
 msgstr "Filter by club"
 
@@ -138,11 +136,11 @@ msgstr "if no date is set, it enters into force 14 days after publication"
 msgid "Gdzie się odbywa"
 msgstr "Where it takes place"
 
-#: src/components/mps/MpCard/MpCard.tsx:37
+#: src/components/mps/MpCard/MpCard.tsx:38
 msgid "Głosowania"
 msgstr "Votes"
 
-#: src/pages/poslowie.tsx:93
+#: src/pages/poslowie.tsx:92
 msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 msgstr "Votes: share of all votes held in this term"
 
@@ -154,7 +152,7 @@ msgstr "Vote in the Sejm"
 msgid "I czytanie"
 msgstr "First reading"
 
-#: src/pages/poslowie.tsx:124
+#: src/pages/poslowie.tsx:120
 msgid "Imię lub nazwisko posła"
 msgstr "MP's first or last name"
 
@@ -170,7 +168,7 @@ msgstr "Other procedures"
 msgid "Interpelacje"
 msgstr "Interpellations"
 
-#: src/pages/poslowie.tsx:97
+#: src/pages/poslowie.tsx:96
 msgid "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
 msgstr "Interpellations: position among {totalMpCount} MPs, the line = Sejm median ({medianLabel})"
 
@@ -213,8 +211,8 @@ msgid "Marszałek Sejmu przekazuje uchwaloną ustawę Marszałkowi Senatu. Senat
 msgstr "The Marshal of the Sejm passes the adopted act to the Marshal of the Senate. The Senate has 30 days to take a position."
 
 #: src/components/shared/MetricBar/MetricBar.tsx:150
-msgid "mediana: {formattedMedian}"
-msgstr "median: {formattedMedian}"
+#~ msgid "mediana: {formattedMedian}"
+#~ msgstr "median: {formattedMedian}"
 
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:21
 msgid "Miesiąc"
@@ -232,11 +230,11 @@ msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bi
 msgid "na poziomie mediany"
 msgstr "at the median"
 
-#: src/pages/poslowie.tsx:79
+#: src/pages/poslowie.tsx:78
 msgid "Nazwisko A–Ż"
 msgstr "Surname A–Z"
 
-#: src/pages/poslowie.tsx:80
+#: src/pages/poslowie.tsx:79
 msgid "Nazwisko Ż–A"
 msgstr "Surname Z–A"
 
@@ -249,11 +247,11 @@ msgstr "Did not vote"
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "pass no resolution: the act then keeps the Sejm's wording and goes to the President"
 
-#: src/components/mps/MpsList/MpsList.tsx:105
+#: src/components/mps/MpsList/MpsList.tsx:103
 msgid "Nie znaleziono posłów"
 msgstr "No MPs found"
 
-#: src/components/mps/MpsList/MpsList.tsx:103
+#: src/components/mps/MpsList/MpsList.tsx:101
 msgid "Nie znaleziono posłów dla „{query}”"
 msgstr "No MPs found for “{query}”"
 
@@ -278,8 +276,8 @@ msgid "Ogłoszenie"
 msgstr "Publication"
 
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:16
-msgid "Okręg nr {number} · {name}"
-msgstr "Constituency no. {number} · {name}"
+#~ msgid "Okręg nr {number} · {name}"
+#~ msgstr "Constituency no. {number} · {name}"
 
 #: src/components/shared/TimeChart/TimeChart.tsx:41
 msgid "Okres: {period}."
@@ -317,7 +315,7 @@ msgstr "sign the act and order its publication in the Journal of Laws"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "the signed act is published in the Journal of Laws"
 
-#: src/components/mps/MpsList/MpsList.tsx:154
+#: src/components/mps/MpsList/MpsList.tsx:140
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 
@@ -329,15 +327,15 @@ msgstr "below the median"
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
 
-#: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:42
+#: src/pages/poslowie.tsx:114
 msgid "Posłowie"
 msgstr "MPs"
 
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:28
-msgid "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
-msgstr "MPs of the Sejm, term {term}. Find your constituency by town or an MP by surname."
+#~ msgid "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
+#~ msgstr "MPs of the Sejm, term {term}. Find your constituency by town or an MP by surname."
 
-#: src/pages/poslowie.tsx:106
+#: src/pages/poslowie.tsx:105
 msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "MPs of constituency no. {constituencyNumber}"
 
@@ -448,7 +446,7 @@ msgstr "Sort: {currentSortLabel}"
 msgid "Sprawozdanie komisji zawiera"
 msgstr "The committee report contains"
 
-#: src/pages/poslowie.tsx:123
+#: src/pages/poslowie.tsx:119
 msgid "Szukaj posła"
 msgstr "Search for an MP"
 
@@ -546,11 +544,11 @@ msgstr "All"
 msgid "Wykres miesięczny"
 msgstr "Monthly chart"
 
-#: src/pages/poslowie.tsx:143
+#: src/pages/poslowie.tsx:130
 msgid "Wyniki dla „{trimmedQuery}”"
 msgstr "Results for “{trimmedQuery}”"
 
-#: src/pages/poslowie.tsx:105
+#: src/pages/poslowie.tsx:104
 msgid "Wyniki wyszukiwania"
 msgstr "Search results"
 
@@ -567,7 +565,7 @@ msgstr "Yes"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
-#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:96
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:97
 msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 msgstr "For: {forText}, Against: {againstText}, Abstained: {abstainText}, Did not vote: {absentText}"
 
@@ -592,8 +590,8 @@ msgid "Zmiana Konstytucji oraz ustawa budżetowa mają własne większości i te
 msgstr "Amending the Constitution and the budget act have their own majorities and deadlines."
 
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:35
-msgid "Znajdź swój okręg po miejscowości albo posła po nazwisku."
-msgstr "Find your constituency by town or an MP by surname."
+#~ msgid "Znajdź swój okręg po miejscowości albo posła po nazwisku."
+#~ msgstr "Find your constituency by town or an MP by surname."
 
 #: src/constants/education.ts:83
 msgid "zwykle w komisji właściwej dla tematu projektu"

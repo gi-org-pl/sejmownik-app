@@ -2,20 +2,19 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useMemo, useState } from "react";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
-import { ConstituencySummary } from "@/components/mps/ConstituencySummary/ConstituencySummary";
-import { formatMpCount } from "@/components/mps/ConstituencySummary/utils/formatMpCount";
 import { MpsList } from "@/components/mps/MpsList/MpsList";
-import { MpsPageHeader } from "@/components/mps/MpsPageHeader/MpsPageHeader";
 import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
 import { MetricLegend } from "@/components/shared/MetricLegend/MetricLegend";
 import { SearchToolbar } from "@/components/shared/SearchToolbar/SearchToolbar";
 import type { SearchToolbarSortOption } from "@/components/shared/SearchToolbar/SearchToolbar.types";
+import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
 import {
   CLUB_SHORT_NAMES,
   DEFAULT_CONSTITUENCY_NUMBER,
   MPS_FIXTURE,
 } from "@/constants/mps-fixtures";
 import { filterMpsByClub } from "@/utils/mps/filterMpsByClub";
+import { formatMpCount } from "@/utils/mps/formatMpCount";
 import { getClubOptions } from "@/utils/mps/getClubOptions";
 import {
   type MpsSearchResult,
@@ -112,10 +111,7 @@ const Poslowie = () => {
       <Header />
       <main className="flex-1">
         <div className="mx-auto box-content flex max-w-300 flex-col gap-6 px-4 py-8 md:px-8">
-          <MpsPageHeader
-            termNumber={MPS_FIXTURE.termNumber}
-            mpCount={totalMpCount}
-          />
+          <SectionHeader title={t`Posłowie`} />
 
           <SearchToolbar
             query={query}
@@ -128,15 +124,6 @@ const Poslowie = () => {
           />
 
           <section aria-label={resultsLabel} className="flex flex-col gap-6">
-            {result.type === "constituency" ? (
-              <ConstituencySummary
-                number={result.constituency.number}
-                name={result.constituency.name}
-                mpCount={result.constituency.mps.length}
-                includesAbroadVotes={result.constituency.includesAbroadVotes}
-              />
-            ) : null}
-
             {result.type === "mps" ? (
               <div className="flex flex-col gap-1">
                 <h2 className={HEADING_CLASS_NAME}>
