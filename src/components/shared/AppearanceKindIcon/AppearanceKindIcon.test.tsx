@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import type { AppearanceKindName } from "../AppearanceKind/AppearanceKind.types";
 import { AppearanceKindIcon } from "./AppearanceKindIcon";
 import { APPEARANCE_KIND_ICON_TEST_ID } from "./AppearanceKindIcon.constants";
+import type { AppearanceKindName } from "./AppearanceKindIcon.types";
 
 const KINDS: AppearanceKindName[] = [
   "debate",

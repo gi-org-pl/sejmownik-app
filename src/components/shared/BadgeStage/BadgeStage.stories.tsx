@@ -3,7 +3,7 @@ import { BadgeStage } from "./BadgeStage";
 import type { BadgeStageProps } from "./BadgeStage.types";
 
 const meta = {
-  title: "Shared/BadgeStage",
+  title: "Shared/Icons and Badges/BadgeStage",
   component: BadgeStage,
   tags: ["autodocs"],
   parameters: {

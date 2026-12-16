@@ -1,4 +1,8 @@
-import type { AppearanceKindName } from "../AppearanceKind/AppearanceKind.types";
+export type AppearanceKindName =
+  | "debate"
+  | "statement"
+  | "question"
+  | "procedural";
 
 export type AppearanceKindIconProps = {
   kind: AppearanceKindName;

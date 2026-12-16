@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InterpellationStatus } from "./InterpellationStatus";
 
 const meta = {
-  title: "Shared/InterpellationStatus",
+  title: "Shared/Icons and Badges/InterpellationStatus",
   component: InterpellationStatus,
   parameters: {
     docs: {

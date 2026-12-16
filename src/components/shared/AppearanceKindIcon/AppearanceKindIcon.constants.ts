@@ -2,7 +2,7 @@ import documentIcon from "@/assets/icons/document.svg";
 import flagIcon from "@/assets/icons/flag.svg";
 import questionIcon from "@/assets/icons/question.svg";
 import speechIcon from "@/assets/icons/speech.svg";
-import type { AppearanceKindName } from "../AppearanceKind/AppearanceKind.types";
+import type { AppearanceKindName } from "./AppearanceKindIcon.types";
 
 export const APPEARANCE_KIND_ICON_TEST_ID = "appearance-kind-icon";
 

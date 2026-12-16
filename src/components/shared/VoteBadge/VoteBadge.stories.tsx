@@ -4,7 +4,7 @@ import { VoteBadge } from "./VoteBadge";
 import type { VoteBadgeProps } from "./VoteBadge.types";
 
 const meta = {
-  title: "Shared/VoteBadge",
+  title: "Shared/Icons and Badges/VoteBadge",
   component: VoteBadge,
   tags: ["autodocs"],
   parameters: {

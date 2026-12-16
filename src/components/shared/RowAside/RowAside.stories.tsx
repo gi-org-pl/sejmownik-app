@@ -1,12 +1,123 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps, ReactNode } from "react";
 import { AppearanceKindIcon } from "../AppearanceKindIcon/AppearanceKindIcon";
+import { InterpellationStatusIcon } from "../InterpellationStatusIcon/InterpellationStatusIcon";
 import { VoteIcon } from "../VoteIcon/VoteIcon";
 import { RowAside } from "./RowAside";
+
+type IconOption = { label: string; icon: ReactNode };
+
+const ICON_GROUPS = {
+  vote: {
+    label: "Głos",
+    icons: {
+      yes: { label: "Za", icon: <VoteIcon vote="yes" /> },
+      no: { label: "Przeciw", icon: <VoteIcon vote="no" /> },
+      abstain: { label: "Wstrzymał się", icon: <VoteIcon vote="abstain" /> },
+      absent: { label: "Nie głosował", icon: <VoteIcon vote="absent" /> },
+    },
+  },
+  speechKind: {
+    label: "Rodzaj wystąpienia",
+    icons: {
+      debate: { label: "Debata", icon: <AppearanceKindIcon kind="debate" /> },
+      statement: {
+        label: "Oświadczenie",
+        icon: <AppearanceKindIcon kind="statement" />,
+      },
+      question: {
+        label: "Pytanie",
+        icon: <AppearanceKindIcon kind="question" />,
+      },
+      procedural: {
+        label: "Sprawa formalna",
+        icon: <AppearanceKindIcon kind="procedural" />,
+      },
+    },
+  },
+  attendance: {
+    label: "Obecność",
+    icons: {
+      present: { label: "Obecna", icon: <VoteIcon vote="yes" /> },
+      absent: { label: "Nieobecna", icon: <VoteIcon vote="no" /> },
+    },
+  },
+  interpellationStatus: {
+    label: "Status interpelacji",
+    icons: {
+      positive: {
+        label: "Udzielona",
+        icon: <InterpellationStatusIcon status="positive" />,
+      },
+      partial: {
+        label: "Częściowa",
+        icon: <InterpellationStatusIcon status="partial" />,
+      },
+      negative: {
+        label: "Odmowa",
+        icon: <InterpellationStatusIcon status="negative" />,
+      },
+      pending: {
+        label: "Oczekuje",
+        icon: <InterpellationStatusIcon status="pending" />,
+      },
+      overdue: {
+        label: "Po terminie",
+        icon: <InterpellationStatusIcon status="overdue" />,
+      },
+    },
+  },
+} satisfies Record<
+  string,
+  { label: string; icons: Record<string, IconOption> }
+>;
+
+type IconGroup = keyof typeof ICON_GROUPS;
+
+type StoryIconArgs = {
+  iconGroup?: IconGroup;
+  voteIcon?: keyof typeof ICON_GROUPS.vote.icons;
+  speechKindIcon?: keyof typeof ICON_GROUPS.speechKind.icons;
+  attendanceIcon?: keyof typeof ICON_GROUPS.attendance.icons;
+  interpellationStatusIcon?: keyof typeof ICON_GROUPS.interpellationStatus.icons;
+};
+
+type RowAsideStoryArgs = ComponentProps<typeof RowAside> & StoryIconArgs;
+
+const ICON_ARG_BY_GROUP = {
+  vote: "voteIcon",
+  speechKind: "speechKindIcon",
+  attendance: "attendanceIcon",
+  interpellationStatus: "interpellationStatusIcon",
+} as const satisfies Record<IconGroup, keyof StoryIconArgs>;
+
+const getIconControl = (group: IconGroup) => {
+  const icons: Record<string, IconOption> = ICON_GROUPS[group].icons;
+
+  return {
+    control: {
+      type: "select" as const,
+      labels: Object.fromEntries(
+        Object.entries(icons).map(([key, { label }]) => [key, label]),
+      ),
+    },
+    options: Object.keys(icons),
+    if: { arg: "iconGroup", eq: group },
+  };
+};
+
+const getStoryIcon = (args: StoryIconArgs) => {
+  const group = args.iconGroup ?? "vote";
+  const icons: Record<string, IconOption> = ICON_GROUPS[group].icons;
+  const key = args[ICON_ARG_BY_GROUP[group]] ?? Object.keys(icons)[0];
+
+  return icons[key]?.icon;
+};
 
 const LONG_TEXT =
   "Sprawozdawczyni komisji nadzwyczajnej do spraw zmian w kodyfikacjach";
 
-const meta: Meta<typeof RowAside> = {
+const meta: Meta<RowAsideStoryArgs> = {
   title: "Shared/RowAside",
   component: RowAside,
   parameters: {
@@ -14,6 +125,8 @@ const meta: Meta<typeof RowAside> = {
       description: {
         component: `
 Right-hand column of a list row, passed into \`RowBase\` \`end\`. Three variants: \`icon\` (icon and text in a fixed 180px column), \`twoLines\` (bold text and a note, fixed 180px, both wrap) and \`value\` (value and note, right-aligned, width follows the content). \`note\` is optional; without it only the first line is shown. Empty or blank \`text\` renders "brak danych". The icon is decorative and hidden from assistive tech.
+
+In the \`Icon\` story pick what the aside represents in \`iconGroup\`, then the icon of that group.
 `,
       },
     },
@@ -25,24 +138,45 @@ Right-hand column of a list row, passed into \`RowBase\` \`end\`. Three variants
       control: "inline-radio",
       options: ["icon", "twoLines", "value"],
     },
-    icon: {
-      control: "select",
-      options: ["yes", "no", "debate"],
-      mapping: {
-        yes: <VoteIcon vote="yes" />,
-        no: <VoteIcon vote="no" />,
-        debate: <AppearanceKindIcon kind="debate" />,
+    icon: { table: { disable: true } },
+    iconGroup: {
+      name: "iconGroup (story only)",
+      control: {
+        type: "select",
+        labels: Object.fromEntries(
+          Object.entries(ICON_GROUPS).map(([key, { label }]) => [key, label]),
+        ),
       },
+      options: Object.keys(ICON_GROUPS),
       if: { arg: "variant", eq: "icon" },
     },
+    voteIcon: getIconControl("vote"),
+    speechKindIcon: getIconControl("speechKind"),
+    attendanceIcon: getIconControl("attendance"),
+    interpellationStatusIcon: getIconControl("interpellationStatus"),
   },
+  args: {
+    iconGroup: "vote",
+    voteIcon: "yes",
+  },
+  render: ({ variant, text, note, ...iconArgs }) =>
+    variant === "icon" ? (
+      <RowAside
+        variant="icon"
+        icon={getStoryIcon(iconArgs)}
+        text={text}
+        note={note}
+      />
+    ) : (
+      <RowAside variant={variant} text={text} note={note} />
+    ),
 };
 
 export default meta;
-type Story = StoryObj<typeof RowAside>;
+type Story = StoryObj<RowAsideStoryArgs>;
 
 export const Icon: Story = {
-  args: { variant: "icon", icon: <VoteIcon vote="yes" />, text: "Za" },
+  args: { variant: "icon", text: "Za" },
 };
 
 export const TwoLines: Story = {
@@ -118,6 +252,38 @@ export const Examples: Story = {
             variant="icon"
             icon={<VoteIcon vote="no" />}
             text="Nieobecna"
+          />
+        </div>
+      </section>
+      <section className="flex flex-col gap-2">
+        <p className="m-0 text-sm text-gi-dark-gray">
+          Status interpelacji (InterpellationRow)
+        </p>
+        <div className="flex flex-wrap gap-12">
+          <RowAside
+            variant="icon"
+            icon={<InterpellationStatusIcon status="positive" />}
+            text="Odpowiedź udzielona"
+          />
+          <RowAside
+            variant="icon"
+            icon={<InterpellationStatusIcon status="partial" />}
+            text="Odpowiedź częściowa"
+          />
+          <RowAside
+            variant="icon"
+            icon={<InterpellationStatusIcon status="negative" />}
+            text="Odmowa odpowiedzi"
+          />
+          <RowAside
+            variant="icon"
+            icon={<InterpellationStatusIcon status="pending" />}
+            text="Zostało 9 dni"
+          />
+          <RowAside
+            variant="icon"
+            icon={<InterpellationStatusIcon status="overdue" />}
+            text="Po terminie o 29 dni"
           />
         </div>
       </section>

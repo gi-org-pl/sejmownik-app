@@ -150,6 +150,21 @@ describe("<RowAside />", () => {
     });
   });
 
+  describe("given a long value", () => {
+    it("keeps it in full and wraps it inside the available width", () => {
+      const { container } = renderAside({
+        variant: "value",
+        text: LONG_TEXT,
+        note: LONG_TEXT,
+      });
+
+      expect(container.firstElementChild).toHaveClass("max-w-full");
+      for (const line of screen.getAllByText(LONG_TEXT)) {
+        expect(line).toHaveClass("wrap-anywhere");
+      }
+    });
+  });
+
   describe("given it is the end of a RowBase", () => {
     it.each<RowAsideProps>([
       { variant: "icon", icon: ICON, text: TEXT, note: NOTE },
