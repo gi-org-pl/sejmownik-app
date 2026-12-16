@@ -8,14 +8,14 @@ msgstr ""
 "Language: pl\n"
 
 #. placeholder {0}: term.roman
-#: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:33
-msgid "{0} kadencja"
-msgstr "{0} kadencja"
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:54
+#~ msgid "{0} kadencja"
+#~ msgstr "{0} kadencja"
 
 #. placeholder {0}: term.roman
-#: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:32
-msgid "{0} kadencja, obecna"
-msgstr "{0} kadencja, obecna"
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:53
+#~ msgid "{0} kadencja, obecna"
+#~ msgstr "{0} kadencja, obecna"
 
 #: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -41,6 +41,14 @@ msgstr "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# 
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:56
+msgid "{roman} kadencja"
+msgstr "{roman} kadencja"
+
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:55
+msgid "{roman} kadencja, obecna"
+msgstr "{roman} kadencja, obecna"
+
 #: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -62,13 +70,17 @@ msgstr "brak danych"
 msgid "brak danych"
 msgstr "brak danych"
 
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:40
+msgid "Brak danych"
+msgstr "Brak danych"
+
 #: src/components/shared/TimeChart/TimeChart.tsx:68
 msgid "Brak danych do wykresu"
 msgstr "Brak danych do wykresu"
 
 #: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:18
-msgid "Brak danych o kadencji"
-msgstr "Brak danych o kadencji"
+#~ msgid "Brak danych o kadencji"
+#~ msgstr "Brak danych o kadencji"
 
 #: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:43
 msgid "Brak danych o klubie"
@@ -176,7 +188,7 @@ msgstr "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana 
 msgid "Jak powstaje ustawa"
 msgstr "Jak powstaje ustawa"
 
-#: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:26
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:36
 msgid "Kadencje Sejmu"
 msgstr "Kadencje Sejmu"
 
