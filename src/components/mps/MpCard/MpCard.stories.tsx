@@ -1,17 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { MpCard } from "./MpCard";
-import type { MpCardProps } from "./MpCard.types";
+import type { MpCardData, MpCardProps } from "./MpCard.types";
 
-const baseArgs: MpCardProps = {
+const baseArgs: MpCardData = {
   id: 1,
   firstName: "Andrzej",
   lastName: "Domański",
   clubName: "Koalicja Obywatelska",
-  photoUrl: null,
-  participationPercent: 76,
-  interpellations: { count: 57, median: 30.5, q1: 12, q3: 62, scaleMax: 120 },
+  participationPercent: 98,
+  interpellationsCount: 117,
 };
+
+const GRID_ITEMS: MpCardProps[] = [
+  baseArgs,
+  {
+    ...baseArgs,
+    id: 2,
+    firstName: "Małgorzata Aleksandra",
+    lastName: "Kowalczyk-Wiśniewska-Zawadzka",
+    clubName: "Prawo i Sprawiedliwość",
+  },
+  {
+    ...baseArgs,
+    id: 3,
+    firstName: "Ewa",
+    lastName: "Wiśniewska",
+    clubName: null,
+    participationPercent: null,
+    interpellationsCount: 1,
+  },
+  { loading: true },
+];
 
 const meta: Meta<typeof MpCard> = {
   title: "Mps/MpCard",
@@ -21,18 +41,18 @@ const meta: Meta<typeof MpCard> = {
     docs: {
       description: {
         component: `
-Card of one MP in the list: photo, name, club, participation in votes and a comparison of the MP's interpellations with the median and the typical range. The card links to the MP's profile. Presentational: percent and quartiles are computed by the parent.
+Tile of one MP in the list (Figma: MPTile). Initials circle with the club logo in its corner, the name clamped to two lines and, in the \`full\` variant, attendance and the number of interpellations. The whole tile is one link to the MP's profile.
 
-\`clubName\`, \`photoUrl\`, \`participationPercent\` and \`interpellations.count\` can be \`null\` when the data is missing.
-
+\`clubName\`, \`participationPercent\` and \`interpellationsCount\` can be \`null\`: no logo, or "brak danych" in place of the number. \`loading\` renders the skeleton of the variant.
 `,
       },
     },
+    cardWidth: "w-72",
   },
   decorators: [
-    (Story) => (
+    (Story, { parameters }) => (
       <MemoryRouter>
-        <div className="w-72">
+        <div className={parameters.cardWidth}>
           <Story />
         </div>
       </MemoryRouter>
@@ -44,19 +64,40 @@ Card of one MP in the list: photo, name, club, participation in votes and a comp
 export default meta;
 type Story = StoryObj<typeof MpCard>;
 
-export const Default: Story = {};
+export const Full: Story = {};
+
+export const FullLoading: Story = { args: { loading: true } };
+
+export const Simple: Story = { args: { variant: "simple" } };
+
+export const SimpleLoading: Story = {
+  args: { loading: true, variant: "simple" },
+};
 
 export const LongName: Story = {
-  args: { firstName: "Władysław", lastName: "Bartoszewski" },
+  args: {
+    firstName: "Małgorzata Aleksandra",
+    lastName: "Kowalczyk-Wiśniewska-Zawadzka",
+  },
+};
+
+export const NoData: Story = {
+  args: { participationPercent: null, interpellationsCount: null },
 };
 
 export const NoClub: Story = { args: { clubName: null } };
 
-export const NoPhoto: Story = { args: { photoUrl: null } };
+export const NoAvatar: Story = { args: { showAvatar: false } };
 
-export const NoMetricData: Story = {
-  args: {
-    participationPercent: null,
-    interpellations: { ...baseArgs.interpellations, count: null },
-  },
+export const Grid: Story = {
+  parameters: { cardWidth: "w-200" },
+  render: () => (
+    <ul className="grid grid-cols-2 gap-4">
+      {GRID_ITEMS.map((item) => (
+        <li key={"id" in item ? item.id : "loading"} className="min-w-0">
+          <MpCard {...item} />
+        </li>
+      ))}
+    </ul>
+  ),
 };

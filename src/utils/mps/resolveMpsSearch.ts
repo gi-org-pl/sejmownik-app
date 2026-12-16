@@ -1,11 +1,11 @@
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import type { Constituency } from "@/types/mps";
 import { normalizeText } from "./normalizeText";
 
 export type MpsSearchResult =
   | { type: "noData" }
   | { type: "constituency"; constituency: Constituency }
-  | { type: "mps"; mps: MpCardProps[] }
+  | { type: "mps"; mps: MpCardData[] }
   | { type: "none" };
 
 type ResolveMpsSearchParams = {

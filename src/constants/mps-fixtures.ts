@@ -1,6 +1,6 @@
 // TYMCZASOWE dane przykładowe. Okręg nr 19 odwzorowuje makietę Figmy,
 // pozostałe wpisy są wymyślone na potrzeby wyszukiwarki.
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import type { Constituency, MpsFixture } from "@/types/mps";
 
 export const DEFAULT_CONSTITUENCY_NUMBER = 19;
@@ -11,23 +11,20 @@ export const CLUB_SHORT_NAMES: Readonly<Record<string, string>> = {
   "PSL – Trzecia Droga": "PSL – TD",
 };
 
-const INTERPELLATION_STATS = { median: 30.5, q1: 12, q3: 62, scaleMax: 120 };
-
 const createMp = (
   id: number,
   firstName: string,
   lastName: string,
   clubName: string | null,
   participationPercent: number | null,
-  interpellationCount: number | null,
-): MpCardProps => ({
+  interpellationsCount: number | null,
+): MpCardData => ({
   id,
   firstName,
   lastName,
   clubName,
-  photoUrl: null,
   participationPercent,
-  interpellations: { count: interpellationCount, ...INTERPELLATION_STATS },
+  interpellationsCount,
 });
 
 const WARSZAWA: Constituency = {
@@ -81,8 +78,5 @@ const TARNOW: Constituency = {
 };
 
 export const MPS_FIXTURE: MpsFixture = {
-  termNumber: 10,
-  totalMpCount: 460,
-  interpellationStats: INTERPELLATION_STATS,
   constituencies: [WARSZAWA, KRAKOW, TARNOW],
 };

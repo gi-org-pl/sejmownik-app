@@ -1,4 +1,4 @@
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import type { FilterChipsOption } from "@/components/shared/FilterChips/FilterChips.types";
 import { normalizeText } from "./normalizeText";
 
@@ -11,7 +11,7 @@ export const getClubId = (clubName: string) =>
 // do najmniejszego, a przy remisie alfabetycznie. Posłowie bez klubu są tylko
 // w przycisku "Wszystkie".
 export const getClubOptions = (
-  mps: MpCardProps[],
+  mps: MpCardData[],
   shortNames: Readonly<Record<string, string>>,
 ): FilterChipsOption[] => {
   const options = new Map<string, FilterChipsOption>();

@@ -1,4 +1,4 @@
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import type { Constituency } from "@/types/mps";
 import { resolveMpsSearch } from "./resolveMpsSearch";
 
@@ -6,20 +6,19 @@ const createMp = (
   id: number,
   firstName: string,
   lastName: string,
-): MpCardProps => ({
+): MpCardData => ({
   id,
   firstName,
   lastName,
   clubName: null,
-  photoUrl: null,
   participationPercent: null,
-  interpellations: { count: null, median: 1, q1: 1, q3: 2, scaleMax: 3 },
+  interpellationsCount: null,
 });
 
 const createConstituency = (
   number: number,
   name: string,
-  mps: MpCardProps[],
+  mps: MpCardData[],
 ): Constituency => ({
   number,
   name,

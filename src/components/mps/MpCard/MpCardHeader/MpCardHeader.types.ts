@@ -1,6 +1,6 @@
 export type MpCardHeaderProps = {
-  firstName: string;
-  lastName: string;
+  fullName: string;
   clubName: string | null;
-  photoUrl: string | null;
+  clubLogoSrc?: string;
+  showAvatar: boolean;
 };

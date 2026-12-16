@@ -1,13 +1,13 @@
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 
 export type MpsSortDirection = "asc" | "desc";
 
 const collator = new Intl.Collator("pl");
 
 export const sortMpsByLastName = (
-  mps: MpCardProps[],
+  mps: MpCardData[],
   direction: MpsSortDirection,
-): MpCardProps[] =>
+): MpCardData[] =>
   [...mps].sort((first, second) => {
     const order =
       collator.compare(first.lastName, second.lastName) ||

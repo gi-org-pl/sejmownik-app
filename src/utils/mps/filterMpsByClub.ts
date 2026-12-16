@@ -1,10 +1,10 @@
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import { getClubId } from "./getClubOptions";
 
 export const filterMpsByClub = (
-  mps: MpCardProps[],
+  mps: MpCardData[],
   clubId: string | null,
-): MpCardProps[] =>
+): MpCardData[] =>
   clubId === null
     ? mps
     : mps.filter(
