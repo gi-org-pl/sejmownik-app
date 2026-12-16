@@ -1,3 +1,5 @@
+import type { MpTerm } from "../MpProfileTerms/MpProfileTerms.types";
+
 export type MpProfileHeaderProps = {
   firstName: string;
   lastName: string;
@@ -5,10 +7,5 @@ export type MpProfileHeaderProps = {
   clubName: string | null;
   clubHref: string | null;
   currentTermNumber: number;
-  terms: { number: number; roman: string }[];
-};
-
-export type MpProfileTermsProps = {
-  terms: MpProfileHeaderProps["terms"];
-  currentTermNumber: number;
+  terms: MpTerm[];
 };

@@ -83,28 +83,15 @@ describe("<MpProfileHeader />", () => {
       expect(items[0]).toHaveAccessibleName("VIII kadencja");
       expect(items[1]).toHaveAccessibleName("IX kadencja");
       expect(items[2]).toHaveAccessibleName("X kadencja, obecna");
-      expect(items[2].querySelector("span")).toHaveClass(
-        "size-10",
+      expect(items[2].firstElementChild).toHaveClass(
+        "size-8",
+        "md:size-10",
         "bg-gi-light-primary",
         "text-white",
-        "font-bold",
       );
-      expect(items[0].querySelector("span")).toHaveClass(
-        "bg-gi-ash",
-        "border-gi-ash",
-        "text-gi-light-primary",
-      );
-      expect(items[0].querySelector("span > span")).toHaveClass(
-        "bg-gi-secondary/15",
-      );
-      expect(items[1]).toHaveClass("-ml-1.5");
-      expect(screen.getByText("Kadencje Sejmu")).toHaveClass(
-        "order-1",
-        "text-base",
-        "leading-[22px]",
-        "font-normal",
-        "text-gi-light-primary",
-        "md:order-2",
+      expect(screen.getByText("Kadencje Sejmu").parentElement).toHaveClass(
+        "flex-col",
+        "md:flex-row",
       );
       expect(screen.queryByText(/były poseł/i)).not.toBeInTheDocument();
     });
@@ -165,11 +152,11 @@ describe("<MpProfileHeader />", () => {
   });
 
   describe("given no terms", () => {
-    it('renders "Brak danych o kadencji" in place of the chips', () => {
+    it('renders "Brak danych" next to the label in place of the circles', () => {
       renderHeader({ terms: [] });
 
-      expect(screen.queryByText("Kadencje Sejmu")).not.toBeInTheDocument();
-      expect(screen.getByText("Brak danych o kadencji")).toBeInTheDocument();
+      expect(screen.getByText("Kadencje Sejmu")).toBeInTheDocument();
+      expect(screen.getByText("Brak danych")).toBeInTheDocument();
       expect(screen.queryByRole("list")).not.toBeInTheDocument();
     });
   });

@@ -2,8 +2,8 @@ import { Avatar } from "@gi-org-pl/athena";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "react-router";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
+import { MpProfileTerms } from "../MpProfileTerms/MpProfileTerms";
 import type { MpProfileHeaderProps } from "./MpProfileHeader.types";
-import { MpProfileTerms } from "./MpProfileTerms/MpProfileTerms";
 
 export const MpProfileHeader = ({
   firstName,
