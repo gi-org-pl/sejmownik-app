@@ -56,7 +56,7 @@ msgstr "brak danych"
 
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
-#: src/components/shared/SplitBar/SplitBar.tsx:95
+#: src/components/shared/SplitBar/SplitBar.tsx:85
 #: src/components/shared/Stat/Stat.tsx:16
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"

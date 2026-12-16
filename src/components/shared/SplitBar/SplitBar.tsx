@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
+import { SplitBarLegend } from "@/components/shared/SplitBarLegend/SplitBarLegend";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
 import type { SplitBarProps, SplitBarTone } from "./SplitBar.types";
 import { getSegmentShares, isValidValue } from "./utils/getSegmentShares";
@@ -7,23 +8,22 @@ import { getSegmentShares, isValidValue } from "./utils/getSegmentShares";
 export const SPLIT_BAR_TEST_IDS = {
   bar: "split-bar-track",
   segment: "split-bar-segment",
-  dot: "split-bar-dot",
 } as const;
 
-const DOT_TONE_CLASS_NAMES: Record<SplitBarTone, string> = {
-  positive: "bg-gi-green",
-  caution: "bg-gi-orange",
-  negative: "bg-gi-red",
-  neutral: "bg-gi-dark-ash",
-};
-
 const BAR_TONE_CLASS_NAMES: Record<SplitBarTone, string> = {
-  ...DOT_TONE_CLASS_NAMES,
+  positive: "bg-gi-green",
+  caution: "bg-gi-navy",
+  negative: "bg-gi-red",
   neutral: "bg-transparent",
+  enacted: "bg-gi-primary",
+  pending: "bg-gi-secondary",
+  vetoed: "bg-gi-orange",
+  inProgress: "bg-gi-ash",
 };
 
 export const SplitBar = ({
   segments,
+  legend = "markers",
   "aria-label": ariaLabel,
 }: SplitBarProps) => {
   const { t } = useLingui();
@@ -55,7 +55,7 @@ export const SplitBar = ({
   const shares = getSegmentShares(segments.map(({ value }) => value));
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
+    <div className="flex w-full min-w-0 flex-col gap-2">
       <div
         aria-hidden="true"
         data-testid={SPLIT_BAR_TEST_IDS.bar}
@@ -72,32 +72,21 @@ export const SplitBar = ({
           ) : null,
         )}
       </div>
-      <ul
-        aria-label={ariaLabel}
-        className="flex flex-wrap gap-x-6 gap-y-2 text-sm leading-4 text-gi-dark-gray"
-      >
-        {segments.map((segment, index) => (
-          <li
-            key={`${segment.id}-${index}`}
-            className="flex items-center gap-2 whitespace-nowrap"
-          >
-            <span
-              aria-hidden="true"
-              data-testid={SPLIT_BAR_TEST_IDS.dot}
-              className={`size-3 shrink-0 rounded-full ${DOT_TONE_CLASS_NAMES[segment.tone]}`}
-            />
-            <span>
-              {segment.label}
-              <span className="sr-only">:</span>
-            </span>{" "}
-            <strong className="font-bold text-gi-primary">
-              {segment.value === undefined || segment.value === null
+      {legend === "none" ? null : (
+        <SplitBarLegend
+          aria-label={ariaLabel}
+          variant={legend}
+          items={segments.map(({ id, label, value, tone }) => ({
+            id,
+            label,
+            tone,
+            count:
+              value === undefined || value === null
                 ? t`brak danych`
-                : formatGroupedNumber(segment.value)}
-            </strong>
-          </li>
-        ))}
-      </ul>
+                : formatGroupedNumber(value),
+          }))}
+        />
+      )}
     </div>
   );
 };
