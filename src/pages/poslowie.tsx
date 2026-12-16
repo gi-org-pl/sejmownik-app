@@ -4,7 +4,6 @@ import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
 import { MpsList } from "@/components/mps/MpsList/MpsList";
 import { FilterChips } from "@/components/shared/FilterChips/FilterChips";
-import { MetricLegend } from "@/components/shared/MetricLegend/MetricLegend";
 import { SearchToolbar } from "@/components/shared/SearchToolbar/SearchToolbar";
 import type { SearchToolbarSortOption } from "@/components/shared/SearchToolbar/SearchToolbar.types";
 import { SectionHeader } from "@/components/shared/SectionHeader/SectionHeader";
@@ -36,7 +35,7 @@ const getScopeMps = (result: MpsSearchResult) => {
 };
 
 const Poslowie = () => {
-  const { i18n, t } = useLingui();
+  const { t } = useLingui();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<MpsSort>("surnameAsc");
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
@@ -84,19 +83,6 @@ const Poslowie = () => {
     setSelectedClubId(null);
   };
 
-  const { totalMpCount, interpellationStats } = MPS_FIXTURE;
-  const medianLabel = i18n.number(interpellationStats.median);
-  const legendItems = [
-    {
-      symbol: "percent",
-      label: t`Głosowania: udział we wszystkich głosowaniach w tej kadencji`,
-    },
-    {
-      symbol: "median",
-      label: t`Interpelacje: pozycja wśród ${totalMpCount} posłów, kreska = mediana Sejmu (${medianLabel})`,
-    },
-  ] as const;
-
   const constituencyNumber =
     result.type === "constituency" ? result.constituency.number : null;
   const resultsLabel =
@@ -136,16 +122,13 @@ const Poslowie = () => {
             ) : null}
 
             {scopeMps.length > 0 ? (
-              <>
-                <FilterChips
-                  label={t`Filtruj według klubu`}
-                  options={clubOptions}
-                  totalCount={scopeMps.length}
-                  selectedId={activeClubId}
-                  onSelect={setSelectedClubId}
-                />
-                <MetricLegend items={legendItems} />
-              </>
+              <FilterChips
+                label={t`Filtruj według klubu`}
+                options={clubOptions}
+                totalCount={scopeMps.length}
+                selectedId={activeClubId}
+                onSelect={setSelectedClubId}
+              />
             ) : null}
 
             <MpsList

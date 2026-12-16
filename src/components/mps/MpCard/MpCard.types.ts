@@ -1,17 +1,21 @@
-export type MpCardInterpellations = {
-  count: number | null;
-  median: number;
-  q1: number;
-  q3: number;
-  scaleMax: number;
-};
+export type MpCardVariant = "full" | "simple";
 
-export type MpCardProps = {
+export type MpCardData = {
   id: number;
   firstName: string;
   lastName: string;
   clubName: string | null;
-  photoUrl: string | null;
+  clubLogoSrc?: string;
+  variant?: MpCardVariant;
   participationPercent: number | null;
-  interpellations: MpCardInterpellations;
+  interpellationsCount: number | null;
+  showAvatar?: boolean;
+  loading?: false;
 };
+
+export type MpCardLoadingProps = {
+  loading: true;
+  variant?: MpCardVariant;
+};
+
+export type MpCardProps = MpCardData | MpCardLoadingProps;

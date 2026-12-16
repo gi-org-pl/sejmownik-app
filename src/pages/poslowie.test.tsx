@@ -27,7 +27,7 @@ const getMpsGrid = () => screen.getByRole("list", { name: /^\d+ pose?ł/ });
 
 describe("Posłowie page", () => {
   describe("given the default fixture", () => {
-    it("renders the page header, toolbar, chips, legend and grid", () => {
+    it("renders the page header, toolbar, chips and grid", () => {
       renderPage();
 
       expect(
@@ -41,14 +41,6 @@ describe("Posłowie page", () => {
       ).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Wszystkie 20" }),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText(/Interpelacje: pozycja wśród 460 posłów/),
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText(
-          "Głosowania: udział we wszystkich głosowaniach w tej kadencji",
-        ),
       ).toBeInTheDocument();
       expect(getMpsGrid()).toHaveAccessibleName("20 posłów");
       expect(within(getMpsGrid()).getAllByRole("listitem")).toHaveLength(12);
@@ -80,7 +72,7 @@ describe("Posłowie page", () => {
       ).toBeInTheDocument();
       expect(
         within(getMpsGrid()).getByRole("link", {
-          name: "Krzysztof Mazur, Prawo i Sprawiedliwość",
+          name: /^Krzysztof Mazur, Prawo i Sprawiedliwość, /,
         }),
       ).toBeInTheDocument();
       expect(within(getMpsGrid()).getAllByRole("listitem")).toHaveLength(1);

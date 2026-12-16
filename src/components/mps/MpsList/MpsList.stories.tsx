@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import { MpsList } from "./MpsList";
 
 const MP_NAMES: [string, string, string | null][] = [
@@ -26,22 +26,14 @@ const MP_NAMES: [string, string, string | null][] = [
   ["Michał", "Szymański", "PSL – Trzecia Droga"],
 ];
 
-const createMps = (count: number): MpCardProps[] =>
+const createMps = (count: number): MpCardData[] =>
   MP_NAMES.slice(0, count).map(([firstName, lastName, clubName], index) => ({
     id: index + 1,
     firstName,
     lastName,
     clubName,
-    photoUrl: null,
     participationPercent: 76 + ((index * 7) % 24),
-    interpellations: {
-      // Zawsze za kreską mediany (30,5) i przed końcem pasma q3 (62).
-      count: 40 + ((index * 8) % 21),
-      median: 30.5,
-      q1: 12,
-      q3: 62,
-      scaleMax: 120,
-    },
+    interpellationsCount: 40 + ((index * 8) % 21),
   }));
 
 const meta: Meta<typeof MpsList> = {

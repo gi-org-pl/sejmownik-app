@@ -2,18 +2,17 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import { MpsList } from "./MpsList";
 import type { MpsListProps } from "./MpsList.types";
 
-const createMp = (id: number): MpCardProps => ({
+const createMp = (id: number): MpCardData => ({
   id,
   firstName: "Poseł",
   lastName: `Numer${id}`,
   clubName: "Koalicja Obywatelska",
-  photoUrl: null,
   participationPercent: 90,
-  interpellations: { count: 10, median: 10, q1: 5, q3: 15, scaleMax: 100 },
+  interpellationsCount: 10,
 });
 
 const createMps = (count: number) =>

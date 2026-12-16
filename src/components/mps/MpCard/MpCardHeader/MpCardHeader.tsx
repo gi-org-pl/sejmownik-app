@@ -1,33 +1,31 @@
 import { Avatar } from "@gi-org-pl/athena";
-import { Trans } from "@lingui/react/macro";
+import { PartyLogo } from "@/components/shared/PartyLogo/PartyLogo";
 import type { MpCardHeaderProps } from "./MpCardHeader.types";
 
 export const MpCardHeader = ({
-  firstName,
-  lastName,
+  fullName,
   clubName,
-  photoUrl,
-}: MpCardHeaderProps) => {
-  const fullName = `${firstName} ${lastName}`;
-
-  return (
-    <div className="flex min-w-0 items-center gap-3">
-      <Avatar
-        src={photoUrl ?? undefined}
-        name={fullName}
-        fallback="initials"
-        size="large"
-        aria-hidden="true"
-        className="size-16 shrink-0 bg-white text-xl"
-      />
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="text-lg leading-[21px] font-bold break-words text-gi-light-primary">
-          {fullName}
-        </span>
-        <span className="text-sm leading-4 font-normal text-gi-dark-gray">
-          {clubName ?? <Trans>Brak klubu</Trans>}
-        </span>
-      </div>
-    </div>
-  );
-};
+  clubLogoSrc,
+  showAvatar,
+}: MpCardHeaderProps) => (
+  <span className="flex min-w-0 items-center gap-3">
+    {showAvatar ? (
+      <span aria-hidden="true" className="relative flex shrink-0">
+        <Avatar
+          name={fullName}
+          fallback="initials"
+          size="large"
+          className="size-12 bg-white font-(family-name:--font-heading) text-lg leading-6 [&>div]:font-bold [&>div]:text-gi-light-primary"
+        />
+        {clubName === null ? null : (
+          <span className="absolute bottom-0 left-0 flex">
+            <PartyLogo name={clubName} logoSrc={clubLogoSrc} size="small" />
+          </span>
+        )}
+      </span>
+    ) : null}
+    <span className="line-clamp-2 min-w-0 text-base leading-5 font-bold wrap-break-word text-gi-light-primary">
+      {fullName}
+    </span>
+  </span>
+);

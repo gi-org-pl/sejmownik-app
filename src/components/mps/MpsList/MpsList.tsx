@@ -2,16 +2,16 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MpCard } from "@/components/mps/MpCard/MpCard";
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import { ButtonShowMore } from "@/components/shared/ButtonShowMore/ButtonShowMore";
 import { INITIAL_VISIBLE_COUNT } from "./MpsList.constants";
 import type { MpsListProps } from "./MpsList.types";
 
-type MpsListItem = { key: string; mp: MpCardProps };
+type MpsListItem = { key: string; mp: MpCardData };
 
 // React wymaga unikalnych kluczy. Gdy w danych jest zdublowane id, drugi (i
 // kolejny) wpis dostaje przyrostek, dzięki czemu oba się renderują.
-const getListItems = (mps: MpCardProps[]): MpsListItem[] => {
+const getListItems = (mps: MpCardData[]): MpsListItem[] => {
   const seen = new Map<number, number>();
 
   return mps.map((mp) => {
@@ -26,7 +26,7 @@ const getListItems = (mps: MpCardProps[]): MpsListItem[] => {
   });
 };
 
-const getDuplicateIds = (mps: MpCardProps[]): number[] => {
+const getDuplicateIds = (mps: MpCardData[]): number[] => {
   const seen = new Set<number>();
   const duplicates = new Set<number>();
 

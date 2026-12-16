@@ -29,6 +29,14 @@ msgstr "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
 msgstr "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
 
+#: src/components/mps/MpCard/MpCard.tsx:55
+msgid "{interpellationsCount, plural, one {interpelacja} few {interpelacje} many {interpelacji} other {interpelacji}}"
+msgstr "{interpellationsCount, plural, one {interpelacja} few {interpelacje} many {interpelacji} other {interpelacji}}"
+
+#: src/components/mps/MpCard/MpCard.tsx:68
+msgid "{label}: brak danych"
+msgstr "{label}: brak danych"
+
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:12
 #~ msgid "{mpCount} posłów {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "{mpCount} posłów {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
@@ -36,6 +44,10 @@ msgstr "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# 
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:20
 #~ msgid "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "{mpCount} posłów Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
+
+#: src/components/mps/MpCard/MpCard.tsx:71
+msgid "{name}, {part}"
+msgstr "{name}, {part}"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:19
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
@@ -53,6 +65,10 @@ msgstr "{roman} kadencja, obecna"
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 
+#: src/components/mps/MpCard/MpCard.tsx:68
+msgid "{value} {label}"
+msgstr "{value} {label}"
+
 #: src/constants/education.ts:263
 msgid "bez większości 3/5 ustawa nie dochodzi do skutku"
 msgstr "bez większości 3/5 ustawa nie dochodzi do skutku"
@@ -62,6 +78,7 @@ msgstr "bez większości 3/5 ustawa nie dochodzi do skutku"
 msgid "vote-badge.null"
 msgstr "brak danych"
 
+#: src/components/mps/MpCard/MpCard.tsx:64
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/SplitBar/SplitBar.tsx:85
@@ -92,8 +109,8 @@ msgstr "Brak danych o posłach"
 
 #: src/components/mps/MpCard/MpCard.tsx:20
 #: src/components/mps/MpCard/MpCardHeader/MpCardHeader.tsx:28
-msgid "Brak klubu"
-msgstr "Brak klubu"
+#~ msgid "Brak klubu"
+#~ msgstr "Brak klubu"
 
 #: src/components/shared/TimeChart/TimeChart.tsx:37
 msgid "Brak poprawnych danych dla części miesięcy."
@@ -128,9 +145,13 @@ msgstr "Druk"
 msgid "Etap {currentStep} z {totalSteps}"
 msgstr "Etap {currentStep} z {totalSteps}"
 
-#: src/pages/poslowie.tsx:141
+#: src/pages/poslowie.tsx:126
 msgid "Filtruj według klubu"
 msgstr "Filtruj według klubu"
+
+#: src/components/mps/MpCard/MpCard.tsx:44
+msgid "frekwencja"
+msgstr "frekwencja"
 
 #: src/constants/education.ts:245
 msgid "gdy niezgodne są tylko niektóre przepisy i nie są nierozerwalnie związane z całą ustawą, Prezydent po opinii Marszałka Sejmu podpisuje ustawę z ich pominięciem albo zwraca ją Sejmowi"
@@ -149,12 +170,12 @@ msgid "Gdzie się odbywa"
 msgstr "Gdzie się odbywa"
 
 #: src/components/mps/MpCard/MpCard.tsx:38
-msgid "Głosowania"
-msgstr "Głosowania"
+#~ msgid "Głosowania"
+#~ msgstr "Głosowania"
 
 #: src/pages/poslowie.tsx:92
-msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
-msgstr "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
+#~ msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
+#~ msgstr "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 
 #: src/constants/education.ts:143
 msgid "Głosowanie w Sejmie"
@@ -164,7 +185,7 @@ msgstr "Głosowanie w Sejmie"
 msgid "I czytanie"
 msgstr "I czytanie"
 
-#: src/pages/poslowie.tsx:120
+#: src/pages/poslowie.tsx:106
 msgid "Imię lub nazwisko posła"
 msgstr "Imię lub nazwisko posła"
 
@@ -176,13 +197,17 @@ msgstr "Inicjatywa ustawodawcza"
 msgid "Inne tryby"
 msgstr "Inne tryby"
 
+#: src/components/mps/MpCard/MpCard.tsx:54
+msgid "interpelacje"
+msgstr "interpelacje"
+
 #: src/components/mps/MpCard/MpCard.tsx:43
-msgid "Interpelacje"
-msgstr "Interpelacje"
+#~ msgid "Interpelacje"
+#~ msgstr "Interpelacje"
 
 #: src/pages/poslowie.tsx:96
-msgid "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
-msgstr "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
+#~ msgid "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
+#~ msgstr "Interpelacje: pozycja wśród {totalMpCount} posłów, kreska = mediana Sejmu ({medianLabel})"
 
 #: src/constants/education.ts:32
 msgid "Jak powstaje ustawa"
@@ -214,6 +239,10 @@ msgstr "Krok {0}: {1}"
 msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 
+#: src/components/mps/MpCard/MpCardSkeleton/MpCardSkeleton.tsx:19
+#~ msgid "Ładowanie"
+#~ msgstr "Ładowanie"
+
 #: src/constants/education.ts:211
 msgid "Marszałek Sejmu przedstawia ustawę Prezydentowi. Prezydent ma 21 dni i wybiera jedną z trzech dróg."
 msgstr "Marszałek Sejmu przedstawia ustawę Prezydentowi. Prezydent ma 21 dni i wybiera jedną z trzech dróg."
@@ -242,11 +271,11 @@ msgstr "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek S
 msgid "na poziomie mediany"
 msgstr "na poziomie mediany"
 
-#: src/pages/poslowie.tsx:78
+#: src/pages/poslowie.tsx:77
 msgid "Nazwisko A–Ż"
 msgstr "Nazwisko A–Ż"
 
-#: src/pages/poslowie.tsx:79
+#: src/pages/poslowie.tsx:78
 msgid "Nazwisko Ż–A"
 msgstr "Nazwisko Ż–A"
 
@@ -339,7 +368,7 @@ msgstr "poniżej mediany"
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 
-#: src/pages/poslowie.tsx:114
+#: src/pages/poslowie.tsx:100
 msgid "Posłowie"
 msgstr "Posłowie"
 
@@ -347,7 +376,7 @@ msgstr "Posłowie"
 #~ msgid "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "Posłowie {term} kadencji Sejmu. Znajdź swój okręg po miejscowości albo posła po nazwisku."
 
-#: src/pages/poslowie.tsx:105
+#: src/pages/poslowie.tsx:91
 msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "Posłowie okręgu nr {constituencyNumber}"
 
@@ -458,7 +487,7 @@ msgstr "Sortuj: {currentSortLabel}"
 msgid "Sprawozdanie komisji zawiera"
 msgstr "Sprawozdanie komisji zawiera"
 
-#: src/pages/poslowie.tsx:119
+#: src/pages/poslowie.tsx:105
 msgid "Szukaj posła"
 msgstr "Szukaj posła"
 
@@ -556,11 +585,11 @@ msgstr "Wszystkie"
 msgid "Wykres miesięczny"
 msgstr "Wykres miesięczny"
 
-#: src/pages/poslowie.tsx:130
+#: src/pages/poslowie.tsx:116
 msgid "Wyniki dla „{trimmedQuery}”"
 msgstr "Wyniki dla „{trimmedQuery}”"
 
-#: src/pages/poslowie.tsx:104
+#: src/pages/poslowie.tsx:90
 msgid "Wyniki wyszukiwania"
 msgstr "Wyniki wyszukiwania"
 

@@ -1,14 +1,13 @@
-import type { MpCardProps } from "@/components/mps/MpCard/MpCard.types";
+import type { MpCardData } from "@/components/mps/MpCard/MpCard.types";
 import { filterMpsByClub } from "./filterMpsByClub";
 
-const createMp = (id: number, clubName: string | null): MpCardProps => ({
+const createMp = (id: number, clubName: string | null): MpCardData => ({
   id,
   firstName: "Jan",
   lastName: "Kowalski",
   clubName,
-  photoUrl: null,
   participationPercent: null,
-  interpellations: { count: null, median: 1, q1: 1, q3: 2, scaleMax: 3 },
+  interpellationsCount: null,
 });
 
 const MPS = [createMp(1, "Razem"), createMp(2, null), createMp(3, "Razem")];
