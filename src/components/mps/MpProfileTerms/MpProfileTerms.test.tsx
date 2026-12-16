@@ -2,26 +2,13 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { render, screen } from "@testing-library/react";
 import { MpProfileTerms } from "./MpProfileTerms";
-import type { MpProfileTermsProps, MpTerm } from "./MpProfileTerms.types";
+import type { MpProfileTermsProps } from "./MpProfileTerms.types";
 
 const CURRENT_TERM_NUMBER = 10;
 
-const THREE_TERMS: MpTerm[] = [
-  { number: 8, roman: "VIII" },
-  { number: 9, roman: "IX" },
-  { number: 10, roman: "X" },
-];
+const THREE_TERMS: number[] = [8, 9, 10];
 
-const EIGHT_TERMS: MpTerm[] = [
-  { number: 3, roman: "III" },
-  { number: 4, roman: "IV" },
-  { number: 5, roman: "V" },
-  { number: 6, roman: "VI" },
-  { number: 7, roman: "VII" },
-  { number: 8, roman: "VIII" },
-  { number: 9, roman: "IX" },
-  { number: 10, roman: "X" },
-];
+const EIGHT_TERMS: number[] = [3, 4, 5, 6, 7, 8, 9, 10];
 
 const renderTerms = (props: Partial<MpProfileTermsProps> = {}) =>
   render(
@@ -119,6 +106,11 @@ describe("<MpProfileTerms />", () => {
       expect(items[0]).toHaveAccessibleName("VIII kadencja");
       expect(items[1]).toHaveAccessibleName("IX kadencja");
       expect(items[2]).toHaveAccessibleName("X kadencja, obecna");
+      expect(items.map((item) => item.textContent)).toEqual([
+        "VIII",
+        "IX",
+        "X",
+      ]);
       expect(circles[2]).toHaveClass(
         "bg-gi-light-primary",
         "text-white",
@@ -145,6 +137,8 @@ describe("<MpProfileTerms />", () => {
       expect(items).toHaveLength(8);
       expect(screen.getByRole("list")).toHaveClass("flex", "overflow-x-auto");
       expect(screen.getByRole("list")).not.toHaveClass("flex-wrap");
+      expect(screen.getByRole("list")).toHaveAccessibleName("Kadencje Sejmu");
+      expect(screen.getByRole("list")).toHaveAttribute("tabindex", "0");
       expect(items[0]).not.toHaveClass("-ml-1.5");
       for (const item of items.slice(1)) {
         expect(item).toHaveClass("-ml-1.5", "shrink-0");
@@ -155,16 +149,23 @@ describe("<MpProfileTerms />", () => {
   describe("given terms in an order other than chronological", () => {
     it("keeps the input order", () => {
       renderTerms({
-        terms: [
-          { number: 10, roman: "X" },
-          { number: 8, roman: "VIII" },
-        ],
+        terms: [10, 8],
       });
 
       const items = screen.getAllByRole("listitem");
 
       expect(items[0]).toHaveAccessibleName("X kadencja, obecna");
       expect(items[1]).toHaveAccessibleName("VIII kadencja");
+    });
+  });
+
+  describe("given no terms and the label on top", () => {
+    it("renders the no-data text below the label", () => {
+      renderTerms({ terms: [], labelPosition: "top" });
+
+      expect(getLayout()).toHaveClass("flex-col", "items-start", "gap-2");
+      expect(getLayout()?.lastElementChild).toHaveTextContent("Brak danych");
+      expect(screen.queryByRole("list")).not.toBeInTheDocument();
     });
   });
 
@@ -186,7 +187,7 @@ describe("<MpProfileTerms />", () => {
 
   describe("given a current term missing from terms", () => {
     it("fills no circle", () => {
-      renderTerms({ terms: [{ number: 9, roman: "IX" }] });
+      renderTerms({ terms: [9] });
 
       const item = screen.getByRole("listitem");
 

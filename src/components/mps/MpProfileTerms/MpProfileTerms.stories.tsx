@@ -4,24 +4,11 @@ import {
   MP_PROFILE_TERMS_LABEL_POSITIONS,
   MP_PROFILE_TERMS_SIZES,
 } from "./MpProfileTerms.constants";
-import type { MpProfileTermsProps, MpTerm } from "./MpProfileTerms.types";
+import type { MpProfileTermsProps } from "./MpProfileTerms.types";
 
-const THREE_TERMS: MpTerm[] = [
-  { number: 6, roman: "VI" },
-  { number: 9, roman: "IX" },
-  { number: 10, roman: "X" },
-];
+const THREE_TERMS: number[] = [6, 9, 10];
 
-const EIGHT_TERMS: MpTerm[] = [
-  { number: 3, roman: "III" },
-  { number: 4, roman: "IV" },
-  { number: 5, roman: "V" },
-  { number: 6, roman: "VI" },
-  { number: 7, roman: "VII" },
-  { number: 8, roman: "VIII" },
-  { number: 9, roman: "IX" },
-  { number: 10, roman: "X" },
-];
+const EIGHT_TERMS: number[] = [3, 4, 5, 6, 7, 8, 9, 10];
 
 const meta = {
   title: "Mps/MpProfileTerms",
@@ -46,8 +33,8 @@ Sejm terms of an MP as overlapping circles; the current term is filled. Each cir
   argTypes: {
     terms: {
       description:
-        "Terms the MP served in, rendered in the given order. Empty → no-data state.",
-      table: { type: { summary: "{ number: number; roman: string }[]" } },
+        "Numbers of the terms the MP served in (Arabic, e.g. `9`), rendered in the given order as Roman numerals. Empty → no-data state.",
+      table: { type: { summary: "number[]" } },
     },
     currentTermNumber: {
       description:

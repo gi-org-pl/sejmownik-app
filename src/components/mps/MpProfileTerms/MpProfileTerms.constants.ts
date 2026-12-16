@@ -3,17 +3,13 @@ import type {
   MpProfileTermsSize,
 } from "./MpProfileTerms.types";
 
-export const MP_PROFILE_TERMS_LABEL_POSITIONS: MpProfileTermsLabelPosition[] = [
+export const MP_PROFILE_TERMS_LABEL_POSITIONS = [
   "top",
   "start",
   "responsive",
-];
+] as const;
 
-export const MP_PROFILE_TERMS_SIZES: MpProfileTermsSize[] = [
-  "large",
-  "small",
-  "responsive",
-];
+export const MP_PROFILE_TERMS_SIZES = ["large", "small", "responsive"] as const;
 
 export const DEFAULT_MP_PROFILE_TERMS_LABEL_POSITION: MpProfileTermsLabelPosition =
   "responsive";

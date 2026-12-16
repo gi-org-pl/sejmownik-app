@@ -3,19 +3,6 @@ import { MemoryRouter } from "react-router";
 import { MpProfileHeader } from "./MpProfileHeader";
 import type { MpProfileHeaderProps } from "./MpProfileHeader.types";
 
-const ROMAN_NUMERALS = [
-  "I",
-  "II",
-  "III",
-  "IV",
-  "V",
-  "VI",
-  "VII",
-  "VIII",
-  "IX",
-  "X",
-] as const;
-
 const currentMp: MpProfileHeaderProps = {
   firstName: "Anna Maria",
   lastName: "Żukowska",
@@ -23,11 +10,7 @@ const currentMp: MpProfileHeaderProps = {
   clubName: "Koalicyjny Klub Parlamentarny Lewicy",
   clubHref: "/kluby/koalicyjny-klub-parlamentarny-lewicy",
   currentTermNumber: 10,
-  terms: [
-    { number: 8, roman: "VIII" },
-    { number: 9, roman: "IX" },
-    { number: 10, roman: "X" },
-  ],
+  terms: [8, 9, 10],
 };
 
 const meta = {
@@ -92,7 +75,7 @@ export const NoClub: Story = {
 export const FormerMp: Story = {
   name: "Former MP",
   args: {
-    terms: [{ number: 9, roman: "IX" }],
+    terms: [9],
   },
 };
 
@@ -106,9 +89,6 @@ export const NoTerms: Story = {
 export const AllTerms: Story = {
   name: "All terms",
   args: {
-    terms: ROMAN_NUMERALS.map((roman, index) => ({
-      number: index + 1,
-      roman,
-    })),
+    terms: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
   },
 };

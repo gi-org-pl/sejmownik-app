@@ -8,14 +8,14 @@ msgstr ""
 "Language: en\n"
 
 #. placeholder {0}: term.roman
-#: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:33
-msgid "{0} kadencja"
-msgstr "{0} term"
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:54
+#~ msgid "{0} kadencja"
+#~ msgstr "{0} term"
 
 #. placeholder {0}: term.roman
-#: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:32
-msgid "{0} kadencja, obecna"
-msgstr "{0} term, current"
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:53
+#~ msgid "{0} kadencja, obecna"
+#~ msgstr "{0} term, current"
 
 #: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -41,6 +41,14 @@ msgstr "{durationMinutes, plural, one {# min} other {# min}}"
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
 
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:56
+msgid "{roman} kadencja"
+msgstr "{roman} term"
+
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:55
+msgid "{roman} kadencja, obecna"
+msgstr "{roman} term, current"
+
 #: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{totalCount, plural, one {# MP} other {# MPs}}"
@@ -62,13 +70,17 @@ msgstr "no data"
 msgid "brak danych"
 msgstr "no data"
 
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:40
+msgid "Brak danych"
+msgstr "No data"
+
 #: src/components/shared/TimeChart/TimeChart.tsx:68
 msgid "Brak danych do wykresu"
 msgstr "No data for the chart"
 
 #: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:18
-msgid "Brak danych o kadencji"
-msgstr "No data about the term"
+#~ msgid "Brak danych o kadencji"
+#~ msgstr "No data about the term"
 
 #: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:43
 msgid "Brak danych o klubie"
@@ -176,7 +188,7 @@ msgstr "Interpellations: position among {totalMpCount} MPs, the line = Sejm medi
 msgid "Jak powstaje ustawa"
 msgstr "How a law is made"
 
-#: src/components/mps/MpProfileHeader/MpProfileTerms/MpProfileTerms.tsx:26
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:36
 msgid "Kadencje Sejmu"
 msgstr "Terms of the Sejm"
 

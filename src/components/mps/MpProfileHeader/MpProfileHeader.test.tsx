@@ -15,11 +15,7 @@ const CURRENT_MP: MpProfileHeaderProps = {
   clubName: "Koalicja Obywatelska",
   clubHref: CLUB_HREF,
   currentTermNumber: 10,
-  terms: [
-    { number: 8, roman: "VIII" },
-    { number: 9, roman: "IX" },
-    { number: 10, roman: "X" },
-  ],
+  terms: [8, 9, 10],
 };
 
 const renderHeader = (props: Partial<MpProfileHeaderProps> = {}) =>
@@ -164,7 +160,7 @@ describe("<MpProfileHeader />", () => {
   describe("given a former MP with no current term", () => {
     it("renders no chip as current", () => {
       renderHeader({
-        terms: [{ number: 9, roman: "IX" }],
+        terms: [9],
       });
 
       const chip = screen.getByRole("listitem");
