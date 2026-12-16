@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import type { MockInstance } from "vitest";
+import { APPEARANCE_KIND_ICON_TEST_ID } from "../AppearanceKindIcon/AppearanceKindIcon.constants";
 import { AppearanceKind } from "./AppearanceKind";
-import { APPEARANCE_KIND_ICON_TEST_ID } from "./AppearanceKind.constants";
 import type { AppearanceKindName } from "./AppearanceKind.types";
 
 const CASES: [AppearanceKindName, string][] = [

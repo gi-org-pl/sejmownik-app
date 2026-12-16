@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import type { MockInstance } from "vitest";
+import { INTERPELLATION_STATUS_ICON_TEST_ID } from "../InterpellationStatusIcon/InterpellationStatusIcon.constants";
 import { InterpellationStatus } from "./InterpellationStatus";
-import { INTERPELLATION_STATUS_ICON_TEST_ID } from "./InterpellationStatus.constants";
 import type { InterpellationStatusName } from "./InterpellationStatus.types";
 
 const CASES: [InterpellationStatusName, string][] = [

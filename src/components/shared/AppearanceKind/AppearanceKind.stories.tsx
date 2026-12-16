@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AppearanceKind } from "./AppearanceKind";
 
 const meta = {
-  title: "Shared/AppearanceKind",
+  title: "Shared/Icons and Badges/AppearanceKind",
   component: AppearanceKind,
   parameters: {
     docs: {

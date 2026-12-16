@@ -5,7 +5,7 @@ import { VOTE_ICON_SIZES } from "./VoteIcon.constants";
 import type { VoteIconProps } from "./VoteIcon.types";
 
 const meta = {
-  title: "Shared/VoteIcon",
+  title: "Shared/Icons and Badges/VoteIcon",
   component: VoteIcon,
   tags: ["autodocs"],
   parameters: {

@@ -1,8 +1,6 @@
-export type AppearanceKindName =
-  | "debate"
-  | "statement"
-  | "question"
-  | "procedural";
+import type { AppearanceKindName } from "../AppearanceKindIcon/AppearanceKindIcon.types";
+
+export type { AppearanceKindName };
 
 export type AppearanceKindProps = {
   kind: AppearanceKindName;
