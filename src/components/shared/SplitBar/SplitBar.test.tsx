@@ -2,14 +2,15 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, type MockInstance, vi } from "vitest";
+import { SPLIT_BAR_LEGEND_TEST_IDS as LEGEND_IDS } from "@/components/shared/SplitBarLegend/SplitBarLegend";
 import { SPLIT_BAR_TEST_IDS as IDS, SplitBar } from "./SplitBar";
 import type { SplitBarProps, SplitBarSegment } from "./SplitBar.types";
 
 const ANSWERS: SplitBarSegment[] = [
-  { id: "full", label: "Udzielona", value: 14, tone: "positive" },
-  { id: "partial", label: "Częściowa", value: 3, tone: "caution" },
-  { id: "refused", label: "Odmowna", value: 1, tone: "negative" },
-  { id: "none", label: "Brak odpowiedzi", value: 4, tone: "neutral" },
+  { id: "full", label: "udzielona", value: 14, tone: "positive" },
+  { id: "partial", label: "częściowa", value: 3, tone: "caution" },
+  { id: "refused", label: "odmowna", value: 1, tone: "negative" },
+  { id: "none", label: "brak odpowiedzi", value: 4, tone: "neutral" },
 ];
 
 const withValues = (...values: number[]): SplitBarSegment[] =>
@@ -54,10 +55,10 @@ describe("<SplitBar />", () => {
       renderSplitBar({ segments: ANSWERS });
 
       expect(getLegendTexts()).toEqual([
-        "Udzielona: 14",
-        "Częściowa: 3",
-        "Odmowna: 1",
-        "Brak odpowiedzi: 4",
+        "14 udzielona",
+        "3 częściowa",
+        "1 odmowna",
+        "4 brak odpowiedzi",
       ]);
     });
 
@@ -67,17 +68,82 @@ describe("<SplitBar />", () => {
       const tones = [
         "bg-transparent",
         "bg-gi-red",
-        "bg-gi-orange",
+        "bg-gi-navy",
         "bg-gi-green",
       ];
 
       screen.getAllByTestId(IDS.segment).forEach((segment, index) => {
         expect(segment).toHaveClass(tones[index]);
       });
-      screen.getAllByTestId(IDS.dot).forEach((dot, index) => {
-        expect(dot).toHaveClass(index === 0 ? "bg-gi-dark-ash" : tones[index]);
+      screen.getAllByTestId(LEGEND_IDS.marker).forEach((marker, index) => {
+        expect(marker).toHaveClass(index === 0 ? "bg-white" : tones[index]);
       });
-      expect(getLegendTexts()[0]).toBe("Brak odpowiedzi: 4");
+      expect(getLegendTexts()[0]).toBe("4 brak odpowiedzi");
+    });
+  });
+
+  describe("given the default legend", () => {
+    it("renders SplitBarLegend with markers", () => {
+      renderSplitBar({ segments: ANSWERS });
+
+      expect(screen.getAllByTestId(LEGEND_IDS.marker)).toHaveLength(4);
+      expect(
+        screen.queryByTestId(LEGEND_IDS.separator),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given legend slash", () => {
+    it("renders SplitBarLegend with slashes", () => {
+      renderSplitBar({ segments: ANSWERS, legend: "slash" });
+
+      expect(screen.getAllByTestId(LEGEND_IDS.separator)).toHaveLength(3);
+      expect(screen.queryByTestId(LEGEND_IDS.marker)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given legend none", () => {
+    it("renders the bar without a legend", () => {
+      renderSplitBar({ segments: ANSWERS, legend: "none" });
+
+      expect(screen.getAllByTestId(IDS.segment)).toHaveLength(4);
+      expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given the five bill segments", () => {
+    it("renders five segments in their tones", () => {
+      renderSplitBar({
+        segments: [
+          {
+            id: "enacted",
+            label: "weszły w życie",
+            value: 368,
+            tone: "enacted",
+          },
+          { id: "pending", label: "czekają", value: 23, tone: "pending" },
+          { id: "vetoed", label: "zawetowane", value: 21, tone: "vetoed" },
+          {
+            id: "progress",
+            label: "w pracach Sejmu",
+            value: 610,
+            tone: "inProgress",
+          },
+          { id: "rejected", label: "odrzucone", value: 182, tone: "neutral" },
+        ],
+      });
+
+      const tones = [
+        "bg-gi-primary",
+        "bg-gi-secondary",
+        "bg-gi-orange",
+        "bg-gi-ash",
+        "bg-transparent",
+      ];
+
+      screen.getAllByTestId(IDS.segment).forEach((segment, index) => {
+        expect(segment).toHaveClass(tones[index]);
+      });
     });
   });
 
@@ -86,7 +152,7 @@ describe("<SplitBar />", () => {
       renderSplitBar({ segments: withValues(14, 0, 1, 4) });
 
       expect(screen.getAllByTestId(IDS.segment)).toHaveLength(3);
-      expect(getLegendTexts()[1]).toBe("Częściowa: 0");
+      expect(getLegendTexts()[1]).toBe("0 częściowa");
     });
   });
 
@@ -118,10 +184,10 @@ describe("<SplitBar />", () => {
       );
       expect(screen.queryByTestId(IDS.segment)).not.toBeInTheDocument();
       expect(getLegendTexts()).toEqual([
-        "Udzielona: 0",
-        "Częściowa: 0",
-        "Odmowna: 0",
-        "Brak odpowiedzi: 0",
+        "0 udzielona",
+        "0 częściowa",
+        "0 odmowna",
+        "0 brak odpowiedzi",
       ]);
     });
   });
@@ -131,8 +197,8 @@ describe("<SplitBar />", () => {
       renderSplitBar({ segments: withValues(14, -3, Number.NaN, 4) });
 
       expect(screen.getAllByTestId(IDS.segment)).toHaveLength(2);
-      expect(getLegendTexts()[1]).toBe("Częściowa: -3");
-      expect(getLegendTexts()[2]).toBe("Odmowna: NaN");
+      expect(getLegendTexts()[1]).toBe("-3 częściowa");
+      expect(getLegendTexts()[2]).toBe("NaN odmowna");
       expect(warn).toHaveBeenCalledWith(
         expect.stringContaining("partial: -3, refused: NaN"),
       );
@@ -144,7 +210,7 @@ describe("<SplitBar />", () => {
       });
 
       expect(screen.getAllByTestId(IDS.segment)).toHaveLength(3);
-      expect(getLegendTexts()[1]).toBe("Częściowa: brak danych");
+      expect(getLegendTexts()[1]).toBe("brak danych częściowa");
       expect(warn).toHaveBeenCalledTimes(1);
     });
   });
@@ -182,7 +248,7 @@ describe("<SplitBar />", () => {
       renderSplitBar({ segments: withValues(1234, 3, 1, 4) });
 
       expect(screen.getAllByRole("listitem")[0]).toHaveTextContent(
-        "Udzielona: 1 234",
+        "1 234 udzielona",
       );
     });
   });

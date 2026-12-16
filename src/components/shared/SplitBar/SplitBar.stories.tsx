@@ -3,17 +3,40 @@ import { SplitBar } from "./SplitBar";
 import type { SplitBarSegment } from "./SplitBar.types";
 
 const answers = (...values: number[]): SplitBarSegment[] => [
-  { id: "full", label: "Udzielona", value: values[0], tone: "positive" },
-  { id: "partial", label: "Częściowa", value: values[1], tone: "caution" },
-  { id: "refused", label: "Odmowna", value: values[2], tone: "negative" },
-  { id: "none", label: "Brak odpowiedzi", value: values[3], tone: "neutral" },
+  { id: "full", label: "udzielona", value: values[0], tone: "positive" },
+  { id: "partial", label: "częściowa", value: values[1], tone: "caution" },
+  { id: "refused", label: "odmowna", value: values[2], tone: "negative" },
+  { id: "none", label: "brak odpowiedzi", value: values[3], tone: "neutral" },
 ];
 
 const votes = (...values: number[]): SplitBarSegment[] => [
-  { id: "for", label: "Za", value: values[0], tone: "positive" },
-  { id: "against", label: "Przeciw", value: values[1], tone: "negative" },
-  { id: "abstain", label: "Wstrzymała się", value: values[2], tone: "caution" },
-  { id: "absent", label: "Nie głosowała", value: values[3], tone: "neutral" },
+  { id: "for", label: "za", value: values[0], tone: "positive" },
+  { id: "against", label: "przeciw", value: values[1], tone: "negative" },
+  { id: "abstain", label: "wstrzymało się", value: values[2], tone: "caution" },
+  { id: "absent", label: "nie głosowało", value: values[3], tone: "neutral" },
+];
+
+const bills = (...values: number[]): SplitBarSegment[] => [
+  { id: "enacted", label: "weszły w życie", value: values[0], tone: "enacted" },
+  {
+    id: "pending",
+    label: "czekają na Senat lub Prezydenta",
+    value: values[1],
+    tone: "pending",
+  },
+  { id: "vetoed", label: "zawetowane", value: values[2], tone: "vetoed" },
+  {
+    id: "inProgress",
+    label: "w pracach Sejmu",
+    value: values[3],
+    tone: "inProgress",
+  },
+  {
+    id: "rejected",
+    label: "odrzucone lub wycofane",
+    value: values[4],
+    tone: "neutral",
+  },
 ];
 
 const meta = {
@@ -25,13 +48,19 @@ const meta = {
     docs: {
       description: {
         component:
-          "One bar split into coloured parts, each as wide as its share, with a legend that names every part and gives its number. The legend is the accessible content; the bar is hidden from assistive technology.",
+          "One bar split into coloured parts, each as wide as its share, with a SplitBarLegend (markers or slashes) or no legend. The legend is the accessible content; the bar is hidden from assistive technology.",
       },
     },
   },
   args: {
     segments: answers(14, 3, 1, 4),
     "aria-label": "Odpowiedzi na interpelacje",
+  },
+  argTypes: {
+    legend: {
+      control: "inline-radio",
+      options: ["markers", "slash", "none"],
+    },
   },
   decorators: [
     (Story) => (
@@ -51,8 +80,23 @@ export const Answers: Story = {};
 export const Votes: Story = {
   args: {
     segments: votes(187, 170, 4, 12),
-    "aria-label": "Jak głosowała",
+    "aria-label": "Wynik głosowania",
   },
+};
+
+export const Bills: Story = {
+  args: {
+    segments: bills(368, 23, 21, 610, 182),
+    "aria-label": "Stan ustaw",
+  },
+};
+
+export const LegendSlash: Story = {
+  args: { legend: "slash" },
+};
+
+export const NoLegend: Story = {
+  args: { legend: "none" },
 };
 
 export const ZeroSegment: Story = {
@@ -70,17 +114,6 @@ export const AllZero: Story = {
 export const TinySegment: Story = {
   args: {
     segments: votes(369, 0, 4, 0),
-    "aria-label": "Jak głosowała",
+    "aria-label": "Wynik głosowania",
   },
-};
-
-export const NarrowContainer: Story = {
-  args: Votes.args,
-  decorators: [
-    (Story) => (
-      <div className="w-60 max-w-full">
-        <Story />
-      </div>
-    ),
-  ],
 };
