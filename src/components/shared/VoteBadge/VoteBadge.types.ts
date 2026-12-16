@@ -1,4 +1,4 @@
-export type Vote = "yes" | "no" | "abstain" | "absent";
+import type { Vote } from "@/types/votes";
 
 export type VoteBadgeProps = {
   vote: Vote | null;
