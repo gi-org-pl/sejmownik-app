@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { isBlank } from "@/utils/text/isBlank";
 import { RowTag } from "../RowTag/RowTag";
 import type { RowBaseProps } from "./RowBase.types";
+
+const isBlank = (text: string | undefined) => !text?.trim();
 
 export const RowBase = ({
   title,
