@@ -2,6 +2,7 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
+import { VOTE_ICON_CIRCLE_TEST_ID } from "@/components/shared/VoteIcon/VoteIcon.constants";
 import { VoteBadge } from "./VoteBadge";
 import { VOTE_BADGE_TEST_ID } from "./VoteBadge.constants";
 
@@ -14,7 +15,7 @@ describe("<VoteBadge />", () => {
       renderBadge(<VoteBadge vote="yes" />);
 
       expect(screen.getByText("Za")).toBeInTheDocument();
-      expect(screen.getByTestId("vote-badge-icon-check")).toBeInTheDocument();
+      expect(screen.getByTestId("vote-icon-check")).toBeInTheDocument();
       expect(
         screen.getByTestId(VOTE_BADGE_TEST_ID).querySelector("[aria-hidden]"),
       ).toBeInTheDocument();
@@ -26,7 +27,7 @@ describe("<VoteBadge />", () => {
       renderBadge(<VoteBadge vote="no" />);
 
       expect(screen.getByText("Przeciw")).toBeInTheDocument();
-      expect(screen.getByTestId("vote-badge-icon-cross")).toBeInTheDocument();
+      expect(screen.getByTestId("vote-icon-cross")).toBeInTheDocument();
     });
   });
 
@@ -35,7 +36,7 @@ describe("<VoteBadge />", () => {
       renderBadge(<VoteBadge vote="abstain" />);
 
       expect(screen.getByText("Wstrzymał się")).toBeInTheDocument();
-      expect(screen.getByTestId("vote-badge-icon-tilde")).toBeInTheDocument();
+      expect(screen.getByTestId("vote-icon-wave")).toBeInTheDocument();
     });
   });
 
@@ -44,32 +45,20 @@ describe("<VoteBadge />", () => {
       renderBadge(<VoteBadge vote="absent" />);
 
       expect(screen.getByText("Nie głosował")).toBeInTheDocument();
-      expect(screen.getByTestId("vote-badge-icon-minus")).toBeInTheDocument();
+      expect(screen.getByTestId("vote-icon-minus")).toBeInTheDocument();
     });
   });
 
   describe("given vote null", () => {
-    it('renders "brak danych" and no icon', () => {
+    it('renders "brak danych" with the empty circle and no glyph', () => {
       renderBadge(<VoteBadge vote={null} />);
 
       expect(screen.getByText("brak danych")).toBeInTheDocument();
-      expect(
-        screen.queryByTestId("vote-badge-icon-check"),
-      ).not.toBeInTheDocument();
-      expect(
-        screen.queryByTestId("vote-badge-icon-cross"),
-      ).not.toBeInTheDocument();
-      expect(
-        screen.queryByTestId("vote-badge-icon-tilde"),
-      ).not.toBeInTheDocument();
-      expect(
-        screen.queryByTestId("vote-badge-icon-minus"),
-      ).not.toBeInTheDocument();
-      expect(
-        screen
-          .getByTestId(VOTE_BADGE_TEST_ID)
-          .querySelector("[data-testid^='vote-badge-icon-']"),
-      ).toBeNull();
+      expect(screen.getByTestId(VOTE_ICON_CIRCLE_TEST_ID)).toBeInTheDocument();
+      expect(screen.queryByTestId("vote-icon-check")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("vote-icon-cross")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("vote-icon-wave")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("vote-icon-minus")).not.toBeInTheDocument();
     });
   });
 
@@ -81,7 +70,7 @@ describe("<VoteBadge />", () => {
 
       expect(label).toBeInTheDocument();
       expect(label).toHaveClass("sr-only");
-      expect(screen.getByTestId("vote-badge-icon-check")).toBeInTheDocument();
+      expect(screen.getByTestId("vote-icon-check")).toBeInTheDocument();
     });
   });
 });

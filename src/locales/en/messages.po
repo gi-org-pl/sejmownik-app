@@ -50,7 +50,7 @@ msgid "bez większości 3/5 ustawa nie dochodzi do skutku"
 msgstr "without a 3/5 majority the act fails"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:21
+#: src/components/shared/VoteBadge/VoteBadge.constants.ts:7
 msgid "vote-badge.null"
 msgstr "no data"
 
@@ -239,7 +239,7 @@ msgid "Nazwisko Ż–A"
 msgstr "Surname Z–A"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:51
+#: src/components/shared/VoteBadge/VoteBadge.constants.ts:16
 msgid "vote-badge.absent"
 msgstr "Did not vote"
 
@@ -377,7 +377,7 @@ msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "a recommendation to pass or reject it"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:37
+#: src/components/shared/VoteBadge/VoteBadge.constants.ts:14
 msgid "vote-badge.no"
 msgstr "No"
 
@@ -532,7 +532,7 @@ msgid "Wróć"
 msgstr "Back"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:44
+#: src/components/shared/VoteBadge/VoteBadge.constants.ts:15
 msgid "vote-badge.abstain"
 msgstr "Abstained"
 
@@ -557,7 +557,7 @@ msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw
 msgstr "a simple majority is enough: more votes “for” than “against”"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:30
+#: src/components/shared/VoteBadge/VoteBadge.constants.ts:13
 msgid "vote-badge.yes"
 msgstr "Yes"
 

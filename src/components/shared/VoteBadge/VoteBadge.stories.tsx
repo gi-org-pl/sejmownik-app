@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { VOTES } from "@/constants/votes";
 import { VoteBadge } from "./VoteBadge";
 import type { VoteBadgeProps } from "./VoteBadge.types";
 
@@ -25,7 +26,7 @@ Badge showing how an MP voted. Meaning comes from the icon **and** the text labe
       description:
         'Recorded vote: `"yes"` | `"no"` | `"abstain"` | `"absent"`, or `null` when none is recorded.',
       control: "select",
-      options: ["yes", "no", "abstain", "absent", null],
+      options: [...VOTES, null],
       table: {
         type: {
           summary: "Vote | null",
