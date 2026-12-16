@@ -9,7 +9,7 @@ export type VoteIconProps = {
 };
 
 export type VoteIconGlyph = {
-  path: string;
+  iconUrl: string;
   className: string;
   testId: string;
 };

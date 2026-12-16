@@ -1,7 +1,10 @@
+import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
   DEFAULT_VOTE_ICON_SIZE,
   getVoteIconConfig,
   VOTE_ICON_CIRCLE_TEST_ID,
+  VOTE_ICON_GLYPH_MASK_CLASS_NAME,
   VOTE_ICON_SIZE_CLASS_NAME,
   VOTE_ICON_TEST_ID,
 } from "./VoteIcon.constants";
@@ -18,31 +21,22 @@ export const VoteIcon = ({
     : { "aria-hidden": true };
 
   return (
-    <svg
+    <span
       data-testid={VOTE_ICON_TEST_ID}
-      viewBox="0 0 24 24"
-      fill="none"
-      className={`${VOTE_ICON_SIZE_CLASS_NAME[size]} shrink-0`}
+      className={`relative inline-block shrink-0 align-middle ${VOTE_ICON_SIZE_CLASS_NAME[size]}`}
       {...accessibilityProps}
     >
-      <circle
+      <span
         data-testid={VOTE_ICON_CIRCLE_TEST_ID}
-        cx="12"
-        cy="12"
-        r="11.5"
-        strokeWidth="1"
-        className={circleClassName}
+        className={`absolute inset-0 rounded-full ${circleClassName}`}
       />
       {glyph ? (
-        <path
+        <span
           data-testid={glyph.testId}
-          d={glyph.path}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={glyph.className}
+          className={`${ICON_MASK_CLASS_NAME} absolute inset-0 ${VOTE_ICON_GLYPH_MASK_CLASS_NAME[size]} ${glyph.className}`}
+          style={getIconMaskStyle(glyph.iconUrl)}
         />
       ) : null}
-    </svg>
+    </span>
   );
 };

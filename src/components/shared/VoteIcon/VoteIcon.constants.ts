@@ -1,3 +1,7 @@
+import voteAbsentIcon from "@/assets/vectors/vote-absent.svg";
+import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
+import voteCheckIcon from "@/assets/vectors/vote-check.svg";
+import voteCrossIcon from "@/assets/vectors/vote-cross.svg";
 import type { Vote } from "@/types/votes";
 import type { VoteIconConfig, VoteIconSize } from "./VoteIcon.types";
 
@@ -15,41 +19,47 @@ export const VOTE_ICON_SIZE_CLASS_NAME: Record<VoteIconSize, string> = {
   32: "size-8",
 };
 
+export const VOTE_ICON_GLYPH_MASK_CLASS_NAME: Record<VoteIconSize, string> = {
+  16: "mask-size-[8px_7px]",
+  24: "mask-size-[12px_10px]",
+  32: "mask-size-[16px_13px]",
+};
+
 export const NULL_VOTE_ICON: VoteIconConfig = {
-  circleClassName: "fill-transparent stroke-gi-gray",
+  circleClassName: "border border-gi-gray bg-transparent",
   glyph: null,
 };
 
 export const VOTE_ICON_BY_VOTE: Record<Vote, VoteIconConfig> = {
   yes: {
-    circleClassName: "fill-gi-green stroke-gi-green",
+    circleClassName: "bg-gi-green",
     glyph: {
-      path: "M7 12.25L10.5 15.75L17 8.25",
-      className: "stroke-white",
+      iconUrl: voteCheckIcon,
+      className: "text-white",
       testId: "vote-icon-check",
     },
   },
   no: {
-    circleClassName: "fill-gi-red stroke-gi-red",
+    circleClassName: "bg-gi-red",
     glyph: {
-      path: "M8 8L16 16M16 8L8 16",
-      className: "stroke-white",
+      iconUrl: voteCrossIcon,
+      className: "text-white",
       testId: "vote-icon-cross",
     },
   },
   abstain: {
-    circleClassName: "fill-gi-navy stroke-gi-navy",
+    circleClassName: "bg-gi-navy",
     glyph: {
-      path: "M7 12C8.667 10 10.333 10 12 12C13.667 14 15.333 14 17 12",
-      className: "stroke-white",
+      iconUrl: voteAbstainIcon,
+      className: "text-white",
       testId: "vote-icon-wave",
     },
   },
   absent: {
-    circleClassName: "fill-white stroke-gi-dark-ash",
+    circleClassName: "border border-gi-dark-ash bg-white",
     glyph: {
-      path: "M7.5 12H16.5",
-      className: "stroke-gi-dark-gray",
+      iconUrl: voteAbsentIcon,
+      className: "text-gi-dark-gray",
       testId: "vote-icon-minus",
     },
   },

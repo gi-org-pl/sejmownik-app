@@ -33,12 +33,12 @@ export const INTERPELLATION_STATUS_ICON_BY_STATUS: Record<
   },
   pending: {
     iconUrl: voteAbsentIcon,
-    maskClassName: "mask-size-[8px_2px]",
+    maskClassName: "mask-size-[10px_2px]",
     className: "border border-gi-light-gray-dark bg-white text-gi-primary",
   },
   overdue: {
     iconUrl: voteAbsentIcon,
-    maskClassName: "mask-size-[8px_2px]",
+    maskClassName: "mask-size-[10px_2px]",
     className: "border border-gi-red-hover bg-white text-gi-red-hover",
   },
 };
