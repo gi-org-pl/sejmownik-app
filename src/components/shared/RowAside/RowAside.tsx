@@ -1,7 +1,6 @@
 import { Trans } from "@lingui/react/macro";
+import { isBlank } from "@/utils/text/isBlank";
 import type { RowAsideProps } from "./RowAside.types";
-
-const isBlank = (text: string | undefined) => !text?.trim();
 
 export const RowAside = (props: RowAsideProps) => {
   const { variant, text, note } = props;

@@ -1,20 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { APPEARANCE_KIND_ICON_BY_KIND } from "@/components/shared/AppearanceKind/AppearanceKind.constants";
-import type { AppearanceKindName } from "@/components/shared/AppearanceKind/AppearanceKind.types";
-import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
+import { AppearanceKindIcon } from "../AppearanceKindIcon/AppearanceKindIcon";
 import { RowBase } from "../RowBase/RowBase";
 import { VoteIcon } from "../VoteIcon/VoteIcon";
 import { RowAside } from "./RowAside";
-
-const KindIcon = ({ kind }: { kind: AppearanceKindName }) => (
-  <span className="relative block size-6 rounded-full bg-gi-ash text-gi-light-primary">
-    <span
-      className={`${ICON_MASK_CLASS_NAME} absolute inset-0 forced-colors:bg-[color:CanvasText]`}
-      style={getIconMaskStyle(APPEARANCE_KIND_ICON_BY_KIND[kind])}
-    />
-  </span>
-);
 
 const LONG_TEXT =
   "Sprawozdawczyni komisji nadzwyczajnej do spraw zmian w kodyfikacjach";
@@ -44,7 +32,7 @@ Right-hand column of a list row, passed into \`RowBase\` \`end\`. Three variants
       mapping: {
         yes: <VoteIcon vote="yes" />,
         no: <VoteIcon vote="no" />,
-        debate: <KindIcon kind="debate" />,
+        debate: <AppearanceKindIcon kind="debate" />,
       },
       if: { arg: "variant", eq: "icon" },
     },
@@ -97,22 +85,22 @@ export const Examples: Story = {
         <div className="flex flex-wrap gap-12">
           <RowAside
             variant="icon"
-            icon={<KindIcon kind="debate" />}
+            icon={<AppearanceKindIcon kind="debate" />}
             text="Debata"
           />
           <RowAside
             variant="icon"
-            icon={<KindIcon kind="statement" />}
+            icon={<AppearanceKindIcon kind="statement" />}
             text="Oświadczenie"
           />
           <RowAside
             variant="icon"
-            icon={<KindIcon kind="question" />}
+            icon={<AppearanceKindIcon kind="question" />}
             text="Pytanie"
           />
           <RowAside
             variant="icon"
-            icon={<KindIcon kind="procedural" />}
+            icon={<AppearanceKindIcon kind="procedural" />}
             text="Sprawa formalna"
           />
         </div>
@@ -143,7 +131,7 @@ export const LongText: Story = {
     <div className="flex flex-wrap gap-12">
       <RowAside
         variant="icon"
-        icon={<KindIcon kind="procedural" />}
+        icon={<AppearanceKindIcon kind="procedural" />}
         text={LONG_TEXT}
       />
       <RowAside variant="twoLines" text={LONG_TEXT} note={LONG_TEXT} />
