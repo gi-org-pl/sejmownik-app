@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AppearanceKindIcon } from "../AppearanceKindIcon/AppearanceKindIcon";
-import { RowBase } from "../RowBase/RowBase";
 import { VoteIcon } from "../VoteIcon/VoteIcon";
 import { RowAside } from "./RowAside";
 
@@ -138,39 +137,6 @@ export const LongText: Story = {
       <div className="w-60">
         <RowAside variant="value" text={LONG_TEXT} note={LONG_TEXT} />
       </div>
-    </div>
-  ),
-};
-
-export const InRowBase: Story = {
-  render: () => (
-    <div className="flex flex-col divide-y divide-gi-light-gray-dark">
-      <RowBase
-        as="div"
-        title="Projekt ustawy o zmianie Kodeksu karnego"
-        tags={["Druk nr 1190", "12.09.2026"]}
-        end={
-          <RowAside variant="icon" icon={<VoteIcon vote="yes" />} text="Za" />
-        }
-      />
-      <RowBase
-        as="div"
-        title="Komisja Sprawiedliwości i Praw Człowieka"
-        tags={["posiedzenie 64"]}
-        end={<RowAside variant="twoLines" text="Za" note="sprawozdawczyni" />}
-      />
-      <RowBase
-        as="div"
-        title="Komisja Zdrowia"
-        caption="Członek"
-        end={
-          <RowAside
-            variant="value"
-            text="11 z 12 posiedzeń"
-            note="frekwencja 92%"
-          />
-        }
-      />
     </div>
   ),
 };
