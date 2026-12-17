@@ -1,8 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import linkIcon from "@/assets/icons/link.svg";
+import { CircleIcon } from "@/components/shared/CircleIcon/CircleIcon";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
-import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
-import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
   REPORT_ROW_BAR_FILL_CLASS_NAME,
   REPORT_ROW_CHANGE_CLASS_NAME,
@@ -72,15 +71,7 @@ export const ReportRow = ({
             rel="noopener noreferrer"
             className={`flex w-fit items-center gap-2 text-sm leading-4 text-gi-dark-gray no-underline hover:underline ${FOCUS_CLASS_NAME}`}
           >
-            <span
-              aria-hidden="true"
-              className="flex size-6 shrink-0 rounded-full bg-gi-ash"
-            >
-              <span
-                className={`${LINK_ICON_MASK_CLASS_NAME} size-6 text-gi-primary mask-contain`}
-                style={getIconMaskStyle(linkIcon)}
-              />
-            </span>
+            <CircleIcon iconUrl={linkIcon} forcedColor="link" />
             <span aria-hidden="true" className="whitespace-nowrap">
               <Trans>Oświadczenie (PDF)</Trans>
             </span>
