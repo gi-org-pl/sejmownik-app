@@ -272,6 +272,10 @@ msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bi
 msgid "na poziomie mediany"
 msgstr "at the median"
 
+#: src/components/shared/SectionHeader/SectionHeader.tsx:73
+msgid "Następne"
+msgstr "Next"
+
 #: src/pages/poslowie.tsx:77
 msgid "Nazwisko A–Ż"
 msgstr "Surname A–Z"
@@ -368,6 +372,10 @@ msgstr "below the median"
 #: src/constants/education.ts:198
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:66
+msgid "Poprzednie"
+msgstr "Previous"
 
 #: src/pages/poslowie.tsx:100
 msgid "Posłowie"

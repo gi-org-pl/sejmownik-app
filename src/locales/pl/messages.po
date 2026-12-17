@@ -272,6 +272,10 @@ msgstr "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek S
 msgid "na poziomie mediany"
 msgstr "na poziomie mediany"
 
+#: src/components/shared/SectionHeader/SectionHeader.tsx:73
+msgid "Następne"
+msgstr "Następne"
+
 #: src/pages/poslowie.tsx:77
 msgid "Nazwisko A–Ż"
 msgstr "Nazwisko A–Ż"
@@ -368,6 +372,10 @@ msgstr "poniżej mediany"
 #: src/constants/education.ts:198
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:66
+msgid "Poprzednie"
+msgstr "Poprzednie"
 
 #: src/pages/poslowie.tsx:100
 msgid "Posłowie"
