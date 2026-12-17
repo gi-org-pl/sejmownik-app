@@ -85,6 +85,7 @@ msgstr "no data"
 #: src/components/mps/MpCard/MpCard.tsx:64
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
+#: src/components/shared/ReportRow/ReportRow.tsx:58
 #: src/components/shared/RowAside/RowAside.tsx:8
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:43
@@ -136,7 +137,6 @@ msgstr "What does this mean?"
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Reading"
-
 
 #. Deadline of a future bill event, e.g. do 7 lis 2026
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:56
@@ -369,9 +369,21 @@ msgstr "Discussion of a bill in the Sejm."
 msgid "orzeczenie o zgodności z Konstytucją zobowiązuje Prezydenta do podpisu"
 msgstr "a ruling that the act is constitutional obliges the President to sign it"
 
+#: src/components/shared/ReportRow/ReportRow.tsx:85
+msgid "Oświadczenie (PDF)"
+msgstr "Declaration (PDF)"
+
+#: src/components/shared/ReportRow/ReportRow.tsx:88
+msgid "Oświadczenie majątkowe za {year} (PDF), otwiera się w nowej karcie"
+msgstr "Asset declaration for {year} (PDF), opens in a new tab"
+
 #: src/components/shared/SourceLink/SourceLink.tsx:71
 msgid "otwiera się w nowej karcie"
 msgstr "opens in a new tab"
+
+#: src/components/shared/ReportRow/ReportRow.tsx:18
+msgid "pierwsze w tej kadencji"
+msgstr "first in this term"
 
 #: src/constants/education.ts:259
 msgid "po ponownym uchwaleniu Prezydent podpisuje ustawę w ciągu 7 dni i nie może zawetować jej drugi raz ani skierować do Trybunału"
@@ -669,7 +681,7 @@ msgstr "Yes"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
-#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:97
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:91
 msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 msgstr "For: {forText}, Against: {againstText}, Abstained: {abstainText}, Did not vote: {absentText}"
 
