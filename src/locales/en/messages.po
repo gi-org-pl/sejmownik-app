@@ -83,7 +83,7 @@ msgstr "no data"
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/RowAside/RowAside.tsx:8
 #: src/components/shared/SplitBar/SplitBar.tsx:85
-#: src/components/shared/Stat/Stat.tsx:16
+#: src/components/shared/Stat/Stat.tsx:37
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "no data"
@@ -240,9 +240,9 @@ msgstr "Step {0}: {1}"
 msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "A short description of key terms from the legislative process."
 
-#: src/components/mps/MpCard/MpCardSkeleton/MpCardSkeleton.tsx:19
-#~ msgid "Ładowanie"
-#~ msgstr "Loading"
+#: src/components/shared/Stat/Stat.tsx:86
+msgid "Ładowanie"
+msgstr "Loading"
 
 #: src/constants/education.ts:211
 msgid "Marszałek Sejmu przedstawia ustawę Prezydentowi. Prezydent ma 21 dni i wybiera jedną z trzech dróg."
@@ -269,6 +269,7 @@ msgid "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek Se
 msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bill there"
 
 #: src/components/shared/Fact/Fact.tsx:118
+#: src/components/shared/Stat/StatScale/StatScale.tsx:13
 msgid "na poziomie mediany"
 msgstr "at the median"
 
@@ -362,6 +363,7 @@ msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 
 #: src/components/shared/Fact/Fact.tsx:117
+#: src/components/shared/Stat/StatScale/StatScale.tsx:12
 msgid "poniżej mediany"
 msgstr "below the median"
 
@@ -382,10 +384,11 @@ msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "MPs of constituency no. {constituencyNumber}"
 
 #: src/components/shared/Fact/Fact.tsx:116
+#: src/components/shared/Stat/StatScale/StatScale.tsx:11
 msgid "powyżej mediany"
 msgstr "above the median"
 
-#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:50
 msgid "poziom {current} z {total}"
 msgstr "level {current} of {total}"
 
