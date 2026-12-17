@@ -1,5 +1,5 @@
+import { toValidCount } from "@/utils/number/toValidCount";
 import { getSegmentShares as getValueShares } from "../../SplitBar/utils/getSegmentShares";
-import { toValidCount } from "../../VoteAxis/utils/getAxisShares";
 import type {
   VoteSplitBarCounts,
   VoteSplitBarFill,

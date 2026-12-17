@@ -57,11 +57,11 @@ msgstr "{name}, {part}"
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:56
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:61
 msgid "{roman} kadencja"
 msgstr "{roman} term"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:55
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:60
 msgid "{roman} kadencja, obecna"
 msgstr "{roman} term, current"
 
@@ -86,13 +86,13 @@ msgstr "no data"
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/RowAside/RowAside.tsx:8
-#: src/components/shared/SplitBar/SplitBar.tsx:85
-#: src/components/shared/Stat/Stat.tsx:37
+#: src/components/shared/SplitBar/SplitBar.tsx:95
+#: src/components/shared/Stat/Stat.tsx:43
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "no data"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:40
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:41
 msgid "Brak danych"
 msgstr "No data"
 
@@ -136,6 +136,10 @@ msgstr "What does this mean?"
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Reading"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:77
+msgid "do {formattedDate}"
+msgstr "by {formattedDate}"
 
 #: src/constants/education.ts:18
 msgid "Dokument zawierający projekt ustawy."
@@ -222,7 +226,7 @@ msgstr "interpellations"
 msgid "Jak powstaje ustawa"
 msgstr "How a law is made"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:36
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:37
 msgid "Kadencje Sejmu"
 msgstr "Terms of the Sejm"
 
@@ -249,7 +253,7 @@ msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "A short description of key terms from the legislative process."
 
 #: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:51
-#: src/components/shared/Stat/Stat.tsx:86
+#: src/components/shared/Stat/Stat.tsx:107
 msgid "Ładowanie"
 msgstr "Loading"
 
@@ -299,6 +303,10 @@ msgstr "Surname Z–A"
 msgid "vote-badge.absent"
 msgstr "Did not vote"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:46
+msgid "nie głosowało"
+msgstr "did not vote"
+
 #: src/constants/education.ts:180
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "pass no resolution: the act then keeps the Sejm's wording and goes to the President"
@@ -326,6 +334,10 @@ msgstr "rejecting the bill at this stage ends the procedure"
 #: src/constants/education.ts:102
 msgid "odrzucić projekt w całości, i wtedy ustawa nie powstaje"
 msgstr "reject the bill in its entirety, and then no act is passed"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:38
+msgid "Odrzucone:"
+msgstr "Rejected:"
 
 #: src/constants/education.ts:269
 msgid "Ogłoszenie"
@@ -442,6 +454,10 @@ msgstr "The bill is submitted to the Marshal of the Sejm and gets a print number
 msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "a recommendation to pass or reject it"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:44
+msgid "przeciw"
+msgstr "against"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:14
 msgid "vote-badge.no"
@@ -450,6 +466,10 @@ msgstr "No"
 #: src/constants/education.ts:223
 msgid "przed podpisem skierować ją do Trybunału Konstytucyjnego"
 msgstr "refer it to the Constitutional Tribunal before signing"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:39
+msgid "Przegłosowane za:"
+msgstr "Voted for:"
 
 #: src/constants/education.ts:175
 msgid "przyjąć ustawę bez zmian"
@@ -529,6 +549,10 @@ msgstr "Now at this stage"
 msgid "To końcowe głosowanie w trzecim czytaniu, zanim ustawa trafi do Senatu. Sejm rozstrzyga najpierw o poprawkach, potem o całej ustawie."
 msgstr "This is the final vote in the third reading, before the act goes to the Senate. The Sejm first decides on the amendments, then on the whole act."
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:36
+msgid "Trwa:"
+msgstr "In progress:"
+
 #: src/constants/education.ts:233
 msgid "Trybunał Konstytucyjny"
 msgstr "Constitutional Tribunal"
@@ -602,6 +626,10 @@ msgstr "Back"
 msgid "vote-badge.abstain"
 msgstr "Abstained"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:45
+msgid "wstrzymało się"
+msgstr "abstained"
+
 #: src/components/shared/FilterChips/FilterChips.tsx:26
 msgid "Wszystkie"
 msgstr "All"
@@ -609,6 +637,10 @@ msgstr "All"
 #: src/components/shared/TimeChart/TimeChart.tsx:28
 msgid "Wykres miesięczny"
 msgstr "Monthly chart"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:118
+msgid "Wynik głosowania"
+msgstr "Vote result"
 
 #: src/pages/poslowie.tsx:116
 msgid "Wyniki dla „{trimmedQuery}”"
@@ -622,12 +654,16 @@ msgstr "Search results"
 msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw”"
 msgstr "a simple majority is enough: more votes “for” than “against”"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:43
+msgid "za"
+msgstr "for"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:13
 msgid "vote-badge.yes"
 msgstr "Yes"
 
-#: src/components/shared/VoteAxis/VoteAxis.tsx:60
+#: src/components/shared/VoteAxis/VoteAxis.tsx:57
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
@@ -639,9 +675,17 @@ msgstr "For: {forText}, Against: {againstText}, Abstained: {abstainText}, Did no
 msgid "Zakładki profilu posła"
 msgstr "MP profile tabs"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:35
+msgid "Zakończone:"
+msgstr "Completed:"
+
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"
 msgstr "Before the second reading ends"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:37
+msgid "Zaplanowane:"
+msgstr "Scheduled:"
 
 #: src/constants/education.ts:227
 msgid "zawetować ją, czyli odesłać do Sejmu z umotywowanym wnioskiem o ponowne rozpatrzenie"

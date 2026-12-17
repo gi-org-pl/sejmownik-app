@@ -1,12 +1,7 @@
+import { toValidCount } from "@/utils/number/toValidCount";
 import type { AxisShares } from "../VoteAxis.types";
 
 const MIN_VISIBLE_SHARE = 0.04;
-
-export const isValidCount = (count: unknown): count is number =>
-  typeof count === "number" && Number.isInteger(count) && count >= 0;
-
-export const toValidCount = (count: unknown): number =>
-  isValidCount(count) ? count : 0;
 
 export const getAxisShares = (
   forCount: number,

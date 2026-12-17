@@ -5,12 +5,9 @@ import checkIcon from "@/assets/vectors/check.svg";
 import crossIcon from "@/assets/vectors/cross.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
+import { isValidCount, toValidCount } from "@/utils/number/toValidCount";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-import {
-  getAxisShares,
-  isValidCount,
-  toValidCount,
-} from "./utils/getAxisShares";
+import { getAxisShares } from "./utils/getAxisShares";
 import type { VoteAxisProps } from "./VoteAxis.types";
 
 const PILL_GAP_PX = 18;
