@@ -232,6 +232,10 @@ msgstr "How a law is made"
 msgid "Kadencje Sejmu"
 msgstr "Terms of the Sejm"
 
+#: src/components/bills/BillChangeList/BillChangeList.tsx:36
+msgid "Kogo dotyczy"
+msgstr "Who it concerns"
+
 #: src/constants/education.ts:110
 msgid "Komisja"
 msgstr "Committee"

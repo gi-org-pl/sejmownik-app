@@ -232,6 +232,10 @@ msgstr "Jak powstaje ustawa"
 msgid "Kadencje Sejmu"
 msgstr "Kadencje Sejmu"
 
+#: src/components/bills/BillChangeList/BillChangeList.tsx:36
+msgid "Kogo dotyczy"
+msgstr "Kogo dotyczy"
+
 #: src/constants/education.ts:110
 msgid "Komisja"
 msgstr "Komisja"
