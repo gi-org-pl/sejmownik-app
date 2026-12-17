@@ -100,7 +100,7 @@ msgstr "No data for the chart"
 #~ msgid "Brak danych o kadencji"
 #~ msgstr "No data about the term"
 
-#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:43
+#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:104
 msgid "Brak danych o klubie"
 msgstr "No data about the club"
 
@@ -240,9 +240,9 @@ msgstr "Step {0}: {1}"
 msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "A short description of key terms from the legislative process."
 
-#: src/components/mps/MpCard/MpCardSkeleton/MpCardSkeleton.tsx:19
-#~ msgid "Ładowanie"
-#~ msgstr "Loading"
+#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:51
+msgid "Ładowanie"
+msgstr "Loading"
 
 #: src/constants/education.ts:211
 msgid "Marszałek Sejmu przedstawia ustawę Prezydentowi. Prezydent ma 21 dni i wybiera jedną z trzech dróg."

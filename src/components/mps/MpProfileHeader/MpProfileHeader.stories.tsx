@@ -1,19 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { MpProfileHeader } from "./MpProfileHeader";
-import type { MpProfileHeaderProps } from "./MpProfileHeader.types";
+import type { MpProfileHeaderReadyProps } from "./MpProfileHeader.types";
 
-const currentMp: MpProfileHeaderProps = {
+const currentMp: MpProfileHeaderReadyProps = {
   firstName: "Anna Maria",
   lastName: "Żukowska",
-  photoUrl: null,
-  clubName: "Koalicyjny Klub Parlamentarny Lewicy",
-  clubHref: "/kluby/koalicyjny-klub-parlamentarny-lewicy",
+  clubName: "Lewica",
+  clubHref: "/kluby/lewica",
   currentTermNumber: 10,
   terms: [8, 9, 10],
 };
 
-const meta = {
+const MOBILE = { viewport: { value: "mobile1" } };
+
+const meta: Meta<typeof MpProfileHeader> = {
   title: "Mps/MpProfileHeader",
   component: MpProfileHeader,
   tags: ["autodocs"],
@@ -28,67 +29,49 @@ const meta = {
     docs: {
       description: {
         component: `
-Header of an MP profile page: photo, name, a link to the club and the list of terms with the current one marked. Presentational: the parent passes the data and the links.
-
+Header of an MP profile page: initials circle, name, club and terms with the current one marked. From \`md\` the club is a PartyLogo with its name; below \`md\` only the logo, in the corner of the circle. Presentational: the parent passes the data and the links.
 `,
       },
     },
-    layout: "fullscreen",
+    layout: "padded",
   },
   args: currentMp,
-} satisfies Meta<typeof MpProfileHeader>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-const photoUrl = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" fill="white"/><circle cx="64" cy="50" r="22" fill="currentColor"/><ellipse cx="64" cy="112" rx="36" ry="28" fill="currentColor"/></svg>`,
-)}`;
-
-export const Default: Story = {
-  name: "Default (current MP, 3 terms)",
 };
 
-export const WithPhoto: Story = {
-  name: "With photo",
-  args: {
-    photoUrl,
-  },
+export default meta;
+type Story = StoryObj<typeof MpProfileHeader>;
+
+export const Desktop: Story = {};
+
+export const DesktopLoading: Story = {
+  args: { loading: true },
+};
+
+export const Mobile: Story = {
+  args: { clubName: "Koalicja Obywatelska", clubHref: "/kluby/ko" },
+  globals: MOBILE,
+};
+
+export const MobileLoading: Story = {
+  args: { loading: true },
+  globals: MOBILE,
+};
+
+export const NoClub: Story = {
+  args: { clubName: null, clubHref: null },
+};
+
+export const NoTerms: Story = {
+  args: { terms: [] },
 };
 
 export const LongName: Story = {
-  name: "Long name",
   args: {
     firstName: "Aleksandra Konstantynopolitańczykówna",
     lastName: "Brzęczyszczykiewicz-Nowakowska",
   },
 };
 
-export const NoClub: Story = {
-  name: "No club data",
-  args: {
-    clubName: null,
-    clubHref: null,
-  },
-};
-
-export const FormerMp: Story = {
-  name: "Former MP",
-  args: {
-    terms: [9],
-  },
-};
-
-export const NoTerms: Story = {
-  name: "No terms data",
-  args: {
-    terms: [],
-  },
-};
-
-export const AllTerms: Story = {
-  name: "All terms",
-  args: {
-    terms: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-  },
+export const WithoutAvatar: Story = {
+  args: { showAvatar: false },
 };
