@@ -1,33 +1,45 @@
 import type { PositionBarRange } from "../PositionBar/PositionBar.types";
 
-// Every number is a share of the scale, 0-100. Out-of-range values are
-// clamped for drawing only.
-export type StatPosition = {
-  position: number | null;
-  medianPosition: number;
-  typicalRange?: PositionBarRange;
-};
-
-export type StatBar =
+export type StatGraphic =
   | { type: "none" }
-  | { type: "fill"; percent: number | null }
-  | ({ type: "position" } & StatPosition)
-  | { type: "steps"; level: number | null };
+  | { type: "fill"; percent: number | null; tooltip?: string }
+  | {
+      type: "position";
+      position: number | null;
+      medianPosition: number;
+      typicalRange?: PositionBarRange;
+      tooltip?: string;
+    }
+  | { type: "steps"; level: number | null; tooltips?: string[] };
 
-export type StatDefaultProps = {
+export type StatTone = "light" | "dark";
+
+type StatDefaultBaseProps = {
   variant?: "default";
   label: string;
-  // Already formatted by the parent (currency, grouping, percent).
   value: string | null;
-  // Caption under the graphic.
-  description?: string;
-  bar?: StatBar;
+  loading?: boolean;
 };
+
+type StatLightProps = StatDefaultBaseProps & {
+  tone?: "light";
+  description?: string;
+  graphic?: StatGraphic;
+};
+
+type StatDarkProps = StatDefaultBaseProps & {
+  tone: "dark";
+  description?: never;
+  graphic?: never;
+};
+
+export type StatDefaultProps = StatLightProps | StatDarkProps;
 
 export type StatTileProps = {
   variant: "tile";
   value: string | null;
   caption: string;
+  loading?: boolean;
 };
 
 export type StatProps = StatDefaultProps | StatTileProps;

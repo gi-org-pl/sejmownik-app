@@ -1,9 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Stat } from "./Stat";
+import type { StatGraphic } from "./Stat.types";
 
-const LABEL = "Uchwalone ustawy";
-const VALUE = "412 zł";
-const DESCRIPTION = "Opis";
+const LABEL = "Udział w głosowaniach";
+const VALUE = "97,8%";
+const DESCRIPTION = "4 812 z 4 920 głosowań";
+
+const POSITION: StatGraphic = {
+  type: "position",
+  position: 40,
+  medianPosition: 50,
+  typicalRange: { from: 33, to: 66 },
+  tooltip: "85 interpelacji, mediana 120",
+};
+
+const FILL: StatGraphic = {
+  type: "fill",
+  percent: 80,
+  tooltip: "80% posiedzeń",
+};
+
+const STEPS: StatGraphic = {
+  type: "steps",
+  level: 4,
+  tooltips: [
+    "2019: 91,2% głosowań",
+    "2020: 93,4% głosowań",
+    "2021: 94,0% głosowań",
+    "2022: 95,3% głosowań",
+    "2023: 95,8% głosowań",
+    "2024: 96,1% głosowań",
+  ],
+};
 
 const meta: Meta<typeof Stat> = {
   title: "Shared/Data Visualization/Stat",
@@ -14,9 +42,9 @@ const meta: Meta<typeof Stat> = {
     docs: {
       description: {
         component: `
-One key figure as a tile: its name, its value and, where useful, a small graphic: a fill bar, a position among all MPs or a six-step level. Presentational: the parent computes percent, position, median and level, formats the value (currency, grouping, percent) and passes text.
+One key figure as a card: its name, its value and, where useful, a small graphic: a fill bar (StatFill), a position among all MPs (StatScale) or six rising steps. A graphic with a tooltip opens it on hover, focus and tap. Presentational: the parent computes percent, position, median and level, formats the value and passes text.
 
-The Stat has no fixed width. It fills its column (3 or 4 per row on profile pages) and the graphics stretch with it.
+The Stat has no fixed width. It fills its column and the graphics stretch with it.
 `,
       },
     },
@@ -24,13 +52,18 @@ The Stat has no fixed width. It fills its column (3 or 4 per row on profile page
   argTypes: {
     variant: {
       description:
-        "default: a white tile with a label. tile: a dark tile with the value on top and a caption, no label.",
+        "default: a card with a label. tile: value on top and a caption, no label.",
       control: "inline-radio",
       options: ["default", "tile"],
       table: {
         type: { summary: '"default" | "tile"' },
         defaultValue: { summary: '"default"' },
       },
+    },
+    tone: {
+      control: "inline-radio",
+      options: ["light", "dark"],
+      table: { defaultValue: { summary: '"light"' } },
     },
     value: {
       description:
@@ -39,138 +72,90 @@ The Stat has no fixed width. It fills its column (3 or 4 per row on profile page
       table: { type: { summary: "string | null" } },
     },
   },
+  decorators: [
+    (Story, { name }) =>
+      name === "Row" ? (
+        <Story />
+      ) : (
+        <div className="w-94.5 max-w-full">
+          <Story />
+        </div>
+      ),
+  ],
 };
 
 export default meta;
 type Story = StoryObj<typeof Stat>;
 
-const withWidth = (width: number): NonNullable<Story["decorators"]> => [
-  (Story) => (
-    <div style={{ width, maxWidth: "100%" }}>
-      <Story />
-    </div>
-  ),
-];
-
-const POSITION_BAR = {
-  type: "position",
-  position: 40,
-  medianPosition: 50,
-  typicalRange: { from: 33, to: 66 },
-} as const;
-
-export const Plain: Story = {
-  decorators: withWidth(378),
+export const Number: Story = {
   args: { label: LABEL, value: VALUE },
 };
 
-export const WithDescription: Story = {
-  decorators: withWidth(378),
+export const NumberDark: Story = {
+  args: { label: LABEL, value: VALUE, tone: "dark" },
+};
+
+export const Description: Story = {
   args: { label: LABEL, value: VALUE, description: DESCRIPTION },
 };
 
 export const Position: Story = {
-  decorators: withWidth(378),
-  args: {
-    label: LABEL,
-    value: VALUE,
-    description: "Pozycja na tle innych posłów",
-    bar: POSITION_BAR,
-  },
-};
-
-export const Steps: Story = {
-  decorators: withWidth(378),
-  args: {
-    label: LABEL,
-    value: VALUE,
-    description: DESCRIPTION,
-    bar: { type: "steps", level: 4 },
-  },
+  args: { label: LABEL, value: VALUE, graphic: POSITION },
 };
 
 export const Fill: Story = {
-  decorators: withWidth(378),
-  args: {
-    label: LABEL,
-    value: VALUE,
-    description: DESCRIPTION,
-    bar: { type: "fill", percent: 80 },
-  },
+  args: { label: LABEL, value: VALUE, graphic: FILL },
+};
+
+export const Steps: Story = {
+  args: { label: LABEL, value: VALUE, graphic: STEPS },
 };
 
 export const Tile: Story = {
-  args: { variant: "tile", value: "412", caption: "ustaw uchwalonych" },
-  decorators: withWidth(282),
+  args: { variant: "tile", value: VALUE, caption: DESCRIPTION },
+};
+
+export const Loading: Story = {
+  args: { label: LABEL, value: VALUE, loading: true },
 };
 
 export const NoData: Story = {
-  decorators: withWidth(378),
-  args: { label: LABEL, value: null, description: DESCRIPTION },
-};
-
-export const NoDataFill: Story = {
-  decorators: withWidth(378),
-  args: {
-    label: LABEL,
-    value: null,
-    description: DESCRIPTION,
-    bar: { type: "fill", percent: 80 },
-  },
+  args: { label: LABEL, value: null },
 };
 
 export const NoDataPosition: Story = {
-  decorators: withWidth(378),
-  args: {
-    label: LABEL,
-    value: null,
-    description: "Pozycja na tle innych posłów",
-    bar: POSITION_BAR,
-  },
+  args: { label: LABEL, value: null, graphic: POSITION },
+};
+
+export const NoDataFill: Story = {
+  args: { label: LABEL, value: null, graphic: FILL },
 };
 
 export const NoDataSteps: Story = {
-  decorators: withWidth(378),
-  args: {
-    label: LABEL,
-    value: null,
-    description: DESCRIPTION,
-    bar: { type: "steps", level: 4 },
-  },
+  args: { label: LABEL, value: null, graphic: STEPS },
 };
 
 export const NoDataTile: Story = {
-  args: { variant: "tile", value: null, caption: "ustaw uchwalonych" },
-  decorators: withWidth(282),
+  args: { variant: "tile", value: null, caption: DESCRIPTION },
 };
 
 export const LongValue: Story = {
-  decorators: withWidth(378),
   args: {
     label: "Łączna wartość wszystkich zobowiązań i świadczeń w kadencji",
     value: "1 234 567 890 123 zł",
     description:
       "Opis, który jest bardzo długi i musi się zawinąć do kolejnych linii.",
-    bar: { type: "fill", percent: 80 },
+    graphic: FILL,
   },
 };
 
 export const Row: Story = {
   render: () => (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <Stat label={LABEL} value={VALUE} description={DESCRIPTION} />
-      <Stat
-        label="Obecność"
-        value="98%"
-        description={DESCRIPTION}
-        bar={{ type: "fill", percent: 98 }}
-      />
-      <Stat
-        label="Interpelacje"
-        value="85"
-        description="Pozycja na tle innych posłów"
-        bar={POSITION_BAR}
-      />
+      <Stat label="Obecność" value="80%" graphic={FILL} />
+      <Stat label="Interpelacje" value="85" graphic={POSITION} />
+      <Stat label={LABEL} value={VALUE} graphic={STEPS} />
     </div>
   ),
 };

@@ -1,106 +1,145 @@
 import { Trans } from "@lingui/react/macro";
-import { Fact } from "../Fact/Fact";
 import type {
-  StatBar,
   StatDefaultProps,
+  StatGraphic,
   StatProps,
   StatTileProps,
+  StatTone,
 } from "./Stat.types";
+import { StatFill } from "./StatFill/StatFill";
+import { StatScale } from "./StatScale/StatScale";
 import { StepsBar } from "./StepsBar/StepsBar";
 
-const NO_BAR: StatBar = { type: "none" };
+export const STAT_TEST_IDS = {
+  root: "stat",
+  caption: "stat-caption",
+  skeleton: "stat-skeleton",
+} as const;
+
+const NO_GRAPHIC: StatGraphic = { type: "none" };
+
+const CARD_CLASS_NAME =
+  "flex w-full min-w-0 flex-col rounded-2xl p-6 wrap-break-word";
+
+const TONE_CLASS_NAMES: Record<StatTone, { card: string; text: string }> = {
+  light: {
+    card: "border border-gi-primary/20 bg-white",
+    text: "text-gi-primary",
+  },
+  dark: { card: "bg-gi-primary", text: "text-white" },
+};
 
 const VALUE_CLASS_NAME =
-  "m-0 font-(family-name:--font-heading) text-4xl leading-[normal] font-bold wrap-break-word";
+  "m-0 font-(family-name:--font-heading) text-[2rem] leading-10 font-bold";
+
+const CAPTION_CLASS_NAME = "m-0 text-base leading-5 text-gi-dark-gray";
 
 const NoData = () => <Trans>brak danych</Trans>;
 
-type StatGraphicProps = {
-  bar: StatBar;
+type GraphicProps = {
+  graphic: StatGraphic;
   hasValue: boolean;
 };
 
-// Stat shows the label and the value as text itself, so Fact is given empty
-// texts and must not repeat them. A graphic without a value is drawn empty.
-const StatGraphic = ({ bar, hasValue }: StatGraphicProps) => {
-  if (bar.type === "fill") {
+const Graphic = ({ graphic, hasValue }: GraphicProps) => {
+  if (graphic.type === "fill") {
     return (
-      <div aria-hidden="true" className="py-[5px]">
-        <Fact
-          kind="fill"
-          label=""
-          percent={hasValue ? (bar.percent ?? 0) : 0}
-          layout="barOnly"
-          size="big"
-        />
-      </div>
-    );
-  }
-
-  if (bar.type === "position") {
-    return (
-      <Fact
-        kind="position"
-        label=""
-        value=""
-        position={hasValue ? bar.position : null}
-        medianPosition={bar.medianPosition}
-        typicalRange={bar.typicalRange}
-        layout="barOnly"
-        size="big"
+      <StatFill
+        percent={hasValue ? graphic.percent : null}
+        tooltip={graphic.tooltip}
       />
     );
   }
 
-  if (bar.type === "steps") {
-    return <StepsBar level={hasValue ? bar.level : null} />;
+  if (graphic.type === "position") {
+    return (
+      <StatScale
+        position={hasValue ? graphic.position : null}
+        medianPosition={graphic.medianPosition}
+        typicalRange={graphic.typicalRange}
+        tooltip={graphic.tooltip}
+      />
+    );
+  }
+
+  if (graphic.type === "steps") {
+    return (
+      <StepsBar
+        level={hasValue ? graphic.level : null}
+        tooltips={graphic.tooltips}
+      />
+    );
   }
 
   return null;
 };
 
+const StatSkeleton = () => (
+  <div
+    aria-busy="true"
+    data-testid={STAT_TEST_IDS.skeleton}
+    className={`${CARD_CLASS_NAME} ${TONE_CLASS_NAMES.light.card} gap-2`}
+  >
+    <div className="h-5 w-40 max-w-full rounded-full bg-gi-ash" />
+    <div className="h-10 w-30 max-w-full rounded-full bg-gi-ash" />
+    <span className="sr-only">
+      <Trans>Ładowanie</Trans>
+    </span>
+  </div>
+);
+
 const StatDefault = ({
   label,
   value,
   description,
-  bar = NO_BAR,
-}: StatDefaultProps) => (
-  <div className="flex w-full min-w-0 flex-col gap-4 rounded-2xl border border-gi-light-gray-dark bg-white p-4">
-    <dl className="m-0 flex flex-col gap-2">
-      <dt className="text-base leading-[normal] font-bold wrap-break-word text-gi-primary">
-        {label}
-      </dt>
-      <dd className={`${VALUE_CLASS_NAME} text-gi-light-primary`}>
-        {value ?? <NoData />}
-      </dd>
-    </dl>
-    <StatGraphic bar={bar} hasValue={value !== null} />
-    {description ? (
-      <p
-        data-testid="stat-caption"
-        className="m-0 text-sm leading-[normal] wrap-break-word text-gi-dark-gray"
-      >
-        {description}
-      </p>
-    ) : null}
-  </div>
-);
+  graphic = NO_GRAPHIC,
+  tone = "light",
+}: StatDefaultProps) => {
+  const toneClassNames = TONE_CLASS_NAMES[tone];
+
+  return (
+    <div
+      data-testid={STAT_TEST_IDS.root}
+      className={`${CARD_CLASS_NAME} ${toneClassNames.card} gap-4`}
+    >
+      <div className="flex flex-col gap-2">
+        <dl className={`m-0 flex flex-col gap-2 ${toneClassNames.text}`}>
+          <dt className="text-base leading-5 font-bold">{label}</dt>
+          <dd className={VALUE_CLASS_NAME}>{value ?? <NoData />}</dd>
+        </dl>
+        {description ? (
+          <p data-testid={STAT_TEST_IDS.caption} className={CAPTION_CLASS_NAME}>
+            {description}
+          </p>
+        ) : null}
+      </div>
+      <Graphic graphic={graphic} hasValue={value !== null} />
+    </div>
+  );
+};
 
 const StatTile = ({ value, caption }: StatTileProps) => (
-  <div className="flex w-full min-w-0 flex-col gap-2 rounded-2xl bg-gi-primary p-6">
-    <p className={`${VALUE_CLASS_NAME} text-white`}>{value ?? <NoData />}</p>
-    <p
-      data-testid="stat-caption"
-      className="m-0 text-base leading-[normal] wrap-break-word text-gi-dark-ash"
-    >
+  <div
+    data-testid={STAT_TEST_IDS.root}
+    className={`${CARD_CLASS_NAME} ${TONE_CLASS_NAMES.light.card} gap-2`}
+  >
+    <p className={`${VALUE_CLASS_NAME} text-gi-primary`}>
+      {value ?? <NoData />}
+    </p>
+    <p data-testid={STAT_TEST_IDS.caption} className={CAPTION_CLASS_NAME}>
       {caption}
     </p>
   </div>
 );
 
-export const Stat = (props: StatProps) =>
-  props.variant === "tile" ? (
+export const Stat = (props: StatProps) => {
+  if (props.loading) {
+    return <StatSkeleton />;
+  }
+
+  return props.variant === "tile" ? (
     <StatTile {...props} />
   ) : (
     <StatDefault {...props} />
   );
+};
