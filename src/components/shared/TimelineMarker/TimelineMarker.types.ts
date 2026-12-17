@@ -12,7 +12,6 @@ export type TimelineMarkerGlyph = {
 export type TimelineMarkerConfig = {
   className: string;
   glyph: TimelineMarkerGlyph | null;
-  hasDot: boolean;
 };
 
 export type TimelineMarkerProps = {

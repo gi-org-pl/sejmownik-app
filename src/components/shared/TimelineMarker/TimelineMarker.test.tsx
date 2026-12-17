@@ -9,21 +9,25 @@ import type { TimelineState } from "./TimelineMarker.types";
 
 const EXPECTED: Record<
   TimelineState,
-  { className: string[]; glyph: boolean; dot: boolean }
+  { className: string[]; glyph: boolean }
 > = {
-  done: { className: ["bg-gi-primary"], glyph: true, dot: false },
+  done: { className: ["bg-gi-primary"], glyph: true },
   current: {
-    className: ["border-2", "border-gi-secondary", "bg-white"],
+    className: [
+      "border-2",
+      "border-gi-secondary",
+      "bg-gi-secondary",
+      "inset-ring-5",
+      "inset-ring-white",
+    ],
     glyph: false,
-    dot: true,
   },
   pending: {
     className: ["border", "border-gi-dark-ash", "bg-white"],
     glyph: false,
-    dot: false,
   },
-  rejected: { className: ["bg-gi-red"], glyph: true, dot: false },
-  votedFor: { className: ["bg-gi-green"], glyph: true, dot: false },
+  rejected: { className: ["bg-gi-red"], glyph: true },
+  votedFor: { className: ["bg-gi-green"], glyph: true },
 };
 
 describe("<TimelineMarker />", () => {
@@ -52,7 +56,6 @@ describe("<TimelineMarker />", () => {
       );
       expect(marker).toHaveAttribute("data-state", state);
       expect(Boolean(screen.queryByTestId(IDS.glyph))).toBe(expected.glyph);
-      expect(Boolean(screen.queryByTestId(IDS.dot))).toBe(expected.dot);
       expect(warn).not.toHaveBeenCalled();
     });
   });

@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The 24px circle that marks a stage or event on a timeline: done, current, pending, rejected (also a vote against) or voted for. Decorative: the step or event text carries the state. The check and cross icons are temporary in Figma; replacing them means swapping the files in src/assets/icons.",
+          "The 24px circle that marks a stage or event on a timeline: done, current, pending, rejected (also a vote against) or voted for. Decorative: the step or event text carries the state. The check and cross are the shared src/assets/vectors/check.svg and cross.svg, also used by VoteIcon, VoteAxis and VoteSplitBar, so changing them changes those components too.",
       },
     },
   },

@@ -18,7 +18,7 @@ export const TimelineMarker = ({ state }: TimelineMarkerProps) => {
     }
   }, [isKnown, state]);
 
-  const { className, glyph, hasDot } =
+  const { className, glyph } =
     TIMELINE_MARKER_CONFIG[isKnown ? state : "pending"];
 
   return (
@@ -33,12 +33,6 @@ export const TimelineMarker = ({ state }: TimelineMarkerProps) => {
           data-testid={TIMELINE_MARKER_TEST_IDS.glyph}
           className={`${ICON_MASK_CLASS_NAME} size-full mask-size-[12px_10px] text-white`}
           style={getIconMaskStyle(glyph.iconUrl)}
-        />
-      ) : null}
-      {hasDot ? (
-        <span
-          data-testid={TIMELINE_MARKER_TEST_IDS.dot}
-          className="size-2.5 rounded-full bg-gi-secondary"
         />
       ) : null}
     </span>

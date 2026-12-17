@@ -9,7 +9,6 @@ import type {
 export const TIMELINE_MARKER_TEST_IDS = {
   root: "timeline-marker",
   glyph: "timeline-marker-glyph",
-  dot: "timeline-marker-dot",
 } as const;
 
 export const TIMELINE_STATES: TimelineState[] = [
@@ -28,17 +27,13 @@ export const TIMELINE_MARKER_CONFIG: Record<
   TimelineState,
   TimelineMarkerConfig
 > = {
-  done: { className: "bg-gi-primary", glyph: CHECK_GLYPH, hasDot: false },
+  done: { className: "bg-gi-primary", glyph: CHECK_GLYPH },
   current: {
-    className: "border-2 border-gi-secondary bg-white",
+    className:
+      "border-2 border-gi-secondary bg-gi-secondary inset-ring-5 inset-ring-white",
     glyph: null,
-    hasDot: true,
   },
-  pending: {
-    className: "border border-gi-dark-ash bg-white",
-    glyph: null,
-    hasDot: false,
-  },
-  rejected: { className: "bg-gi-red", glyph: CROSS_GLYPH, hasDot: false },
-  votedFor: { className: "bg-gi-green", glyph: CHECK_GLYPH, hasDot: false },
+  pending: { className: "border border-gi-dark-ash bg-white", glyph: null },
+  rejected: { className: "bg-gi-red", glyph: CROSS_GLYPH },
+  votedFor: { className: "bg-gi-green", glyph: CHECK_GLYPH },
 };
