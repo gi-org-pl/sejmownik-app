@@ -24,6 +24,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe("<StatTooltip />", () => {
@@ -59,6 +60,38 @@ describe("<StatTooltip />", () => {
 
       expect(await screen.findByRole("tooltip")).toHaveTextContent(TEXT);
     });
+
+    it("hides the text when the pointer leaves", async () => {
+      renderTooltip(TEXT);
+      const trigger = screen.getByTestId(IDS.trigger);
+
+      fireEvent.pointerMove(trigger, { pointerType: "mouse" });
+      await screen.findByRole("tooltip");
+      fireEvent.pointerLeave(trigger, { pointerType: "mouse" });
+
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    });
+
+    it("stays controlled through hover, two taps and leaving", async () => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      renderTooltip(TEXT);
+      const trigger = screen.getByTestId(IDS.trigger);
+
+      fireEvent.pointerMove(trigger, { pointerType: "mouse" });
+      await screen.findByRole("tooltip");
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+
+      expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+      fireEvent.pointerLeave(trigger, { pointerType: "mouse" });
+
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+      expect([...error.mock.calls, ...warn.mock.calls].join(" ")).not.toMatch(
+        /controlled/,
+      );
+    });
   });
 
   describe("when focused", () => {
@@ -68,6 +101,17 @@ describe("<StatTooltip />", () => {
       act(() => screen.getByTestId(IDS.trigger).focus());
 
       expect(await screen.findByRole("tooltip")).toHaveTextContent(TEXT);
+    });
+
+    it("closes on Escape while focused", async () => {
+      renderTooltip(TEXT);
+      const trigger = screen.getByTestId(IDS.trigger);
+
+      act(() => trigger.focus());
+      await screen.findByRole("tooltip");
+      fireEvent.keyDown(trigger, { key: "Escape" });
+
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
     });
   });
 

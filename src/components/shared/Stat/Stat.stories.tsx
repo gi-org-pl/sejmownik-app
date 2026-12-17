@@ -127,6 +127,10 @@ export const Loading: Story = {
   args: { label: LABEL, value: VALUE, loading: true },
 };
 
+export const LoadingDark: Story = {
+  args: { label: LABEL, value: VALUE, tone: "dark", loading: true },
+};
+
 export const NoData: Story = {
   args: { label: LABEL, value: null },
 };

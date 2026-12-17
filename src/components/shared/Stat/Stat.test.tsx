@@ -214,6 +214,24 @@ describe("<Stat />", () => {
     });
   });
 
+  describe("given loading and tone dark", () => {
+    it.each([
+      ["default", { label: LABEL, value: VALUE }],
+      ["tile", { variant: "tile" as const, value: VALUE }],
+    ])("renders the dark skeleton for %s", (_, props) => {
+      renderStat({ ...props, tone: "dark", loading: true });
+
+      const skeleton = screen.getByTestId(IDS.skeleton);
+
+      expect(skeleton).toHaveClass("bg-gi-primary");
+      expect(skeleton).not.toHaveClass("bg-white");
+      for (const pill of screen.getAllByTestId(IDS.skeletonPill)) {
+        expect(pill).toHaveClass("bg-white/20");
+        expect(pill).not.toHaveClass("bg-gi-ash");
+      }
+    });
+  });
+
   describe("given a null value", () => {
     it("renders brak danych, never 0", () => {
       renderStat({ label: LABEL, value: null });

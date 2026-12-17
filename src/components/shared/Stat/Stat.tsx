@@ -14,6 +14,7 @@ export const STAT_TEST_IDS = {
   root: "stat",
   caption: "stat-caption",
   skeleton: "stat-skeleton",
+  skeletonPill: "stat-skeleton-pill",
 } as const;
 
 const NO_GRAPHIC: StatGraphic = { type: "none" };
@@ -79,14 +80,29 @@ const Graphic = ({ graphic, hasValue }: GraphicProps) => {
   return null;
 };
 
-const StatSkeleton = () => (
+const SKELETON_PILL_TONE_CLASS_NAMES: Record<StatTone, string> = {
+  light: "bg-gi-ash",
+  dark: "bg-white/20",
+};
+
+type StatSkeletonProps = {
+  tone: StatTone;
+};
+
+const StatSkeleton = ({ tone }: StatSkeletonProps) => (
   <div
     aria-busy="true"
     data-testid={STAT_TEST_IDS.skeleton}
-    className={`${CARD_CLASS_NAME} ${TONE_CLASS_NAMES.light.card} gap-2`}
+    className={`${CARD_CLASS_NAME} ${TONE_CLASS_NAMES[tone].card} gap-2`}
   >
-    <div className="h-5 w-40 max-w-full rounded-full bg-gi-ash" />
-    <div className="h-10 w-30 max-w-full rounded-full bg-gi-ash" />
+    <div
+      data-testid={STAT_TEST_IDS.skeletonPill}
+      className={`h-5 w-40 max-w-full rounded-full ${SKELETON_PILL_TONE_CLASS_NAMES[tone]}`}
+    />
+    <div
+      data-testid={STAT_TEST_IDS.skeletonPill}
+      className={`h-10 w-30 max-w-full rounded-full ${SKELETON_PILL_TONE_CLASS_NAMES[tone]}`}
+    />
     <span className="sr-only">
       <Trans>Ładowanie</Trans>
     </span>
@@ -147,7 +163,7 @@ const StatTile = ({ value, caption, tone = "light" }: StatTileProps) => (
 
 export const Stat = (props: StatProps) => {
   if (props.loading) {
-    return <StatSkeleton />;
+    return <StatSkeleton tone={props.tone ?? "light"} />;
   }
 
   return props.variant === "tile" ? (
