@@ -30,7 +30,7 @@ const renderGrid = (props: Partial<SeatGridVotesProps> = {}) =>
   );
 
 const getClubRows = () =>
-  within(screen.getAllByRole("list")[0]).getAllByRole("listitem");
+  within(screen.getByTestId(IDS.clubs)).getAllByRole("listitem");
 
 describe("<SeatGridVotes />", () => {
   it("renders the default title as a heading", () => {
@@ -41,13 +41,43 @@ describe("<SeatGridVotes />", () => {
     ).toBeInTheDocument();
   });
 
-  describe("given a title and a heading level", () => {
-    it("renders that title at that level", () => {
-      renderGrid({ title: "Wynik głosowania", headingLevel: 3 });
+  describe("given a title", () => {
+    it("renders that title", () => {
+      renderGrid({ title: "Wynik głosowania" });
 
       expect(
-        screen.getByRole("heading", { level: 3, name: "Wynik głosowania" }),
+        screen.getByRole("heading", { level: 2, name: "Wynik głosowania" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("given a club with a logo", () => {
+    it("renders the logo image", () => {
+      const { container } = renderGrid({
+        clubs: [{ ...LEWICA, logoSrc: "/logos/lewica.png" }],
+      });
+
+      expect(container.querySelector("img")).toHaveAttribute(
+        "src",
+        "/logos/lewica.png",
+      );
+    });
+  });
+
+  describe("given a club without a logo", () => {
+    it("renders the PartyLogo letter fallback", () => {
+      const { container } = renderGrid({ clubs: [LEWICA] });
+
+      expect(container.querySelector("img")).toBeNull();
+      expect(within(getClubRows()[0]).getByText("L")).toBeInTheDocument();
+    });
+  });
+
+  describe("given a club with a blank name", () => {
+    it("skips the row", () => {
+      renderGrid({ clubs: [LEWICA, { ...RAZEM, name: "  " }] });
+
+      expect(getClubRows()).toHaveLength(1);
     });
   });
 
@@ -161,7 +191,7 @@ describe("<SeatGridVotes />", () => {
   it("renders the four-item legend", () => {
     renderGrid();
 
-    const legend = within(screen.getAllByRole("list")[1]).getAllByRole(
+    const legend = within(screen.getByTestId(IDS.legend)).getAllByRole(
       "listitem",
     );
     expect(legend.map((item) => item.textContent)).toEqual([

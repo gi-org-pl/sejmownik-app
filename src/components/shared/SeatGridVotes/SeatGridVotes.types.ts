@@ -10,10 +10,7 @@ export type SeatGridVotesClub = {
   votes: SeatGridVotesCounts;
 };
 
-export type SeatGridVotesHeadingLevel = 2 | 3 | 4;
-
 export type SeatGridVotesProps = {
   title?: string;
   clubs: SeatGridVotesClub[];
-  headingLevel?: SeatGridVotesHeadingLevel;
 };
