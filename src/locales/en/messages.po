@@ -137,7 +137,6 @@ msgstr "What does this mean?"
 msgid "Czytanie"
 msgstr "Reading"
 
-
 #. Deadline of a future bill event, e.g. do 7 lis 2026
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:56
 msgid "do {formattedDate}"
@@ -231,6 +230,10 @@ msgstr "How a law is made"
 #: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:37
 msgid "Kadencje Sejmu"
 msgstr "Terms of the Sejm"
+
+#: src/components/bills/BillChangeList/BillChangeList.tsx:36
+msgid "Kogo dotyczy"
+msgstr "Who it concerns"
 
 #: src/constants/education.ts:110
 msgid "Komisja"
@@ -669,7 +672,7 @@ msgstr "Yes"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
-#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:97
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:91
 msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 msgstr "For: {forText}, Against: {againstText}, Abstained: {abstainText}, Did not vote: {absentText}"
 
