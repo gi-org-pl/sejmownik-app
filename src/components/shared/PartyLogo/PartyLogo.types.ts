@@ -5,4 +5,5 @@ export type PartyLogoProps = {
   logoSrc?: string;
   size?: PartyLogoSize;
   showName?: boolean;
+  wrapName?: boolean;
 };
