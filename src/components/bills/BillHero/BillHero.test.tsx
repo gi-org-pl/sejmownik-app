@@ -10,7 +10,6 @@ const BILL: BillHeroProps = {
   title:
     "Rządowy projekt ustawy o zabezpieczeniu socjalnym osób wykonujących zawód artystyczny",
   submitter: "Rada Ministrów",
-  projectType: "Projekt rządowy",
 };
 
 const renderHero = (props: Partial<BillHeroProps> = {}) =>
@@ -31,47 +30,27 @@ describe("<BillHero />", () => {
       expect(screen.getByText(BILL.title).tagName).toBe("P");
     });
 
-    it("renders the submitter and project type", () => {
+    it("renders the submitter", () => {
       renderHero();
 
       expect(screen.getByTestId(IDS.meta)).toHaveTextContent(
         "Wnioskodawca: Rada Ministrów",
       );
-      expect(screen.getByText("Projekt rządowy")).toBeInTheDocument();
     });
   });
 
   describe("given no submitter", () => {
-    it("omits the submitter line and keeps the project type", () => {
+    it("renders no metadata block", () => {
       renderHero({ submitter: null });
 
+      expect(screen.queryByTestId(IDS.meta)).not.toBeInTheDocument();
       expect(screen.queryByText(/Wnioskodawca/)).not.toBeInTheDocument();
-      expect(screen.getByText("Projekt rządowy")).toBeInTheDocument();
     });
   });
 
   describe("given a blank submitter", () => {
-    it("omits the submitter line", () => {
-      renderHero({ submitter: " " });
-
-      expect(screen.queryByText(/Wnioskodawca/)).not.toBeInTheDocument();
-    });
-  });
-
-  describe("given no project type", () => {
-    it("omits the project type line", () => {
-      renderHero({ projectType: null });
-
-      expect(screen.getByTestId(IDS.meta)).toHaveTextContent(
-        "Wnioskodawca: Rada Ministrów",
-      );
-      expect(screen.queryByText("Projekt rządowy")).not.toBeInTheDocument();
-    });
-  });
-
-  describe("given neither submitter nor project type", () => {
     it("renders no metadata block", () => {
-      renderHero({ submitter: null, projectType: null });
+      renderHero({ submitter: " " });
 
       expect(screen.queryByTestId(IDS.meta)).not.toBeInTheDocument();
     });

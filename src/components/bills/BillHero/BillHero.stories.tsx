@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Header of a bill details page: what the bill does in plain words (the page h1), its official title, the submitter and the project type. A missing submitter or project type drops its line.",
+          "Header of a bill details page: what the bill does in plain words (the page h1), its official title and the submitter. A missing submitter drops the metadata line.",
       },
     },
   },
@@ -19,7 +19,6 @@ const meta = {
     title:
       "Rządowy projekt ustawy o zabezpieczeniu socjalnym osób wykonujących zawód artystyczny",
     submitter: "Rada Ministrów",
-    projectType: "Projekt rządowy",
   },
 } satisfies Meta<typeof BillHero>;
 

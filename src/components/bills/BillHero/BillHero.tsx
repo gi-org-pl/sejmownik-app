@@ -2,14 +2,8 @@ import { AuthorshipType } from "../AuthorshipType/AuthorshipType";
 import { BILL_HERO_TEST_IDS } from "./BillHero.constants";
 import type { BillHeroProps } from "./BillHero.types";
 
-export const BillHero = ({
-  plainTitle,
-  title,
-  submitter,
-  projectType,
-}: BillHeroProps) => {
+export const BillHero = ({ plainTitle, title, submitter }: BillHeroProps) => {
   const submitterText = submitter?.trim();
-  const projectTypeText = projectType?.trim();
 
   return (
     <header className="flex w-full min-w-0 flex-col gap-6 rounded-3xl bg-gi-ash p-6 md:gap-8 md:rounded-4xl md:p-8">
@@ -21,17 +15,9 @@ export const BillHero = ({
           {title}
         </p>
       </div>
-      {submitterText || projectTypeText ? (
-        <div
-          data-testid={BILL_HERO_TEST_IDS.meta}
-          className="flex flex-col gap-1.5"
-        >
-          {submitterText ? <AuthorshipType submitter={submitterText} /> : null}
-          {projectTypeText ? (
-            <p className="m-0 text-xs leading-4 text-gi-dark-gray">
-              {projectTypeText}
-            </p>
-          ) : null}
+      {submitterText ? (
+        <div data-testid={BILL_HERO_TEST_IDS.meta}>
+          <AuthorshipType submitter={submitterText} />
         </div>
       ) : null}
     </header>
