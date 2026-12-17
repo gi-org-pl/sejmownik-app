@@ -34,7 +34,7 @@ export const BillDocumentRow = ({
             style={getIconMaskStyle(documentIcon)}
           />
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-3">
+        <span className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-6">
           <span className="flex min-w-0 flex-1 flex-col gap-1">
             <span className="text-base leading-5 font-bold text-gi-primary group-hover:underline">
               <Trans>Druk nr {printNumber}</Trans>
