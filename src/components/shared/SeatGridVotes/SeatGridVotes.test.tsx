@@ -11,14 +11,12 @@ import type {
 const LEWICA: SeatGridVotesClub = {
   id: "lewica",
   name: "Lewica",
-  shortName: "Lew",
   votes: { yes: 2, no: 1, abstain: 1, absent: 1 },
 };
 
 const RAZEM: SeatGridVotesClub = {
   id: "razem",
   name: "Razem",
-  shortName: "Raz",
   votes: { yes: 0, no: 0, abstain: 2, absent: 2 },
 };
 
