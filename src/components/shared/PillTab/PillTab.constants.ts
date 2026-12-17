@@ -19,7 +19,7 @@ export const PILL_TAB_HOVER_CLASS_NAMES: Record<PillTabVariant, string> = {
 };
 
 export const PILL_TAB_COUNT_CLASS_NAMES: Record<PillTabVariant, string> = {
-  active: "text-white/50",
-  inactive: "text-gi-primary/50",
-  white: "text-gi-primary/50",
+  active: "text-white/70",
+  inactive: "text-gi-primary/70",
+  white: "text-gi-primary/70",
 };

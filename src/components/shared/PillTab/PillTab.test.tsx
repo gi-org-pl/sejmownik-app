@@ -43,6 +43,10 @@ describe("<PillTab />", () => {
         "bg-white",
         "border-gi-primary/20",
       );
+      expect(screen.getByText("Wszystkie").parentElement).not.toHaveClass(
+        "bg-transparent",
+        "border-gi-primary",
+      );
     });
   });
 
@@ -51,7 +55,7 @@ describe("<PillTab />", () => {
       "active",
       "inactive",
       "white",
-    ] as const)("renders the label in bold (%s)", (variant) => {
+    ] as const)("renders the label in bold for variant %s", (variant) => {
       render(<PillTab label="Wszystkie" variant={variant} />);
 
       expect(screen.getByText("Wszystkie").parentElement).toHaveClass(
@@ -92,19 +96,6 @@ describe("<PillTab />", () => {
       ).toHaveTextContent("Wszystkie, 20");
     });
 
-    it.each([
-      ["active", "text-white/50"],
-      ["inactive", "text-gi-primary/50"],
-      ["white", "text-gi-primary/50"],
-    ] as const)("renders the %s counter in %s", (variant, className) => {
-      render(<PillTab label="Wszystkie" count={20} variant={variant} />);
-
-      const counter = screen.getByText("20");
-
-      expect(counter).toHaveClass(className);
-      expect(counter.parentElement).not.toHaveClass(className);
-    });
-
     it("groups thousands with a space", () => {
       render(<PillTab label="Wszystkie" count={1234} />);
 
@@ -131,6 +122,21 @@ describe("<PillTab />", () => {
       render(<PillTab label="Wszystkie" count={5} variant={variant} />);
 
       expect(screen.getByText("5")).toBeInTheDocument();
+    });
+  });
+
+  describe.each([
+    ["active", "text-white/70"],
+    ["inactive", "text-gi-primary/70"],
+    ["white", "text-gi-primary/70"],
+  ] as const)("given variant %s with a count", (variant, className) => {
+    it(`renders only the counter in ${className}`, () => {
+      render(<PillTab label="Wszystkie" count={20} variant={variant} />);
+
+      const counter = screen.getByText("20");
+
+      expect(counter).toHaveClass(className);
+      expect(counter.parentElement).not.toHaveClass(className);
     });
   });
 
