@@ -44,6 +44,13 @@ describe("formatEventDate()", () => {
     });
   });
 
+  describe("given an impossible offset", () => {
+    it("returns null instead of throwing", () => {
+      expect(formatEventDate("2026-10-08T10:00:00+99:00", "pl")).toBeNull();
+      expect(formatEventDate("2026-10-08T10:00:00+02:60", "pl")).toBeNull();
+    });
+  });
+
   describe("given an impossible time", () => {
     it("returns null", () => {
       expect(formatEventDate("2026-10-08T24:00:00", "pl")).toBeNull();

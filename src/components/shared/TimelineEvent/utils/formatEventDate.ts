@@ -44,10 +44,16 @@ export const formatEventDate = (
   };
 
   if (offset) {
+    const instant = new Date(isoDate);
+
+    if (Number.isNaN(instant.getTime())) {
+      return null;
+    }
+
     return new Intl.DateTimeFormat(locale, {
       ...options,
       timeZone: DISPLAY_TIME_ZONE,
-    }).format(new Date(isoDate));
+    }).format(instant);
   }
 
   return new Intl.DateTimeFormat(locale, {

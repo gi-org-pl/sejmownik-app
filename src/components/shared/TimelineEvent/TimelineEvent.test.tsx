@@ -165,7 +165,10 @@ describe("<TimelineEvent />", () => {
     it("keeps the empty date cell", () => {
       renderEvent({ date: null });
 
-      expect(screen.getByTestId(IDS.date)).toBeEmptyDOMElement();
+      const cell = screen.getByTestId(IDS.date);
+
+      expect(cell).toBeEmptyDOMElement();
+      expect(cell).toHaveClass("hidden", "md:block");
       expect(screen.queryByRole("time")).not.toBeInTheDocument();
     });
 

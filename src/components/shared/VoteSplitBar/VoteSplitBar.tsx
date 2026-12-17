@@ -26,7 +26,7 @@ export const VOTE_SPLIT_BAR_TEST_IDS = {
 const SEGMENTS: { key: keyof VoteSplitBarShares; className: string }[] = [
   { key: "for", className: "bg-gi-green" },
   { key: "against", className: "bg-gi-red" },
-  { key: "abstain", className: "bg-gi-dark-ash" },
+  { key: "abstain", className: "bg-gi-navy" },
 ];
 
 const MARKERS: Record<
