@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/components/bills/BillDocumentRow/BillDocumentRow.tsx:55
+msgid "(otwiera się w nowej karcie na sejm.gov.pl)"
+msgstr "(opens sejm.gov.pl in a new tab)"
+
 #. placeholder {0}: term.roman
 #: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:54
 #~ msgid "{0} kadencja"
@@ -140,6 +144,10 @@ msgstr "A document containing a bill draft."
 #: src/constants/education.ts:17
 msgid "Druk"
 msgstr "Print"
+
+#: src/components/bills/BillDocumentRow/BillDocumentRow.tsx:40
+msgid "Druk nr {printNumber}"
+msgstr "Print no. {printNumber}"
 
 #: src/components/education/EducationCurrentStageCard/EducationCurrentStageCard.tsx:33
 #: src/components/shared/BillStageProgress/BillStageProgress.tsx:27
