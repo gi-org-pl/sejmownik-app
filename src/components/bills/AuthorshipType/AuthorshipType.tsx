@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { useEffect } from "react";
 import chevronDownIcon from "@/assets/icons/chevron-down.svg";
 import usersIcon from "@/assets/icons/users.svg";
+import { CircleIcon } from "@/components/shared/CircleIcon/CircleIcon";
 import { FOCUS_CLASS_NAME } from "@/constants/focus";
 import { BUTTON_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
@@ -39,16 +40,11 @@ export const AuthorshipType = ({
 
   const content = (
     <>
-      <span
-        aria-hidden="true"
-        data-testid="authorship-type-icon"
-        className="flex size-6 shrink-0 rounded-full bg-gi-ash text-gi-light-primary"
-      >
-        <span
-          className={`${BUTTON_ICON_MASK_CLASS_NAME} size-6 mask-contain`}
-          style={getIconMaskStyle(usersIcon)}
-        />
-      </span>
+      <CircleIcon
+        iconUrl={usersIcon}
+        forcedColor="button"
+        testId="authorship-type-icon"
+      />
       <span className="min-w-0 py-1 text-sm leading-4 break-words">
         <span className="text-gi-dark-gray">
           <Trans>Wnioskodawca:</Trans>
