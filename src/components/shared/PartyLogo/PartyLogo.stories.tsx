@@ -39,12 +39,6 @@ A party shown by its logo, optionally with its name. Logo and name come from the
       control: "boolean",
       table: { defaultValue: { summary: "false" } },
     },
-    wrapName: {
-      description:
-        "With `showName`, wraps a long name onto more lines instead of truncating it.",
-      control: "boolean",
-      table: { defaultValue: { summary: "false" } },
-    },
   },
 } satisfies Meta<typeof PartyLogo>;
 
@@ -70,23 +64,6 @@ export const LargeWithName: Story = {
 export const SmallWithName: Story = {
   name: "Small, with name",
   args: { size: "small", showName: true },
-};
-
-export const WrappedLongName: Story = {
-  name: "Large, long name wrapped",
-  args: {
-    size: "large",
-    showName: true,
-    wrapName: true,
-    name: "Polskie Stronnictwo Ludowe – Trzecia Droga – Koalicja Polska",
-  },
-  decorators: [
-    (Story) => (
-      <div className="w-60">
-        <Story />
-      </div>
-    ),
-  ],
 };
 
 export const WithImage: Story = {

@@ -76,7 +76,7 @@ export const ClubVoteList = ({ clubs }: ClubVoteListProps) => {
             className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8"
           >
             <span className="flex min-w-0 items-center md:min-h-8 md:w-80 md:shrink-0">
-              <PartyLogo name={name} logoSrc={logoSrc} showName wrapName />
+              <PartyLogo name={name} logoSrc={logoSrc} showName />
             </span>
             <span className="flex min-w-0 flex-col gap-2 md:max-w-120 md:flex-1">
               <VoteSplitBar

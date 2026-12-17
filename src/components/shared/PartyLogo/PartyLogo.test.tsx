@@ -127,15 +127,6 @@ describe("<PartyLogo />", () => {
 
       expect(screen.getByText(NAME)).toHaveClass("truncate", "min-w-0");
     });
-
-    describe("and wrapName", () => {
-      it("wraps the name instead of truncating it", () => {
-        render(<PartyLogo name={NAME} showName wrapName />);
-
-        expect(screen.getByText(NAME)).toHaveClass("wrap-break-word");
-        expect(screen.getByText(NAME)).not.toHaveClass("truncate");
-      });
-    });
   });
 
   describe("given an empty name", () => {

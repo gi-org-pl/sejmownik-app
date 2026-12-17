@@ -7,7 +7,6 @@ export const PartyLogo = ({
   logoSrc,
   size = "large",
   showName = false,
-  wrapName = false,
 }: PartyLogoProps) => {
   const [failedSrc, setFailedSrc] = useState<string | undefined>();
 
@@ -59,7 +58,7 @@ export const PartyLogo = ({
     >
       {logo}
       <span
-        className={`min-w-0 text-gi-primary ${wrapName ? "wrap-break-word" : "truncate"} ${config.nameClassName}`}
+        className={`min-w-0 truncate text-gi-primary ${config.nameClassName}`}
       >
         {trimmedName}
       </span>

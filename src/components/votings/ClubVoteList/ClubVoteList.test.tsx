@@ -81,6 +81,16 @@ describe("<ClubVoteList />", () => {
     ).toBeInTheDocument();
   });
 
+  describe("given a long club name", () => {
+    it("keeps the full name and truncates it to one line", () => {
+      const name =
+        "Polskie Stronnictwo Ludowe – Trzecia Droga – Koalicja Polska";
+      renderList([{ ...PIS, name }]);
+
+      expect(screen.getByText(name)).toHaveClass("truncate");
+    });
+  });
+
   describe("given a count of one", () => {
     it("uses the singular label", () => {
       renderList([{ ...PIS, votes: { yes: 0, no: 0, abstain: 1, absent: 1 } }]);
