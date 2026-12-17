@@ -158,6 +158,37 @@ describe("<Stat />", () => {
     });
   });
 
+  describe("given variant tile without caption", () => {
+    it.each([
+      ["no caption", undefined],
+      ["an empty caption", ""],
+    ])("renders only the value for %s", (_, caption) => {
+      renderStat({ variant: "tile", value: "412", caption });
+
+      expect(screen.getByText("412")).toBeInTheDocument();
+      expect(screen.queryByTestId(IDS.caption)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given variant tile and tone dark", () => {
+    it("renders the dark tile with white value and caption", () => {
+      renderStat({
+        variant: "tile",
+        value: "412",
+        caption: "ustaw",
+        tone: "dark",
+      });
+
+      expect(screen.getByTestId(IDS.root)).toHaveClass("bg-gi-primary");
+      expect(screen.getByTestId(IDS.root)).not.toHaveClass("bg-white");
+      expect(screen.getByText("412")).toHaveClass("text-white");
+      expect(screen.getByTestId(IDS.caption)).toHaveClass("text-white");
+      expect(screen.getByTestId(IDS.caption)).not.toHaveClass(
+        "text-gi-dark-gray",
+      );
+    });
+  });
+
   describe("given loading", () => {
     it("renders the skeleton with aria-busy and no texts", () => {
       renderStat({ label: LABEL, value: VALUE, loading: true });

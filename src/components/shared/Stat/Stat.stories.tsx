@@ -115,6 +115,14 @@ export const Tile: Story = {
   args: { variant: "tile", value: VALUE, caption: DESCRIPTION },
 };
 
+export const TileNoCaption: Story = {
+  args: { variant: "tile", value: VALUE },
+};
+
+export const TileDark: Story = {
+  args: { variant: "tile", value: VALUE, caption: DESCRIPTION, tone: "dark" },
+};
+
 export const Loading: Story = {
   args: { label: LABEL, value: VALUE, loading: true },
 };

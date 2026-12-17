@@ -38,7 +38,8 @@ export type StatDefaultProps = StatLightProps | StatDarkProps;
 export type StatTileProps = {
   variant: "tile";
   value: string | null;
-  caption: string;
+  caption?: string;
+  tone?: StatTone;
   loading?: boolean;
 };
 

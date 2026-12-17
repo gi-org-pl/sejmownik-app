@@ -32,7 +32,12 @@ const TONE_CLASS_NAMES: Record<StatTone, { card: string; text: string }> = {
 const VALUE_CLASS_NAME =
   "m-0 font-(family-name:--font-heading) text-[2rem] leading-10 font-bold";
 
-const CAPTION_CLASS_NAME = "m-0 text-base leading-5 text-gi-dark-gray";
+const CAPTION_CLASS_NAME = "m-0 text-base leading-5";
+
+const CAPTION_TONE_CLASS_NAMES: Record<StatTone, string> = {
+  light: "text-gi-dark-gray",
+  dark: "text-white",
+};
 
 const NoData = () => <Trans>brak danych</Trans>;
 
@@ -108,7 +113,10 @@ const StatDefault = ({
           <dd className={VALUE_CLASS_NAME}>{value ?? <NoData />}</dd>
         </dl>
         {description ? (
-          <p data-testid={STAT_TEST_IDS.caption} className={CAPTION_CLASS_NAME}>
+          <p
+            data-testid={STAT_TEST_IDS.caption}
+            className={`${CAPTION_CLASS_NAME} ${CAPTION_TONE_CLASS_NAMES.light}`}
+          >
             {description}
           </p>
         ) : null}
@@ -118,17 +126,22 @@ const StatDefault = ({
   );
 };
 
-const StatTile = ({ value, caption }: StatTileProps) => (
+const StatTile = ({ value, caption, tone = "light" }: StatTileProps) => (
   <div
     data-testid={STAT_TEST_IDS.root}
-    className={`${CARD_CLASS_NAME} ${TONE_CLASS_NAMES.light.card} gap-2`}
+    className={`${CARD_CLASS_NAME} ${TONE_CLASS_NAMES[tone].card} gap-2`}
   >
-    <p className={`${VALUE_CLASS_NAME} text-gi-primary`}>
+    <p className={`${VALUE_CLASS_NAME} ${TONE_CLASS_NAMES[tone].text}`}>
       {value ?? <NoData />}
     </p>
-    <p data-testid={STAT_TEST_IDS.caption} className={CAPTION_CLASS_NAME}>
-      {caption}
-    </p>
+    {caption ? (
+      <p
+        data-testid={STAT_TEST_IDS.caption}
+        className={`${CAPTION_CLASS_NAME} ${CAPTION_TONE_CLASS_NAMES[tone]}`}
+      >
+        {caption}
+      </p>
+    ) : null}
   </div>
 );
 
