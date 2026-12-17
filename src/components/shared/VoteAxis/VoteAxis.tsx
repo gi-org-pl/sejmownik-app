@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import type { CSSProperties } from "react";
 import { useEffect } from "react";
-import voteCheckIcon from "@/assets/vectors/vote-check.svg";
-import voteCrossIcon from "@/assets/vectors/vote-cross.svg";
+import checkIcon from "@/assets/vectors/check.svg";
+import crossIcon from "@/assets/vectors/cross.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
@@ -144,7 +144,7 @@ export const VoteAxis = ({
       >
         <span
           className={`${ICON_MASK_CLASS_NAME} absolute inset-0`}
-          style={markerIconStyle(voteCheckIcon)}
+          style={markerIconStyle(checkIcon)}
         />
       </span>
       <span
@@ -154,7 +154,7 @@ export const VoteAxis = ({
       >
         <span
           className={`${ICON_MASK_CLASS_NAME} absolute inset-0`}
-          style={markerIconStyle(voteCrossIcon)}
+          style={markerIconStyle(crossIcon)}
         />
       </span>
     </div>

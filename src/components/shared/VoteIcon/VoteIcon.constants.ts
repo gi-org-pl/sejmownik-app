@@ -1,7 +1,7 @@
 import voteAbsentIcon from "@/assets/vectors/vote-absent.svg";
 import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
-import voteCheckIcon from "@/assets/vectors/vote-check.svg";
-import voteCrossIcon from "@/assets/vectors/vote-cross.svg";
+import checkIcon from "@/assets/vectors/check.svg";
+import crossIcon from "@/assets/vectors/cross.svg";
 import type { Vote } from "@/types/votes";
 import type { VoteIconConfig, VoteIconSize } from "./VoteIcon.types";
 
@@ -34,7 +34,7 @@ export const VOTE_ICON_BY_VOTE: Record<Vote, VoteIconConfig> = {
   yes: {
     circleClassName: "bg-gi-green",
     glyph: {
-      iconUrl: voteCheckIcon,
+      iconUrl: checkIcon,
       className: "text-white",
       testId: "vote-icon-check",
     },
@@ -42,7 +42,7 @@ export const VOTE_ICON_BY_VOTE: Record<Vote, VoteIconConfig> = {
   no: {
     circleClassName: "bg-gi-red",
     glyph: {
-      iconUrl: voteCrossIcon,
+      iconUrl: crossIcon,
       className: "text-white",
       testId: "vote-icon-cross",
     },

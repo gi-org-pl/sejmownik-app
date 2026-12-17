@@ -87,7 +87,7 @@ msgstr "no data"
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/RowAside/RowAside.tsx:8
 #: src/components/shared/SplitBar/SplitBar.tsx:85
-#: src/components/shared/Stat/Stat.tsx:16
+#: src/components/shared/Stat/Stat.tsx:37
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "no data"
@@ -104,7 +104,7 @@ msgstr "No data for the chart"
 #~ msgid "Brak danych o kadencji"
 #~ msgstr "No data about the term"
 
-#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:43
+#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:104
 msgid "Brak danych o klubie"
 msgstr "No data about the club"
 
@@ -248,9 +248,10 @@ msgstr "Step {0}: {1}"
 msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "A short description of key terms from the legislative process."
 
-#: src/components/mps/MpCard/MpCardSkeleton/MpCardSkeleton.tsx:19
-#~ msgid "Ładowanie"
-#~ msgstr "Loading"
+#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:51
+#: src/components/shared/Stat/Stat.tsx:86
+msgid "Ładowanie"
+msgstr "Loading"
 
 #: src/constants/education.ts:211
 msgid "Marszałek Sejmu przedstawia ustawę Prezydentowi. Prezydent ma 21 dni i wybiera jedną z trzech dróg."
@@ -277,8 +278,13 @@ msgid "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek Se
 msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bill there"
 
 #: src/components/shared/Fact/Fact.tsx:118
+#: src/components/shared/Stat/StatScale/StatScale.tsx:13
 msgid "na poziomie mediany"
 msgstr "at the median"
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:79
+msgid "Następne"
+msgstr "Next"
 
 #: src/pages/poslowie.tsx:77
 msgid "Nazwisko A–Ż"
@@ -365,17 +371,26 @@ msgstr "sign the act and order its publication in the Journal of Laws"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "the signed act is published in the Journal of Laws"
 
+#: src/components/shared/AiNote/AiNote.tsx:24
+msgid "Podsumowanie przygotowała sztuczna inteligencja na podstawie dostępnych druków. Może zawierać błędy, wiążący jest tekst ustawy."
+msgstr "This summary was prepared by artificial intelligence from the available prints. It may contain mistakes; the text of the act is binding."
+
 #: src/components/mps/MpsList/MpsList.tsx:140
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 
 #: src/components/shared/Fact/Fact.tsx:117
+#: src/components/shared/Stat/StatScale/StatScale.tsx:12
 msgid "poniżej mediany"
 msgstr "below the median"
 
 #: src/constants/education.ts:198
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:73
+msgid "Poprzednie"
+msgstr "Previous"
 
 #: src/pages/poslowie.tsx:100
 msgid "Posłowie"
@@ -390,10 +405,11 @@ msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "MPs of constituency no. {constituencyNumber}"
 
 #: src/components/shared/Fact/Fact.tsx:116
+#: src/components/shared/Stat/StatScale/StatScale.tsx:11
 msgid "powyżej mediany"
 msgstr "above the median"
 
-#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:50
 msgid "poziom {current} z {total}"
 msgstr "level {current} of {total}"
 
@@ -642,6 +658,10 @@ msgstr "Amending the Constitution and the budget act have their own majorities a
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:35
 #~ msgid "Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "Find your constituency by town or an MP by surname."
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:67
+msgid "Zobacz więcej: {title}"
+msgstr "See more: {title}"
 
 #: src/constants/education.ts:83
 msgid "zwykle w komisji właściwej dla tematu projektu"

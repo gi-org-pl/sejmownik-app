@@ -1,0 +1,19 @@
+export type TimelineState =
+  | "done"
+  | "current"
+  | "pending"
+  | "rejected"
+  | "votedFor";
+
+export type TimelineMarkerGlyph = {
+  iconUrl: string;
+};
+
+export type TimelineMarkerConfig = {
+  className: string;
+  glyph: TimelineMarkerGlyph | null;
+};
+
+export type TimelineMarkerProps = {
+  state: TimelineState;
+};

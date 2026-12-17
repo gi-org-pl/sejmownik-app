@@ -15,8 +15,8 @@ const GLYPH_TEST_IDS = VOTES.flatMap(
 
 describe("<VoteIcon />", () => {
   describe.each<[Vote, string, string, string]>([
-    ["yes", "vote-icon-check", "vote-check", "bg-gi-green"],
-    ["no", "vote-icon-cross", "vote-cross", "bg-gi-red"],
+    ["yes", "vote-icon-check", "check.svg", "bg-gi-green"],
+    ["no", "vote-icon-cross", "cross.svg", "bg-gi-red"],
     ["abstain", "vote-icon-wave", "vote-abstain", "bg-gi-navy"],
     ["absent", "vote-icon-minus", "vote-absent", "bg-white"],
   ])("given vote %s", (vote, glyphTestId, vectorName, circleClassName) => {

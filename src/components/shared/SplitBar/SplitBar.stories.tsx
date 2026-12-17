@@ -48,7 +48,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "One bar split into coloured parts, each as wide as its share, with a SplitBarLegend (markers or slashes) or no legend. The legend is the accessible content; the bar is hidden from assistive technology.",
+          "One bar split into coloured parts, each as wide as its share, in two heights (large 24 px, small 16 px), with a SplitBarLegend (markers or slashes) or no legend. The legend is the accessible content; the bar is hidden from assistive technology.",
       },
     },
   },
@@ -57,6 +57,10 @@ const meta = {
     "aria-label": "Odpowiedzi na interpelacje",
   },
   argTypes: {
+    size: {
+      control: "inline-radio",
+      options: ["large", "small"],
+    },
     legend: {
       control: "inline-radio",
       options: ["markers", "slash", "none"],
@@ -75,17 +79,37 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Answers: Story = {};
+export const Answers24: Story = {};
 
-export const Votes: Story = {
+export const Votes24: Story = {
   args: {
     segments: votes(187, 170, 4, 12),
     "aria-label": "Wynik głosowania",
   },
 };
 
-export const Bills: Story = {
+export const Answers16: Story = {
+  args: { size: "small" },
+};
+
+export const Votes16: Story = {
   args: {
+    size: "small",
+    segments: votes(187, 170, 4, 12),
+    "aria-label": "Wynik głosowania",
+  },
+};
+
+export const Bills24: Story = {
+  args: {
+    segments: bills(368, 23, 21, 610, 182),
+    "aria-label": "Stan ustaw",
+  },
+};
+
+export const Bills16: Story = {
+  args: {
+    size: "small",
     segments: bills(368, 23, 21, 610, 182),
     "aria-label": "Stan ustaw",
   },

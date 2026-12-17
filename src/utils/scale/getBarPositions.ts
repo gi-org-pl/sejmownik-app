@@ -1,4 +1,4 @@
-import type { PositionBarRange } from "../../PositionBar/PositionBar.types";
+import type { PositionBarRange } from "@/components/shared/PositionBar/PositionBar.types";
 
 type BarPositionsInput = {
   position: number | null;

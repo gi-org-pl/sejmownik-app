@@ -53,7 +53,9 @@ describe("<MpProfileTerms />", () => {
       expect(getLayout()?.firstElementChild).toHaveTextContent(
         "Kadencje Sejmu",
       );
-      expect(getLayout()?.lastElementChild).toBe(screen.getByRole("list"));
+      expect(getLayout()?.lastElementChild).toBe(
+        screen.getByRole("list").parentElement,
+      );
     });
   });
 
@@ -80,7 +82,7 @@ describe("<MpProfileTerms />", () => {
   });
 
   describe("given defaults", () => {
-    it("switches label and size at md", () => {
+    it("switches the label at md and sizes the circles to the space", () => {
       renderTerms();
 
       expect(getLayout()).toHaveClass(
@@ -91,8 +93,20 @@ describe("<MpProfileTerms />", () => {
         "md:gap-3",
       );
       for (const circle of getCircles()) {
-        expect(circle).toHaveClass("size-8", "md:size-10");
+        expect(circle?.className).toContain("size-[clamp(2rem,");
+        expect(circle?.className).toContain(",2.5rem)]");
+        expect(circle).not.toHaveClass("size-8", "md:size-10");
       }
+    });
+
+    it("wraps the circles in a container as wide as a full-size row, capped at the space", () => {
+      renderTerms({ terms: EIGHT_TERMS });
+
+      const row = screen.getByRole("list").parentElement;
+
+      expect(row?.style.getPropertyValue("--terms")).toBe("8");
+      expect(row).toHaveClass("@container", "max-w-full", "min-w-0");
+      expect(row?.className).toContain("w-[calc(var(--terms)");
     });
   });
 

@@ -2,7 +2,11 @@ import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 import { SplitBarLegend } from "@/components/shared/SplitBarLegend/SplitBarLegend";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
-import type { SplitBarProps, SplitBarTone } from "./SplitBar.types";
+import type {
+  SplitBarProps,
+  SplitBarSize,
+  SplitBarTone,
+} from "./SplitBar.types";
 import { getSegmentShares, isValidValue } from "./utils/getSegmentShares";
 
 export const SPLIT_BAR_TEST_IDS = {
@@ -21,8 +25,14 @@ const BAR_TONE_CLASS_NAMES: Record<SplitBarTone, string> = {
   inProgress: "bg-gi-ash",
 };
 
+const BAR_SIZE_CLASS_NAMES: Record<SplitBarSize, string> = {
+  large: "h-6",
+  small: "h-4",
+};
+
 export const SplitBar = ({
   segments,
+  size = "large",
   legend = "markers",
   "aria-label": ariaLabel,
 }: SplitBarProps) => {
@@ -59,7 +69,7 @@ export const SplitBar = ({
       <div
         aria-hidden="true"
         data-testid={SPLIT_BAR_TEST_IDS.bar}
-        className="flex h-6 w-full overflow-hidden rounded-full border border-gi-gray bg-white"
+        className={`flex w-full overflow-hidden rounded-full border border-gi-gray bg-white ${BAR_SIZE_CLASS_NAMES[size]}`}
       >
         {segments.map((segment, index) =>
           shares[index] ? (

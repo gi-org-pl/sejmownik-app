@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
-import { PositionBar } from "../PositionBar/PositionBar";
-import type { FactLayout, FactProps, FactSize } from "./Fact.types";
 import {
   clampToScale,
   getBarPositions,
   getMedianRelation,
-} from "./utils/getBarPositions";
+} from "@/utils/scale/getBarPositions";
+import { PositionBar } from "../PositionBar/PositionBar";
+import type { FactLayout, FactProps, FactSize } from "./Fact.types";
 
 const FILL_BAR_HEIGHT_CLASS_NAMES: Record<FactSize, string> = {
   normal: "h-1.5",

@@ -1,174 +1,164 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { PARTY_LOGO_TEST_ID } from "@/components/shared/PartyLogo/PartyLogo.constants";
 import { MpProfileHeader } from "./MpProfileHeader";
-import type { MpProfileHeaderProps } from "./MpProfileHeader.types";
+import { MP_PROFILE_HEADER_TEST_IDS as IDS } from "./MpProfileHeader.constants";
+import type {
+  MpProfileHeaderProps,
+  MpProfileHeaderReadyProps,
+} from "./MpProfileHeader.types";
 
-const PHOTO_URL = "https://example.com/jan-kowalski.jpg";
+const CLUB = "Koalicja Obywatelska";
 const CLUB_HREF = "/kluby/koalicja-obywatelska";
 
-const CURRENT_MP: MpProfileHeaderProps = {
-  firstName: "Jan",
-  lastName: "Kowalski",
-  photoUrl: null,
-  clubName: "Koalicja Obywatelska",
+const CURRENT_MP: MpProfileHeaderReadyProps = {
+  firstName: "Anna Maria",
+  lastName: "Żukowska",
+  clubName: CLUB,
   clubHref: CLUB_HREF,
   currentTermNumber: 10,
   terms: [8, 9, 10],
 };
 
-const renderHeader = (props: Partial<MpProfileHeaderProps> = {}) =>
+const renderHeader = (props: MpProfileHeaderProps) =>
   render(
     <I18nProvider i18n={i18n}>
       <MemoryRouter>
-        <MpProfileHeader {...CURRENT_MP} {...props} />
+        <MpProfileHeader {...props} />
       </MemoryRouter>
     </I18nProvider>,
   );
 
 describe("<MpProfileHeader />", () => {
-  describe("given a current MP with three terms", () => {
-    it("renders name, club name and three term chips with the current one emphasised", () => {
-      renderHeader();
+  describe("given a current MP with a club and three terms", () => {
+    it("renders initials, name as h1, PartyLogo with club name and terms", () => {
+      renderHeader(CURRENT_MP);
 
-      const heading = screen.getByRole("heading", {
-        level: 1,
-        name: "Jan Kowalski",
-      });
-      const photo = screen.getByRole("img", { name: "Jan Kowalski" });
-
-      expect(heading).toHaveClass(
-        "text-[32px]",
-        "leading-11",
-        "font-bold",
-        "text-gi-primary",
-      );
-      expect(photo).toHaveClass("size-32", "bg-white");
-      expect(photo).not.toHaveClass("bg-gi-ash");
-      expect(photo.querySelector("img")).not.toBeInTheDocument();
-      expect(photo).toHaveTextContent("JK");
-      expect(photo.parentElement).toHaveClass(
-        "flex-col",
-        "gap-4",
-        "p-4",
-        "rounded-4xl",
-        "border",
-        "border-gi-light-gray-dark",
-        "bg-gi-ash",
-        "md:flex-row",
-        "md:items-center",
-        "md:gap-6",
-        "md:p-6",
-      );
-      expect(heading.parentElement).toHaveClass("gap-3");
-      const club = screen.getByRole("link", { name: "Koalicja Obywatelska" });
-
-      expect(club).toHaveAttribute("href", CLUB_HREF);
-      expect(club).toHaveClass("no-underline", "hover:text-gi-primary-hover");
-      expect(club).not.toHaveClass("underline");
-      expect(club.parentElement).toHaveClass(
-        "text-base",
-        "leading-[22px]",
-        "font-normal",
-        "text-gi-light-primary",
-      );
-
-      const items = screen.getAllByRole("listitem");
-
-      expect(items[0]).toHaveAccessibleName("VIII kadencja");
-      expect(items[1]).toHaveAccessibleName("IX kadencja");
-      expect(items[2]).toHaveAccessibleName("X kadencja, obecna");
-      expect(items[2].firstElementChild).toHaveClass(
-        "size-8",
-        "md:size-10",
-        "bg-gi-light-primary",
-        "text-white",
-      );
-      expect(screen.getByText("Kadencje Sejmu").parentElement).toHaveClass(
-        "flex-col",
-        "md:flex-row",
-      );
-      expect(screen.queryByText(/były poseł/i)).not.toBeInTheDocument();
-    });
-  });
-
-  describe("given a very long name", () => {
-    it("wraps the name without truncating it", () => {
-      const firstName = "Aleksandra Konstantynopolitańczykówna";
-      const lastName = "Brzęczyszczykiewicz-Nowakowska";
-      const fullName = `${firstName} ${lastName}`;
-
-      renderHeader({ firstName, lastName });
-
-      const heading = screen.getByRole("heading", { level: 1, name: fullName });
-
-      expect(heading).toHaveTextContent(fullName);
-      expect(heading).toHaveClass("break-words", "whitespace-normal");
-      expect(heading.className).not.toMatch(/truncate|line-clamp/);
+      expect(screen.getByTestId(IDS.avatar)).toHaveTextContent("AŻ");
       expect(
-        screen.getByRole("img", { name: fullName }).parentElement,
-      ).toHaveClass("md:items-center");
+        screen.getByRole("heading", { level: 1, name: "Anna Maria Żukowska" }),
+      ).toBeInTheDocument();
+      expect(screen.getByTestId(IDS.club)).toHaveTextContent(CLUB);
+      expect(
+        within(screen.getByTestId(IDS.club)).getByTestId(PARTY_LOGO_TEST_ID),
+      ).toBeInTheDocument();
+      expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    });
+
+    it("hides the initials circle from assistive technology", () => {
+      renderHeader(CURRENT_MP);
+
+      expect(screen.getByTestId(IDS.avatar)).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+    });
+
+    it("shows the club line from md and the corner logo below md", () => {
+      renderHeader(CURRENT_MP);
+
+      expect(screen.getByTestId(IDS.club)).toHaveClass("hidden", "md:flex");
+      expect(screen.getByTestId(IDS.cornerLogo)).toHaveClass("md:hidden");
+      expect(
+        within(screen.getByTestId(IDS.cornerLogo)).getByRole("img", {
+          name: CLUB,
+        }),
+      ).toBeInTheDocument();
     });
   });
 
-  describe("given a photo", () => {
-    it("renders the photo on the white area", () => {
-      renderHeader({ photoUrl: PHOTO_URL });
+  describe("given clubHref", () => {
+    it("links the club by its name", () => {
+      renderHeader(CURRENT_MP);
 
-      const photo = screen.getByRole("img", { name: "Jan Kowalski" });
+      const links = screen.getAllByRole("link", { name: CLUB });
 
-      expect(photo).toHaveClass("bg-white");
-      expect(photo.querySelector("img")).toHaveAttribute("src", PHOTO_URL);
-      expect(photo.querySelector("img")).toHaveClass("object-cover");
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute("href", CLUB_HREF);
+      }
     });
   });
 
-  describe("given a photo that fails to load", () => {
-    it("renders initials on the white area", () => {
-      renderHeader({ photoUrl: PHOTO_URL });
+  describe("given no clubHref", () => {
+    it("renders the club without a link", () => {
+      renderHeader({ ...CURRENT_MP, clubHref: null });
 
-      const photo = screen.getByRole("img", { name: "Jan Kowalski" });
-
-      fireEvent.error(photo.querySelector("img") as HTMLImageElement);
-
-      expect(photo.querySelector("img")).not.toBeInTheDocument();
-      expect(photo).toHaveTextContent("JK");
-      expect(photo).toHaveClass("bg-white");
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(screen.getByTestId(IDS.club)).toHaveTextContent(CLUB);
     });
   });
 
   describe("given no club", () => {
-    it('renders "Brak danych o klubie"', () => {
-      renderHeader({ clubName: null, clubHref: null });
+    it('renders "Brak danych o klubie" on every width and no logo', () => {
+      renderHeader({ ...CURRENT_MP, clubName: null });
 
-      expect(screen.getByText("Brak danych o klubie")).toBeInTheDocument();
-      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(screen.getByTestId(IDS.club)).toHaveTextContent(
+        "Brak danych o klubie",
+      );
+      expect(screen.getByTestId(IDS.club)).not.toHaveClass("hidden");
+      expect(screen.queryByTestId(PARTY_LOGO_TEST_ID)).not.toBeInTheDocument();
+      expect(screen.queryByTestId(IDS.cornerLogo)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given a blank club name", () => {
+    it('renders "Brak danych o klubie" instead of an empty club', () => {
+      renderHeader({ ...CURRENT_MP, clubName: "  " });
+
+      expect(screen.getByTestId(IDS.club)).toHaveTextContent(
+        "Brak danych o klubie",
+      );
+      expect(screen.queryByTestId(IDS.cornerLogo)).not.toBeInTheDocument();
+    });
+  });
+
+  describe("given showAvatar false", () => {
+    it("renders no circle and shows the club line on every width", () => {
+      renderHeader({ ...CURRENT_MP, showAvatar: false });
+
+      expect(screen.queryByTestId(IDS.avatar)).not.toBeInTheDocument();
+      expect(screen.queryByTestId(IDS.cornerLogo)).not.toBeInTheDocument();
+      expect(screen.getByTestId(IDS.club)).not.toHaveClass("hidden");
     });
   });
 
   describe("given no terms", () => {
-    it('renders "Brak danych" next to the label in place of the circles', () => {
-      renderHeader({ terms: [] });
+    it("renders the terms no-data state", () => {
+      renderHeader({ ...CURRENT_MP, terms: [] });
 
-      expect(screen.getByText("Kadencje Sejmu")).toBeInTheDocument();
       expect(screen.getByText("Brak danych")).toBeInTheDocument();
-      expect(screen.queryByRole("list")).not.toBeInTheDocument();
+      expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
     });
   });
 
-  describe("given a former MP with no current term", () => {
-    it("renders no chip as current", () => {
-      renderHeader({
-        terms: [9],
-      });
+  describe("given a very long name", () => {
+    it("renders the whole name in the heading", () => {
+      const lastName = "Wielkopolska-Świętokrzyska-Zachodniopomorska";
 
-      const chip = screen.getByRole("listitem");
+      renderHeader({ ...CURRENT_MP, lastName });
 
-      expect(chip).toHaveAccessibleName("IX kadencja");
-      expect(chip.querySelector(".bg-gi-light-primary")).toBeNull();
-      expect(screen.queryByText(/obecna/)).not.toBeInTheDocument();
-      expect(screen.queryByText(/były poseł/i)).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        `Anna Maria ${lastName}`,
+      );
+      expect(screen.getByRole("heading", { level: 1 })).toHaveClass(
+        "wrap-break-word",
+      );
+    });
+  });
+
+  describe("given loading", () => {
+    it("renders the skeleton with aria-busy and no data", () => {
+      renderHeader({ loading: true });
+
+      expect(screen.getByTestId(IDS.skeleton)).toHaveAttribute(
+        "aria-busy",
+        "true",
+      );
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
     });
   });
 });
