@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { ArrowButton } from "@/components/shared/ArrowButton/ArrowButton";
 import chevronRightIcon from "@/assets/icons/chevron-right.svg";
+import { ArrowButton } from "@/components/shared/ArrowButton/ArrowButton";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
   NO_NAVIGATION,
