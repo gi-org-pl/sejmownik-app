@@ -7,28 +7,26 @@ import {
 } from "./TimelineMarker.constants";
 import type { TimelineState } from "./TimelineMarker.types";
 
-const EXPECTED: Record<
-  TimelineState,
-  { className: string[]; glyph: boolean }
-> = {
-  done: { className: ["bg-gi-primary"], glyph: true },
-  current: {
-    className: [
-      "border-2",
-      "border-gi-secondary",
-      "bg-gi-secondary",
-      "inset-ring-5",
-      "inset-ring-white",
-    ],
-    glyph: false,
-  },
-  pending: {
-    className: ["border", "border-gi-dark-ash", "bg-white"],
-    glyph: false,
-  },
-  rejected: { className: ["bg-gi-red"], glyph: true },
-  votedFor: { className: ["bg-gi-green"], glyph: true },
-};
+const EXPECTED: Record<TimelineState, { className: string[]; glyph: boolean }> =
+  {
+    done: { className: ["bg-gi-primary"], glyph: true },
+    current: {
+      className: [
+        "border-2",
+        "border-gi-secondary",
+        "bg-gi-secondary",
+        "inset-ring-5",
+        "inset-ring-white",
+      ],
+      glyph: false,
+    },
+    pending: {
+      className: ["border", "border-gi-dark-ash", "bg-white"],
+      glyph: false,
+    },
+    rejected: { className: ["bg-gi-red"], glyph: true },
+    votedFor: { className: ["bg-gi-green"], glyph: true },
+  };
 
 describe("<TimelineMarker />", () => {
   let warn: MockInstance<typeof console.warn>;

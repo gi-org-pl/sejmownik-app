@@ -5,12 +5,9 @@ import checkIcon from "@/assets/vectors/check.svg";
 import crossIcon from "@/assets/vectors/cross.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
+import { isValidCount, toValidCount } from "@/utils/number/toValidCount";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-import {
-  getAxisShares,
-  isValidCount,
-  toValidCount,
-} from "./utils/getAxisShares";
+import { getAxisShares } from "./utils/getAxisShares";
 import type { VoteAxisProps } from "./VoteAxis.types";
 
 const PILL_GAP_PX = 18;
@@ -87,7 +84,7 @@ export const VoteAxis = ({
         {hasForPill && (
           <div
             data-testid={VOTE_AXIS_TEST_IDS.forPill}
-            className={`flex items-center justify-start bg-emerald-700 text-xs pl-6 text-white ${forRounding}`}
+            className={`flex items-center justify-start bg-gi-green text-xs pl-6 text-white ${forRounding}`}
             style={{
               width: pillWidth(forShare),
               minWidth: pillMinWidth(forText),
@@ -104,7 +101,7 @@ export const VoteAxis = ({
         {hasAgainstPill && (
           <div
             data-testid={VOTE_AXIS_TEST_IDS.againstPill}
-            className={`flex items-center justify-end bg-red-700 text-xs pr-6 text-white ${againstRounding}`}
+            className={`flex items-center justify-end bg-gi-red text-xs pr-6 text-white ${againstRounding}`}
             style={{
               width: pillWidth(againstShare),
               minWidth: pillMinWidth(againstText),
@@ -140,7 +137,7 @@ export const VoteAxis = ({
       <span
         aria-hidden="true"
         data-testid={VOTE_AXIS_TEST_IDS.forMarker}
-        className="absolute top-0 left-0 size-8 rounded-full bg-gi-green text-white"
+        className="absolute top-0 left-0 size-8 rounded-full bg-gi-green-hover text-white"
       >
         <span
           className={`${ICON_MASK_CLASS_NAME} absolute inset-0`}
@@ -150,7 +147,7 @@ export const VoteAxis = ({
       <span
         aria-hidden="true"
         data-testid={VOTE_AXIS_TEST_IDS.againstMarker}
-        className="absolute top-0 right-0 size-8 rounded-full bg-gi-red text-white"
+        className="absolute top-0 right-0 size-8 rounded-full bg-gi-red-hover text-white"
       >
         <span
           className={`${ICON_MASK_CLASS_NAME} absolute inset-0`}

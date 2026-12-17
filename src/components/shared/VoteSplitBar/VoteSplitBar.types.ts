@@ -1,4 +1,4 @@
-export type VoteSplitBarResult = "for" | "against" | "abstain" | "none";
+export type VoteSplitBarResult = "for" | "against" | "none";
 
 export type VoteSplitBarFill = "partial" | "full";
 

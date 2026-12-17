@@ -1,12 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
-import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
 import checkIcon from "@/assets/vectors/check.svg";
 import crossIcon from "@/assets/vectors/cross.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
+import { isValidCount, toValidCount } from "@/utils/number/toValidCount";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
-import { isValidCount, toValidCount } from "../VoteAxis/utils/getAxisShares";
 import { getSegmentShares } from "./utils/getSegmentShares";
 import type {
   VoteSplitBarProps,
@@ -25,9 +24,9 @@ export const VOTE_SPLIT_BAR_TEST_IDS = {
 } as const;
 
 const SEGMENTS: { key: keyof VoteSplitBarShares; className: string }[] = [
-  { key: "for", className: "bg-emerald-700" },
-  { key: "against", className: "bg-red-700" },
-  { key: "abstain", className: "bg-gi-dark-ash" },
+  { key: "for", className: "bg-gi-green" },
+  { key: "against", className: "bg-gi-red" },
+  { key: "abstain", className: "bg-gi-navy" },
 ];
 
 const MARKERS: Record<
@@ -37,17 +36,12 @@ const MARKERS: Record<
   for: {
     icon: checkIcon,
     maskSize: "16px 16px",
-    className: "bg-gi-green text-white",
+    className: "bg-gi-green-hover text-white",
   },
   against: {
     icon: crossIcon,
     maskSize: "16px 16px",
-    className: "bg-gi-red text-white",
-  },
-  abstain: {
-    icon: voteAbstainIcon,
-    maskSize: "12px 6px",
-    className: "bg-gi-ash text-gi-dark-gray",
+    className: "bg-gi-red-hover text-white",
   },
 };
 

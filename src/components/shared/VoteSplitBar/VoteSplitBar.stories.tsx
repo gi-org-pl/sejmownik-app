@@ -19,7 +19,7 @@ type VoteSplitBarProps = {
   againstCount: number;
   abstainCount: number;
   absentCount: number;
-  result: "for" | "against" | "abstain" | "none";
+  result: "for" | "against" | "none";
   fill?: "partial" | "full"; // default "partial"
   "aria-label"?: string;
 };
@@ -50,7 +50,7 @@ Invalid counts (negative, NaN, non-integer, missing) are treated as 0 and an unk
     result: {
       description: "The marker at the start of the bar.",
       control: "inline-radio",
-      options: ["for", "against", "abstain", "none"],
+      options: ["for", "against", "none"],
     },
     fill: {
       description: "Whether people who did not vote take part of the bar.",
@@ -84,14 +84,6 @@ const AGAINST_ARGS = {
   result: "against",
 } as const;
 
-const ABSTAIN_ARGS = {
-  forCount: 27,
-  againstCount: 18,
-  abstainCount: 108,
-  absentCount: 27,
-  result: "abstain",
-} as const;
-
 export const ForPartial: Story = {};
 
 export const ForFull: Story = {
@@ -104,14 +96,6 @@ export const AgainstPartial: Story = {
 
 export const AgainstFull: Story = {
   args: { ...AGAINST_ARGS, fill: "full" },
-};
-
-export const AbstainPartial: Story = {
-  args: ABSTAIN_ARGS,
-};
-
-export const AbstainFull: Story = {
-  args: { ...ABSTAIN_ARGS, fill: "full" },
 };
 
 export const NonePartial: Story = {

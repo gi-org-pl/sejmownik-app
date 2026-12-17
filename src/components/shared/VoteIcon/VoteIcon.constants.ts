@@ -1,7 +1,7 @@
-import voteAbsentIcon from "@/assets/vectors/vote-absent.svg";
-import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
 import checkIcon from "@/assets/vectors/check.svg";
 import crossIcon from "@/assets/vectors/cross.svg";
+import voteAbsentIcon from "@/assets/vectors/vote-absent.svg";
+import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
 import type { Vote } from "@/types/votes";
 import type { VoteIconConfig, VoteIconSize } from "./VoteIcon.types";
 

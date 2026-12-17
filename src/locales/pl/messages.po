@@ -57,11 +57,11 @@ msgstr "{name}, {part}"
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:56
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:61
 msgid "{roman} kadencja"
 msgstr "{roman} kadencja"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:55
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:60
 msgid "{roman} kadencja, obecna"
 msgstr "{roman} kadencja, obecna"
 
@@ -86,13 +86,13 @@ msgstr "brak danych"
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/RowAside/RowAside.tsx:8
-#: src/components/shared/SplitBar/SplitBar.tsx:85
-#: src/components/shared/Stat/Stat.tsx:37
+#: src/components/shared/SplitBar/SplitBar.tsx:95
+#: src/components/shared/Stat/Stat.tsx:43
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "brak danych"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:40
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:41
 msgid "Brak danych"
 msgstr "Brak danych"
 
@@ -136,6 +136,12 @@ msgstr "Co to znaczy?"
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Czytanie"
+
+
+#. Deadline of a future bill event, e.g. do 7 lis 2026
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:56
+msgid "do {formattedDate}"
+msgstr "do {formattedDate}"
 
 #: src/constants/education.ts:18
 msgid "Dokument zawierający projekt ustawy."
@@ -222,7 +228,7 @@ msgstr "interpelacje"
 msgid "Jak powstaje ustawa"
 msgstr "Jak powstaje ustawa"
 
-#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:36
+#: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:37
 msgid "Kadencje Sejmu"
 msgstr "Kadencje Sejmu"
 
@@ -249,7 +255,7 @@ msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 
 #: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:51
-#: src/components/shared/Stat/Stat.tsx:86
+#: src/components/shared/Stat/Stat.tsx:107
 msgid "Ładowanie"
 msgstr "Ładowanie"
 
@@ -299,6 +305,10 @@ msgstr "Nazwisko Ż–A"
 msgid "vote-badge.absent"
 msgstr "Nie głosował"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:46
+msgid "nie głosowało"
+msgstr "nie głosowało"
+
 #: src/constants/education.ts:180
 msgid "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
 msgstr "nie podjąć uchwały: ustawa zostaje wtedy w brzmieniu Sejmu i idzie do Prezydenta"
@@ -326,6 +336,10 @@ msgstr "odrzucenie projektu na tym etapie kończy postępowanie"
 #: src/constants/education.ts:102
 msgid "odrzucić projekt w całości, i wtedy ustawa nie powstaje"
 msgstr "odrzucić projekt w całości, i wtedy ustawa nie powstaje"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:38
+msgid "Odrzucone:"
+msgstr "Odrzucone:"
 
 #: src/constants/education.ts:269
 msgid "Ogłoszenie"
@@ -442,6 +456,10 @@ msgstr "Projekt ustawy wpływa do Marszałka Sejmu i dostaje numer druku. Wniosk
 msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "propozycję uchwalenia albo odrzucenia"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:44
+msgid "przeciw"
+msgstr "przeciw"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:14
 msgid "vote-badge.no"
@@ -450,6 +468,10 @@ msgstr "Przeciw"
 #: src/constants/education.ts:223
 msgid "przed podpisem skierować ją do Trybunału Konstytucyjnego"
 msgstr "przed podpisem skierować ją do Trybunału Konstytucyjnego"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:39
+msgid "Przegłosowane za:"
+msgstr "Przegłosowane za:"
 
 #: src/constants/education.ts:175
 msgid "przyjąć ustawę bez zmian"
@@ -529,6 +551,10 @@ msgstr "Teraz na tym etapie"
 msgid "To końcowe głosowanie w trzecim czytaniu, zanim ustawa trafi do Senatu. Sejm rozstrzyga najpierw o poprawkach, potem o całej ustawie."
 msgstr "To końcowe głosowanie w trzecim czytaniu, zanim ustawa trafi do Senatu. Sejm rozstrzyga najpierw o poprawkach, potem o całej ustawie."
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:36
+msgid "Trwa:"
+msgstr "Trwa:"
+
 #: src/constants/education.ts:233
 msgid "Trybunał Konstytucyjny"
 msgstr "Trybunał Konstytucyjny"
@@ -602,6 +628,10 @@ msgstr "Wróć"
 msgid "vote-badge.abstain"
 msgstr "Wstrzymał się"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:45
+msgid "wstrzymało się"
+msgstr "wstrzymało się"
+
 #: src/components/shared/FilterChips/FilterChips.tsx:26
 msgid "Wszystkie"
 msgstr "Wszystkie"
@@ -609,6 +639,10 @@ msgstr "Wszystkie"
 #: src/components/shared/TimeChart/TimeChart.tsx:28
 msgid "Wykres miesięczny"
 msgstr "Wykres miesięczny"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:126
+msgid "Wynik głosowania"
+msgstr "Wynik głosowania"
 
 #: src/pages/poslowie.tsx:116
 msgid "Wyniki dla „{trimmedQuery}”"
@@ -622,12 +656,16 @@ msgstr "Wyniki wyszukiwania"
 msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw”"
 msgstr "wystarcza zwykła większość: więcej głosów „za” niż „przeciw”"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:43
+msgid "za"
+msgstr "za"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:13
 msgid "vote-badge.yes"
 msgstr "Za"
 
-#: src/components/shared/VoteAxis/VoteAxis.tsx:60
+#: src/components/shared/VoteAxis/VoteAxis.tsx:57
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "Za: {forText}, Przeciw: {againstText}"
 
@@ -639,9 +677,17 @@ msgstr "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, 
 msgid "Zakładki profilu posła"
 msgstr "Zakładki profilu posła"
 
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:35
+msgid "Zakończone:"
+msgstr "Zakończone:"
+
 #: src/constants/education.ts:127
 msgid "Zanim skończy się drugie czytanie"
 msgstr "Zanim skończy się drugie czytanie"
+
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:37
+msgid "Zaplanowane:"
+msgstr "Zaplanowane:"
 
 #: src/constants/education.ts:227
 msgid "zawetować ją, czyli odesłać do Sejmu z umotywowanym wnioskiem o ponowne rozpatrzenie"
