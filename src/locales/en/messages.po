@@ -363,6 +363,10 @@ msgstr "sign the act and order its publication in the Journal of Laws"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "the signed act is published in the Journal of Laws"
 
+#: src/components/shared/AiNote/AiNote.tsx:24
+msgid "Podsumowanie przygotowała sztuczna inteligencja na podstawie dostępnych druków. Może zawierać błędy, wiążący jest tekst ustawy."
+msgstr "This summary was prepared by artificial intelligence from the available prints. It may contain mistakes; the text of the act is binding."
+
 #: src/components/mps/MpsList/MpsList.tsx:140
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
