@@ -100,7 +100,7 @@ msgstr "Brak danych do wykresu"
 #~ msgid "Brak danych o kadencji"
 #~ msgstr "Brak danych o kadencji"
 
-#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:43
+#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:104
 msgid "Brak danych o klubie"
 msgstr "Brak danych o klubie"
 
@@ -240,6 +240,7 @@ msgstr "Krok {0}: {1}"
 msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 
+#: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:51
 #: src/components/shared/Stat/Stat.tsx:86
 msgid "Ładowanie"
 msgstr "Ładowanie"

@@ -31,7 +31,8 @@ export const MP_PROFILE_TERMS_CIRCLE_SIZE_CLASS_NAME: Record<
 > = {
   large: "size-10",
   small: "size-8",
-  responsive: "size-8 md:size-10",
+  responsive:
+    "size-[clamp(2rem,calc((100cqi_+_(var(--terms)_-_1)_*_0.375rem)_/_var(--terms)),2.5rem)]",
 };
 
 export const MP_PROFILE_TERMS_CURRENT_CIRCLE_CLASS_NAME =
@@ -39,3 +40,6 @@ export const MP_PROFILE_TERMS_CURRENT_CIRCLE_CLASS_NAME =
 
 export const MP_PROFILE_TERMS_PAST_CIRCLE_CLASS_NAME =
   "bg-gi-ash text-gi-light-primary";
+
+export const MP_PROFILE_TERMS_ROW_WIDTH_CLASS_NAME =
+  "w-[calc(var(--terms)_*_2.5rem_-_(var(--terms)_-_1)_*_0.375rem)]";
