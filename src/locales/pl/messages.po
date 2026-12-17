@@ -137,7 +137,9 @@ msgstr "Co to znaczy?"
 msgid "Czytanie"
 msgstr "Czytanie"
 
-#: src/components/shared/TimelineEvent/TimelineEvent.tsx:77
+
+#. Deadline of a future bill event, e.g. do 7 lis 2026
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:56
 msgid "do {formattedDate}"
 msgstr "do {formattedDate}"
 
@@ -638,7 +640,7 @@ msgstr "Wszystkie"
 msgid "Wykres miesięczny"
 msgstr "Wykres miesięczny"
 
-#: src/components/shared/TimelineEvent/TimelineEvent.tsx:118
+#: src/components/shared/TimelineEvent/TimelineEvent.tsx:126
 msgid "Wynik głosowania"
 msgstr "Wynik głosowania"
 

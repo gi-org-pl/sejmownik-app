@@ -168,6 +168,21 @@ describe("<TimelineEvent />", () => {
       expect(screen.getByTestId(IDS.date)).toBeEmptyDOMElement();
       expect(screen.queryByRole("time")).not.toBeInTheDocument();
     });
+
+    it("does not warn", () => {
+      renderEvent({ date: null });
+
+      expect(warn).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("given no date and isDeadline", () => {
+    it("renders no deadline prefix", () => {
+      renderEvent({ date: null, isDeadline: true });
+
+      expect(screen.getByTestId(IDS.date)).toBeEmptyDOMElement();
+      expect(screen.queryByText(/^do /)).not.toBeInTheDocument();
+    });
   });
 
   describe("given votes", () => {
@@ -230,6 +245,19 @@ describe("<TimelineEvent />", () => {
 
       expect(screen.getByTestId(IDS.root).tagName).toBe("DIV");
       expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+    });
+
+    it("keeps aria-current for the current event", () => {
+      render(
+        <I18nProvider i18n={i18n}>
+          <TimelineEvent {...defaultProps} as="div" state="current" />
+        </I18nProvider>,
+      );
+
+      expect(screen.getByTestId(IDS.root)).toHaveAttribute(
+        "aria-current",
+        "step",
+      );
     });
   });
 });

@@ -48,7 +48,19 @@ export const TimelineEvent = ({
 
   const formattedDate =
     date === null ? null : formatEventDate(date, i18n.locale);
-  const hasDate = formattedDate !== null;
+  const time =
+    date !== null && formattedDate !== null
+      ? {
+          iso: date,
+          label: isDeadline
+            ? t({
+                message: `do ${formattedDate}`,
+                comment: "Deadline of a future bill event, e.g. do 7 lis 2026",
+              })
+            : formattedDate,
+        }
+      : null;
+  const hasDate = time !== null;
 
   useEffect(() => {
     if (import.meta.env.DEV && date !== null && formattedDate === null) {
@@ -72,11 +84,7 @@ export const TimelineEvent = ({
           state === "current" ? "text-gi-secondary" : "text-gi-dark-gray",
         )}
       >
-        {hasDate && date !== null ? (
-          <time dateTime={date}>
-            {isDeadline ? t`do ${formattedDate}` : formattedDate}
-          </time>
-        ) : null}
+        {time ? <time dateTime={time.iso}>{time.label}</time> : null}
       </div>
       <div className="relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2 md:row-span-1">
         {hasNext ? (
