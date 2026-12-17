@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/components/bills/BillDocumentRow/BillDocumentRow.tsx:55
+#: src/components/bills/BillDocumentRow/BillDocumentRow.tsx:49
 msgid "(otwiera się w nowej karcie na sejm.gov.pl)"
 msgstr "(opens sejm.gov.pl in a new tab)"
 
@@ -20,6 +20,14 @@ msgstr "(opens sejm.gov.pl in a new tab)"
 #: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:53
 #~ msgid "{0} kadencja, obecna"
 #~ msgstr "{0} term, current"
+
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:66
+msgid "{absent, plural, one {nie głosował} other {nie głosowało}}"
+msgstr "{absent, plural, one {did not vote} other {did not vote}}"
+
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:57
+msgid "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
+msgstr "{abstain, plural, one {abstained} other {abstained}}"
 
 #: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -53,7 +61,7 @@ msgstr "{label}: no data"
 msgid "{name}, {part}"
 msgstr "{name}, {part}"
 
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:52
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:54
 msgid "{name}: {yes} za, {no} przeciw, {abstain} wstrzymał się, {absent} nie głosował"
 msgstr "{name}: {yes} for, {no} against, {abstain} abstained, {absent} did not vote"
 
@@ -89,9 +97,9 @@ msgstr "no data"
 #: src/components/mps/MpCard/MpCard.tsx:64
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
-#: src/components/shared/ReportRow/ReportRow.tsx:58
+#: src/components/shared/ReportRow/ReportRow.tsx:57
 #: src/components/shared/RowAside/RowAside.tsx:8
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:45
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:44
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:43
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
@@ -156,7 +164,7 @@ msgstr "A document containing a bill draft."
 msgid "Druk"
 msgstr "Print"
 
-#: src/components/bills/BillDocumentRow/BillDocumentRow.tsx:40
+#: src/components/bills/BillDocumentRow/BillDocumentRow.tsx:34
 msgid "Druk nr {printNumber}"
 msgstr "Print no. {printNumber}"
 
@@ -237,7 +245,7 @@ msgstr "How a law is made"
 msgid "Kadencje Sejmu"
 msgstr "Terms of the Sejm"
 
-#: src/components/bills/BillChangeList/BillChangeList.tsx:36
+#: src/components/bills/BillChangeList/BillChangeList.tsx:33
 msgid "Kogo dotyczy"
 msgstr "Who it concerns"
 
@@ -309,13 +317,13 @@ msgstr "Surname A–Z"
 msgid "Nazwisko Ż–A"
 msgstr "Surname Z–A"
 
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:22
-msgid "Nie głosował"
-msgstr "Did not vote"
-
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:16
 msgid "vote-badge.absent"
+msgstr "Did not vote"
+
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:19
+msgid "Nie głosował"
 msgstr "Did not vote"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:46
@@ -382,19 +390,19 @@ msgstr "Discussion of a bill in the Sejm."
 msgid "orzeczenie o zgodności z Konstytucją zobowiązuje Prezydenta do podpisu"
 msgstr "a ruling that the act is constitutional obliges the President to sign it"
 
-#: src/components/shared/ReportRow/ReportRow.tsx:85
+#: src/components/shared/ReportRow/ReportRow.tsx:76
 msgid "Oświadczenie (PDF)"
 msgstr "Declaration (PDF)"
 
-#: src/components/shared/ReportRow/ReportRow.tsx:88
+#: src/components/shared/ReportRow/ReportRow.tsx:79
 msgid "Oświadczenie majątkowe za {year} (PDF), otwiera się w nowej karcie"
 msgstr "Asset declaration for {year} (PDF), opens in a new tab"
 
-#: src/components/shared/SourceLink/SourceLink.tsx:71
+#: src/components/shared/SourceLink/SourceLink.tsx:57
 msgid "otwiera się w nowej karcie"
 msgstr "opens in a new tab"
 
-#: src/components/shared/ReportRow/ReportRow.tsx:18
+#: src/components/shared/ReportRow/ReportRow.tsx:17
 msgid "pierwsze w tej kadencji"
 msgstr "first in this term"
 
@@ -410,7 +418,7 @@ msgstr "sign the act and order its publication in the Journal of Laws"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "the signed act is published in the Journal of Laws"
 
-#: src/components/shared/AiNote/AiNote.tsx:24
+#: src/components/shared/AiNote/AiNote.tsx:18
 msgid "Podsumowanie przygotowała sztuczna inteligencja na podstawie dostępnych druków. Może zawierać błędy, wiążący jest tekst ustawy."
 msgstr "This summary was prepared by artificial intelligence from the available prints. It may contain mistakes; the text of the act is binding."
 
@@ -482,17 +490,18 @@ msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "a recommendation to pass or reject it"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:44
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:51
 msgid "przeciw"
 msgstr "against"
-
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:20
-msgid "Przeciw"
-msgstr "Against"
 
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:14
 msgid "vote-badge.no"
 msgstr "No"
+
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:17
+msgid "Przeciw"
+msgstr "Against"
 
 #: src/constants/education.ts:223
 msgid "przed podpisem skierować ją do Trybunału Konstytucyjnego"
@@ -514,7 +523,7 @@ msgstr "the adopted amendments"
 msgid "Rada Ministrów"
 msgstr "Council of Ministers"
 
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:41
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:40
 msgid "Rozkład głosów na sali"
 msgstr "Votes in the chamber"
 
@@ -648,7 +657,7 @@ msgstr "the sponsor can withdraw the bill, including at a committee meeting"
 msgid "Wnioskodawca uzasadnia projekt, posłowie zadają pytania i dyskutują o jego zasadach. O poszczególnych przepisach Sejm rozstrzyga później."
 msgstr "The sponsor justifies the bill, and MPs ask questions and debate its principles. The Sejm decides on individual provisions later."
 
-#: src/components/bills/AuthorshipType/AuthorshipType.tsx:54
+#: src/components/bills/AuthorshipType/AuthorshipType.tsx:50
 msgid "Wnioskodawca:"
 msgstr "Sponsor:"
 
@@ -656,13 +665,13 @@ msgstr "Sponsor:"
 msgid "Wróć"
 msgstr "Back"
 
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:21
-msgid "Wstrzymał się"
-msgstr "Abstained"
-
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:15
 msgid "vote-badge.abstain"
+msgstr "Abstained"
+
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:18
+msgid "Wstrzymał się"
 msgstr "Abstained"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:45
@@ -694,17 +703,18 @@ msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw
 msgstr "a simple majority is enough: more votes “for” than “against”"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:43
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:45
 msgid "za"
 msgstr "for"
-
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:19
-msgid "Za"
-msgstr "For"
 
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:13
 msgid "vote-badge.yes"
 msgstr "Yes"
+
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:16
+msgid "Za"
+msgstr "For"
 
 #: src/components/shared/VoteAxis/VoteAxis.tsx:57
 msgid "Za: {forText}, Przeciw: {againstText}"
