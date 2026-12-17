@@ -357,6 +357,10 @@ msgstr "podpisać ustawę i zarządzić jej ogłoszenie w Dzienniku Ustaw"
 msgid "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 msgstr "podpisana ustawa ukazuje się w Dzienniku Ustaw"
 
+#: src/components/shared/AiNote/AiNote.tsx:24
+msgid "Podsumowanie przygotowała sztuczna inteligencja na podstawie dostępnych druków. Może zawierać błędy, wiążący jest tekst ustawy."
+msgstr "Podsumowanie przygotowała sztuczna inteligencja na podstawie dostępnych druków. Może zawierać błędy, wiążący jest tekst ustawy."
+
 #: src/components/mps/MpsList/MpsList.tsx:140
 msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Pokaż wszystkich ({totalCount})"
