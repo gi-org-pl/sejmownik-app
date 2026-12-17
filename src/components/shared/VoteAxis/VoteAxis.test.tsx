@@ -29,11 +29,11 @@ describe("<VoteAxis />", () => {
       renderAxis({ forCount: 187, againstCount: 174 });
 
       expect(screen.getByTestId(IDS.forMarker).firstElementChild).toHaveStyle({
-        maskImage: expect.stringContaining("vote-check"),
+        maskImage: expect.stringContaining("check.svg"),
       });
       expect(
         screen.getByTestId(IDS.againstMarker).firstElementChild,
-      ).toHaveStyle({ maskImage: expect.stringContaining("vote-cross") });
+      ).toHaveStyle({ maskImage: expect.stringContaining("cross.svg") });
     });
 
     it("sizes the pills by their shares", () => {

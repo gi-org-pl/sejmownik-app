@@ -83,7 +83,7 @@ msgstr "no data"
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/RowAside/RowAside.tsx:8
 #: src/components/shared/SplitBar/SplitBar.tsx:85
-#: src/components/shared/Stat/Stat.tsx:16
+#: src/components/shared/Stat/Stat.tsx:37
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
 msgid "brak danych"
 msgstr "no data"
@@ -241,6 +241,7 @@ msgid "Krótki opis kluczowych pojęć z procesu legislacyjnego."
 msgstr "A short description of key terms from the legislative process."
 
 #: src/components/mps/MpProfileHeader/MpProfileHeader.tsx:51
+#: src/components/shared/Stat/Stat.tsx:86
 msgid "Ładowanie"
 msgstr "Loading"
 
@@ -269,8 +270,13 @@ msgid "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek Se
 msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bill there"
 
 #: src/components/shared/Fact/Fact.tsx:118
+#: src/components/shared/Stat/StatScale/StatScale.tsx:13
 msgid "na poziomie mediany"
 msgstr "at the median"
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:79
+msgid "Następne"
+msgstr "Next"
 
 #: src/pages/poslowie.tsx:77
 msgid "Nazwisko A–Ż"
@@ -362,12 +368,17 @@ msgid "Pokaż wszystkich ({totalCount})"
 msgstr "Show all ({totalCount})"
 
 #: src/components/shared/Fact/Fact.tsx:117
+#: src/components/shared/Stat/StatScale/StatScale.tsx:12
 msgid "poniżej mediany"
 msgstr "below the median"
 
 #: src/constants/education.ts:198
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:73
+msgid "Poprzednie"
+msgstr "Previous"
 
 #: src/pages/poslowie.tsx:100
 msgid "Posłowie"
@@ -382,10 +393,11 @@ msgid "Posłowie okręgu nr {constituencyNumber}"
 msgstr "MPs of constituency no. {constituencyNumber}"
 
 #: src/components/shared/Fact/Fact.tsx:116
+#: src/components/shared/Stat/StatScale/StatScale.tsx:11
 msgid "powyżej mediany"
 msgstr "above the median"
 
-#: src/components/shared/Stat/StepsBar/StepsBar.tsx:40
+#: src/components/shared/Stat/StepsBar/StepsBar.tsx:50
 msgid "poziom {current} z {total}"
 msgstr "level {current} of {total}"
 
@@ -634,6 +646,10 @@ msgstr "Amending the Constitution and the budget act have their own majorities a
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:35
 #~ msgid "Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "Find your constituency by town or an MP by surname."
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:67
+msgid "Zobacz więcej: {title}"
+msgstr "See more: {title}"
 
 #: src/constants/education.ts:83
 msgid "zwykle w komisji właściwej dla tematu projektu"

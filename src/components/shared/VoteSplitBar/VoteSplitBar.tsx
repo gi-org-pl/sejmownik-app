@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 import voteAbstainIcon from "@/assets/vectors/vote-abstain.svg";
-import voteCheckIcon from "@/assets/vectors/vote-check.svg";
-import voteCrossIcon from "@/assets/vectors/vote-cross.svg";
+import checkIcon from "@/assets/vectors/check.svg";
+import crossIcon from "@/assets/vectors/cross.svg";
 import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
@@ -35,12 +35,12 @@ const MARKERS: Record<
   { icon: string; maskSize: string; className: string }
 > = {
   for: {
-    icon: voteCheckIcon,
+    icon: checkIcon,
     maskSize: "16px 16px",
     className: "bg-gi-green text-white",
   },
   against: {
-    icon: voteCrossIcon,
+    icon: crossIcon,
     maskSize: "16px 16px",
     className: "bg-gi-red text-white",
   },
