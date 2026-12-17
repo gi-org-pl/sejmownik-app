@@ -15,7 +15,7 @@ const meta = {
   component: MpProfileTerms,
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "padded",
     docs: {
       description: {
         component: `
@@ -53,7 +53,7 @@ Sejm terms of an MP as overlapping circles; the current term is filled. Each cir
     },
     size: {
       description:
-        '`"large"` 40 px circles, `"small"` 32 px, `"responsive"` small on mobile and large from `md`.',
+        '`"large"` 40 px circles, `"small"` 32 px, `"responsive"` 40 px when they fit in the available width, shrinking towards 32 px when they do not (then the row scrolls).',
       control: "select",
       options: MP_PROFILE_TERMS_SIZES,
       table: {
@@ -104,7 +104,46 @@ export const Responsive: Story = {
     docs: {
       description: {
         story:
-          "Defaults: label above and small circles on mobile, label to the left and large circles from `md`. Resize the viewport to see the switch.",
+          "Defaults: label above on mobile and to the left from `md`; circles are 40 px when they fit and shrink towards 32 px only when the space is too narrow.",
+      },
+    },
+  },
+};
+
+export const ResponsiveTen: Story = {
+  args: {
+    labelPosition: "responsive",
+    size: "responsive",
+    terms: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Ten terms: 40 px while there is room; narrow the window to see them shrink.",
+      },
+    },
+  },
+};
+
+export const ResponsiveNarrow: Story = {
+  args: {
+    labelPosition: "top",
+    size: "responsive",
+    terms: EIGHT_TERMS,
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Eight terms in 240 px: the circles shrink to fit without scrolling.",
       },
     },
   },

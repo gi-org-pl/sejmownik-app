@@ -12,8 +12,6 @@ const currentMp: MpProfileHeaderReadyProps = {
   terms: [8, 9, 10],
 };
 
-const MOBILE = { viewport: { value: "mobile1" } };
-
 const meta: Meta<typeof MpProfileHeader> = {
   title: "Mps/MpProfileHeader",
   component: MpProfileHeader,
@@ -29,7 +27,7 @@ const meta: Meta<typeof MpProfileHeader> = {
     docs: {
       description: {
         component: `
-Header of an MP profile page: initials circle, name, club and terms with the current one marked. From \`md\` the club is a PartyLogo with its name; below \`md\` only the logo, in the corner of the circle. Presentational: the parent passes the data and the links.
+Header of an MP profile page: initials circle, name, club and terms with the current one marked. From \`md\` the club is a PartyLogo with its name; below \`md\` only the logo, in the corner of the circle. Presentational: the parent passes the data and the links. The layout follows the width: switch the viewport in the toolbar to see the mobile version.
 `,
       },
     },
@@ -41,24 +39,18 @@ Header of an MP profile page: initials circle, name, club and terms with the cur
 export default meta;
 type Story = StoryObj<typeof MpProfileHeader>;
 
-export const Desktop: Story = {};
+export const Default: Story = {};
 
-export const DesktopLoading: Story = {
+export const Loading: Story = {
   args: { loading: true },
-};
-
-export const Mobile: Story = {
-  args: { clubName: "Koalicja Obywatelska", clubHref: "/kluby/ko" },
-  globals: MOBILE,
-};
-
-export const MobileLoading: Story = {
-  args: { loading: true },
-  globals: MOBILE,
 };
 
 export const NoClub: Story = {
   args: { clubName: null, clubHref: null },
+};
+
+export const TenTerms: Story = {
+  args: { terms: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
 };
 
 export const NoTerms: Story = {
