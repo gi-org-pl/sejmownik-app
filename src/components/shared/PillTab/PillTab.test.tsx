@@ -35,6 +35,35 @@ describe("<PillTab />", () => {
     });
   });
 
+  describe("given variant inactive", () => {
+    it("renders a white pill with the light border", () => {
+      render(<PillTab label="Wszystkie" variant="inactive" />);
+
+      expect(screen.getByText("Wszystkie").parentElement).toHaveClass(
+        "bg-white",
+        "border-gi-primary/20",
+      );
+      expect(screen.getByText("Wszystkie").parentElement).not.toHaveClass(
+        "bg-transparent",
+        "border-gi-primary",
+      );
+    });
+  });
+
+  describe("given any variant", () => {
+    it.each([
+      "active",
+      "inactive",
+      "white",
+    ] as const)("renders the label in bold for variant %s", (variant) => {
+      render(<PillTab label="Wszystkie" variant={variant} />);
+
+      expect(screen.getByText("Wszystkie").parentElement).toHaveClass(
+        "font-bold",
+      );
+    });
+  });
+
   describe("given no onClick", () => {
     it("renders a non-interactive element that is not focusable", () => {
       render(<PillTab label="Projekt rządowy" variant="white" />);
@@ -93,6 +122,21 @@ describe("<PillTab />", () => {
       render(<PillTab label="Wszystkie" count={5} variant={variant} />);
 
       expect(screen.getByText("5")).toBeInTheDocument();
+    });
+  });
+
+  describe.each([
+    ["active", "text-white/70"],
+    ["inactive", "text-gi-primary/70"],
+    ["white", "text-gi-primary/70"],
+  ] as const)("given variant %s with a count", (variant, className) => {
+    it(`renders only the counter in ${className}`, () => {
+      render(<PillTab label="Wszystkie" count={20} variant={variant} />);
+
+      const counter = screen.getByText("20");
+
+      expect(counter).toHaveClass(className);
+      expect(counter.parentElement).not.toHaveClass(className);
     });
   });
 
