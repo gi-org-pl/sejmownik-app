@@ -82,6 +82,25 @@ describe("<SplitBar />", () => {
     });
   });
 
+  describe("given the default size", () => {
+    it("renders the large bar", () => {
+      renderSplitBar({ segments: ANSWERS });
+
+      expect(screen.getByTestId(IDS.bar)).toHaveClass("h-6");
+    });
+  });
+
+  describe("given size small", () => {
+    it("renders the small bar", () => {
+      renderSplitBar({ segments: ANSWERS, size: "small" });
+
+      const bar = screen.getByTestId(IDS.bar);
+
+      expect(bar).toHaveClass("h-4");
+      expect(bar).not.toHaveClass("h-6");
+    });
+  });
+
   describe("given the default legend", () => {
     it("renders SplitBarLegend with markers", () => {
       renderSplitBar({ segments: ANSWERS });

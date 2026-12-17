@@ -12,8 +12,11 @@ export type SplitBarSegment = {
   tone: SplitBarTone;
 };
 
+export type SplitBarSize = "large" | "small";
+
 export type SplitBarProps = {
   segments: SplitBarSegment[];
+  size?: SplitBarSize;
   legend?: SplitBarLegendVariant | "none";
   "aria-label"?: string;
 };
