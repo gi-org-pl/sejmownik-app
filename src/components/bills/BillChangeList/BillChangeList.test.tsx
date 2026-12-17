@@ -65,16 +65,6 @@ describe("<BillChangeList />", () => {
     });
   });
 
-  describe("given a heading level", () => {
-    it("renders the label at that level", () => {
-      renderList({ audiences: AUDIENCES, headingLevel: 4 });
-
-      expect(
-        screen.getByRole("heading", { level: 4, name: "Kogo dotyczy" }),
-      ).toBeInTheDocument();
-    });
-  });
-
   describe.each([
     ["no", undefined],
     ["empty", []],

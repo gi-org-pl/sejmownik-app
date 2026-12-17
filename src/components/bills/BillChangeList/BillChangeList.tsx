@@ -7,7 +7,6 @@ export const BillChangeList = ({
   paragraphs,
   audiences = [],
   showAiNote = true,
-  headingLevel = 3,
 }: BillChangeListProps) => {
   const texts = paragraphs.map((text) => text.trim()).filter(Boolean);
   const tags = audiences.filter(({ label }) => label.trim() !== "");
@@ -15,8 +14,6 @@ export const BillChangeList = ({
   if (texts.length === 0) {
     return null;
   }
-
-  const Heading = `h${headingLevel}` as const;
 
   return (
     <div className="flex flex-col gap-6">
@@ -32,9 +29,9 @@ export const BillChangeList = ({
       </div>
       {tags.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <Heading className="m-0 text-base leading-5 font-bold text-gi-primary">
+          <h3 className="m-0 text-base leading-5 font-bold text-gi-primary">
             <Trans>Kogo dotyczy</Trans>
-          </Heading>
+          </h3>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {tags.map(({ label, count }, index) => (
               <li key={`${index}-${label}`} className="flex max-w-full">

@@ -7,7 +7,7 @@ const PARAGRAPHS = [
 ];
 
 const AUDIENCES = [
-  { label: "Artyści zawodowi", count: 60_000 },
+  { label: "Artyści zawodowi" },
   { label: "Twórcy ludowi" },
   { label: "Instytucje kultury" },
   { label: "Zakład Ubezpieczeń Społecznych" },
@@ -48,12 +48,4 @@ export const OneParagraph: Story = {
 
 export const NoAudiences: Story = {
   args: { audiences: [] },
-};
-
-export const NoAiNote: Story = {
-  args: { showAiNote: false },
-};
-
-export const HeadingLevel4: Story = {
-  args: { headingLevel: 4 },
 };
