@@ -53,6 +53,10 @@ msgstr "{label}: no data"
 msgid "{name}, {part}"
 msgstr "{name}, {part}"
 
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:52
+msgid "{name}: {yes} za, {no} przeciw, {abstain} wstrzymał się, {absent} nie głosował"
+msgstr "{name}: {yes} for, {no} against, {abstain} abstained, {absent} did not vote"
+
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:19
 msgid "{questionCount, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytań}}"
 msgstr "{questionCount, plural, one {# question} other {# questions}}"
@@ -86,6 +90,7 @@ msgstr "no data"
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/RowAside/RowAside.tsx:8
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:45
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:43
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
@@ -136,7 +141,6 @@ msgstr "What does this mean?"
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Reading"
-
 
 #. Deadline of a future bill event, e.g. do 7 lis 2026
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:56
@@ -300,6 +304,10 @@ msgstr "Surname A–Z"
 msgid "Nazwisko Ż–A"
 msgstr "Surname Z–A"
 
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:22
+msgid "Nie głosował"
+msgstr "Did not vote"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:16
 msgid "vote-badge.absent"
@@ -460,6 +468,10 @@ msgstr "a recommendation to pass or reject it"
 msgid "przeciw"
 msgstr "against"
 
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:20
+msgid "Przeciw"
+msgstr "Against"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:14
 msgid "vote-badge.no"
@@ -484,6 +496,10 @@ msgstr "the adopted amendments"
 #: src/constants/education.ts:63
 msgid "Rada Ministrów"
 msgstr "Council of Ministers"
+
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:41
+msgid "Rozkład głosów na sali"
+msgstr "Votes in the chamber"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardStartLink/EducationQuizCardStartLink.tsx:31
 msgid "Rozpocznij"
@@ -623,6 +639,10 @@ msgstr "Sponsor:"
 msgid "Wróć"
 msgstr "Back"
 
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:21
+msgid "Wstrzymał się"
+msgstr "Abstained"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:15
 msgid "vote-badge.abstain"
@@ -660,6 +680,10 @@ msgstr "a simple majority is enough: more votes “for” than “against”"
 msgid "za"
 msgstr "for"
 
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:19
+msgid "Za"
+msgstr "For"
+
 #. js-lingui-explicit-id
 #: src/components/shared/VoteBadge/VoteBadge.constants.ts:13
 msgid "vote-badge.yes"
@@ -669,7 +693,7 @@ msgstr "Yes"
 msgid "Za: {forText}, Przeciw: {againstText}"
 msgstr "For: {forText}, Against: {againstText}"
 
-#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:97
+#: src/components/shared/VoteSplitBar/VoteSplitBar.tsx:91
 msgid "Za: {forText}, Przeciw: {againstText}, Wstrzymało się: {abstainText}, Nie głosowało: {absentText}"
 msgstr "For: {forText}, Against: {againstText}, Abstained: {abstainText}, Did not vote: {absentText}"
 
