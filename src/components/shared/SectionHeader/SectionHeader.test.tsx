@@ -16,7 +16,7 @@ const renderHeader = (props: SectionHeaderProps) =>
 
 describe("<SectionHeader />", () => {
   describe("given only a title", () => {
-    it("renders the title as an h1 with no buttons", () => {
+    it("renders the title as an h1 with no arrows", () => {
       renderHeader({ title: TITLE });
 
       expect(
@@ -44,38 +44,40 @@ describe("<SectionHeader />", () => {
     });
   });
 
-  describe("given navigation next", () => {
-    it('renders one "Następne" button', () => {
+  describe("given navigation single", () => {
+    it("renders one arrow button named after the title", () => {
       renderHeader({
         title: TITLE,
         level: 3,
-        navigation: { type: "next", onNext: vi.fn() },
+        navigation: { type: "single", onClick: vi.fn() },
       });
 
       expect(screen.getAllByRole("button")).toHaveLength(1);
       expect(
-        screen.getByRole("button", { name: "Następne" }),
+        screen.getByRole("button", { name: `Zobacz więcej: ${TITLE}` }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", { level: 3, name: TITLE }),
       ).toBeInTheDocument();
     });
 
-    it("calls onNext on click", () => {
-      const onNext = vi.fn();
+    it("calls onClick on click", () => {
+      const onClick = vi.fn();
 
-      renderHeader({ title: TITLE, navigation: { type: "next", onNext } });
-      fireEvent.click(screen.getByRole("button", { name: "Następne" }));
+      renderHeader({ title: TITLE, navigation: { type: "single", onClick } });
+      fireEvent.click(
+        screen.getByRole("button", { name: `Zobacz więcej: ${TITLE}` }),
+      );
 
-      expect(onNext).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledTimes(1);
     });
   });
 
-  describe("given navigation both", () => {
+  describe("given navigation carousel", () => {
     it('renders "Poprzednie" and "Następne" buttons in that order', () => {
       renderHeader({
         title: TITLE,
-        navigation: { type: "both", onPrevious: vi.fn(), onNext: vi.fn() },
+        navigation: { type: "carousel", onPrevious: vi.fn(), onNext: vi.fn() },
       });
 
       expect(
@@ -91,7 +93,7 @@ describe("<SectionHeader />", () => {
 
       renderHeader({
         title: TITLE,
-        navigation: { type: "both", onPrevious, onNext },
+        navigation: { type: "carousel", onPrevious, onNext },
       });
       fireEvent.click(screen.getByRole("button", { name: "Poprzednie" }));
       fireEvent.click(screen.getByRole("button", { name: "Następne" }));
@@ -103,7 +105,7 @@ describe("<SectionHeader />", () => {
     it("hides the chevrons from assistive technology", () => {
       renderHeader({
         title: TITLE,
-        navigation: { type: "both", onPrevious: vi.fn(), onNext: vi.fn() },
+        navigation: { type: "carousel", onPrevious: vi.fn(), onNext: vi.fn() },
       });
 
       for (const button of screen.getAllByRole("button")) {
@@ -119,7 +121,7 @@ describe("<SectionHeader />", () => {
       renderHeader({
         title: TITLE,
         navigation: {
-          type: "both",
+          type: "carousel",
           onPrevious,
           onNext: vi.fn(),
           previousDisabled: true,
@@ -135,12 +137,12 @@ describe("<SectionHeader />", () => {
     });
   });
 
-  describe("given nextDisabled with both arrows", () => {
+  describe("given nextDisabled", () => {
     it("disables only the next button", () => {
       renderHeader({
         title: TITLE,
         navigation: {
-          type: "both",
+          type: "carousel",
           onPrevious: vi.fn(),
           onNext: vi.fn(),
           nextDisabled: true,
@@ -149,17 +151,6 @@ describe("<SectionHeader />", () => {
 
       expect(screen.getByRole("button", { name: "Następne" })).toBeDisabled();
       expect(screen.getByRole("button", { name: "Poprzednie" })).toBeEnabled();
-    });
-  });
-
-  describe("given nextDisabled", () => {
-    it("disables the next button", () => {
-      renderHeader({
-        title: TITLE,
-        navigation: { type: "next", onNext: vi.fn(), nextDisabled: true },
-      });
-
-      expect(screen.getByRole("button", { name: "Następne" })).toBeDisabled();
     });
   });
 
@@ -173,7 +164,7 @@ describe("<SectionHeader />", () => {
     it("renders nothing for a blank title", () => {
       const { container } = renderHeader({
         title: "  ",
-        navigation: { type: "next", onNext: vi.fn() },
+        navigation: { type: "single", onClick: vi.fn() },
       });
 
       expect(container).toBeEmptyDOMElement();

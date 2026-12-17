@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { ArrowButton } from "@/components/shared/ArrowButton/ArrowButton";
 import chevronRightIcon from "@/assets/icons/chevron-right.svg";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import {
@@ -60,20 +61,27 @@ export const SectionHeader = ({
     <div className="flex w-full min-w-0 items-start justify-between gap-4">
       <div className="min-w-0">{heading}</div>
       <div className="flex shrink-0 gap-2">
-        {navigation.type === "both" ? (
-          <Arrow
-            direction="previous"
-            label={t`Poprzednie`}
-            disabled={navigation.previousDisabled}
-            onClick={navigation.onPrevious}
+        {navigation.type === "single" ? (
+          <ArrowButton
+            onClick={navigation.onClick}
+            label={t`Zobacz więcej: ${title}`}
           />
-        ) : null}
-        <Arrow
-          direction="next"
-          label={t`Następne`}
-          disabled={navigation.nextDisabled}
-          onClick={navigation.onNext}
-        />
+        ) : (
+          <>
+            <Arrow
+              direction="previous"
+              label={t`Poprzednie`}
+              disabled={navigation.previousDisabled}
+              onClick={navigation.onPrevious}
+            />
+            <Arrow
+              direction="next"
+              label={t`Następne`}
+              disabled={navigation.nextDisabled}
+              onClick={navigation.onNext}
+            />
+          </>
+        )}
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
 export type SectionHeaderNavigation =
   | { type: "none" }
-  | { type: "next"; onNext: () => void; nextDisabled?: boolean }
+  | { type: "single"; onClick: () => void }
   | {
-      type: "both";
+      type: "carousel";
       onPrevious: () => void;
       onNext: () => void;
       previousDisabled?: boolean;

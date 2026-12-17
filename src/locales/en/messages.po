@@ -272,7 +272,7 @@ msgstr "at a sitting of the Sejm also when the Marshal of the Sejm refers the bi
 msgid "na poziomie mediany"
 msgstr "at the median"
 
-#: src/components/shared/SectionHeader/SectionHeader.tsx:73
+#: src/components/shared/SectionHeader/SectionHeader.tsx:79
 msgid "Następne"
 msgstr "Next"
 
@@ -373,7 +373,7 @@ msgstr "below the median"
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "an amendment the Sejm does not reject becomes part of the act"
 
-#: src/components/shared/SectionHeader/SectionHeader.tsx:66
+#: src/components/shared/SectionHeader/SectionHeader.tsx:73
 msgid "Poprzednie"
 msgstr "Previous"
 
@@ -642,6 +642,10 @@ msgstr "Amending the Constitution and the budget act have their own majorities a
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:35
 #~ msgid "Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "Find your constituency by town or an MP by surname."
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:67
+msgid "Zobacz więcej: {title}"
+msgstr "See more: {title}"
 
 #: src/constants/education.ts:83
 msgid "zwykle w komisji właściwej dla tematu projektu"

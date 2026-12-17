@@ -272,7 +272,7 @@ msgstr "na posiedzeniu Sejmu także wtedy, gdy tak skieruje projekt Marszałek S
 msgid "na poziomie mediany"
 msgstr "na poziomie mediany"
 
-#: src/components/shared/SectionHeader/SectionHeader.tsx:73
+#: src/components/shared/SectionHeader/SectionHeader.tsx:79
 msgid "Następne"
 msgstr "Następne"
 
@@ -373,7 +373,7 @@ msgstr "poniżej mediany"
 msgid "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 msgstr "poprawka, której Sejm nie odrzuci, wchodzi do ustawy"
 
-#: src/components/shared/SectionHeader/SectionHeader.tsx:66
+#: src/components/shared/SectionHeader/SectionHeader.tsx:73
 msgid "Poprzednie"
 msgstr "Poprzednie"
 
@@ -642,6 +642,10 @@ msgstr "Zmiana Konstytucji oraz ustawa budżetowa mają własne większości i t
 #: src/components/mps/MpsPageHeader/MpsPageHeader.tsx:35
 #~ msgid "Znajdź swój okręg po miejscowości albo posła po nazwisku."
 #~ msgstr "Znajdź swój okręg po miejscowości albo posła po nazwisku."
+
+#: src/components/shared/SectionHeader/SectionHeader.tsx:67
+msgid "Zobacz więcej: {title}"
+msgstr "Zobacz więcej: {title}"
 
 #: src/constants/education.ts:83
 msgid "zwykle w komisji właściwej dla tematu projektu"
