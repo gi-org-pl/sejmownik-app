@@ -7,7 +7,6 @@ export type TimelineState =
 
 export type TimelineMarkerGlyph = {
   iconUrl: string;
-  maskSizeClassName: string;
 };
 
 export type TimelineMarkerConfig = {

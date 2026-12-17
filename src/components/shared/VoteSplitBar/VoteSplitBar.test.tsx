@@ -87,8 +87,8 @@ describe("<VoteSplitBar />", () => {
 
   describe("given each result", () => {
     it.each([
-      ["tick", "for", "vote-check"],
-      ["cross", "against", "vote-cross"],
+      ["tick", "for", "check.svg"],
+      ["cross", "against", "cross.svg"],
       ["abstention", "abstain", "vote-abstain"],
     ] as const)('renders the %s marker for "%s"', (_, result, icon) => {
       renderBar({ result });

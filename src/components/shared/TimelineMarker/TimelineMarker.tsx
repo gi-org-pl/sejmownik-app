@@ -31,7 +31,7 @@ export const TimelineMarker = ({ state }: TimelineMarkerProps) => {
       {glyph ? (
         <span
           data-testid={TIMELINE_MARKER_TEST_IDS.glyph}
-          className={`${ICON_MASK_CLASS_NAME} size-full text-white ${glyph.maskSizeClassName}`}
+          className={`${ICON_MASK_CLASS_NAME} size-full mask-size-[12px_10px] text-white`}
           style={getIconMaskStyle(glyph.iconUrl)}
         />
       ) : null}

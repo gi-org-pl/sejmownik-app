@@ -1,5 +1,5 @@
-import timelineCheckIcon from "@/assets/icons/timeline-check.svg";
-import timelineCrossIcon from "@/assets/icons/timeline-cross.svg";
+import checkIcon from "@/assets/vectors/check.svg";
+import crossIcon from "@/assets/vectors/cross.svg";
 import type {
   TimelineMarkerConfig,
   TimelineMarkerGlyph,
@@ -20,15 +20,9 @@ export const TIMELINE_STATES: TimelineState[] = [
   "votedFor",
 ];
 
-const CHECK_GLYPH: TimelineMarkerGlyph = {
-  iconUrl: timelineCheckIcon,
-  maskSizeClassName: "mask-size-[12px_9px]",
-};
+const CHECK_GLYPH: TimelineMarkerGlyph = { iconUrl: checkIcon };
 
-const CROSS_GLYPH: TimelineMarkerGlyph = {
-  iconUrl: timelineCrossIcon,
-  maskSizeClassName: "mask-size-[9px_9px]",
-};
+const CROSS_GLYPH: TimelineMarkerGlyph = { iconUrl: crossIcon };
 
 export const TIMELINE_MARKER_CONFIG: Record<
   TimelineState,

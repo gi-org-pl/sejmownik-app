@@ -58,9 +58,9 @@ describe("<TimelineMarker />", () => {
   });
 
   describe.each([
-    ["done", "timeline-check"],
-    ["votedFor", "timeline-check"],
-    ["rejected", "timeline-cross"],
+    ["done", "check.svg"],
+    ["votedFor", "check.svg"],
+    ["rejected", "cross.svg"],
   ] as const)("given state %s", (state, icon) => {
     it(`draws the ${icon} icon`, () => {
       render(<TimelineMarker state={state} />);
