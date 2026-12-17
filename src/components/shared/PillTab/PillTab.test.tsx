@@ -35,6 +35,31 @@ describe("<PillTab />", () => {
     });
   });
 
+  describe("given variant inactive", () => {
+    it("renders a white pill with the light border", () => {
+      render(<PillTab label="Wszystkie" variant="inactive" />);
+
+      expect(screen.getByText("Wszystkie").parentElement).toHaveClass(
+        "bg-white",
+        "border-gi-primary/20",
+      );
+    });
+  });
+
+  describe("given any variant", () => {
+    it.each([
+      "active",
+      "inactive",
+      "white",
+    ] as const)("renders the label in bold (%s)", (variant) => {
+      render(<PillTab label="Wszystkie" variant={variant} />);
+
+      expect(screen.getByText("Wszystkie").parentElement).toHaveClass(
+        "font-bold",
+      );
+    });
+  });
+
   describe("given no onClick", () => {
     it("renders a non-interactive element that is not focusable", () => {
       render(<PillTab label="Projekt rządowy" variant="white" />);
@@ -65,6 +90,19 @@ describe("<PillTab />", () => {
       expect(
         screen.getByRole("button", { name: "Wszystkie, 20" }),
       ).toHaveTextContent("Wszystkie, 20");
+    });
+
+    it.each([
+      ["active", "text-white/50"],
+      ["inactive", "text-gi-primary/50"],
+      ["white", "text-gi-primary/50"],
+    ] as const)("renders the %s counter in %s", (variant, className) => {
+      render(<PillTab label="Wszystkie" count={20} variant={variant} />);
+
+      const counter = screen.getByText("20");
+
+      expect(counter).toHaveClass(className);
+      expect(counter.parentElement).not.toHaveClass(className);
     });
 
     it("groups thousands with a space", () => {
