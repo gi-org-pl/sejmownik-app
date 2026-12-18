@@ -29,6 +29,10 @@ msgstr "{absent, plural, one {did not vote} other {did not vote}}"
 msgid "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
 msgstr "{abstain, plural, one {abstained} other {abstained}}"
 
+#: src/components/bills/BillTopicTile/BillTopicTile.tsx:16
+msgid "{billsCount, plural, one {# ustawa} few {# ustawy} many {# ustaw} other {# ustawy}}"
+msgstr "{billsCount, plural, one {# bill} other {# bills}}"
+
 #: src/utils/mps/formatMpCount.ts:4
 msgid "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
 msgstr "{count, plural, one {# MP} other {# MPs}}"
@@ -84,6 +88,10 @@ msgstr "{roman} term, current"
 #: src/components/votings/VoteHero/VoteHero.tsx:53
 msgid "{sittingNumber}. posiedzenie Sejmu"
 msgstr "Sejm sitting no. {sittingNumber}"
+
+#: src/components/bills/BillTopicTile/BillTopicTile.tsx:23
+msgid "{topic}, {countLabel}"
+msgstr "{topic}, {countLabel}"
 
 #: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
