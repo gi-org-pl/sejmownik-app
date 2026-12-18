@@ -1,18 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
-import documentIcon from "@/assets/icons/document.svg";
-import flagIcon from "@/assets/icons/flag.svg";
-import speechIcon from "@/assets/icons/speech.svg";
-import usersIcon from "@/assets/icons/users.svg";
-import { ICON_MASK_CLASS_NAME } from "@/constants/icon";
+import billsIcon from "@/assets/vectors/bills-icon.svg";
+import { LINK_ICON_MASK_CLASS_NAME } from "@/constants/icon";
 import { getIconMaskStyle } from "@/utils/style/getIconMaskStyle";
 import { BillTopicTile } from "./BillTopicTile";
 import type { BillTopicTileProps } from "./BillTopicTile.types";
 
-const topicIcon = (iconUrl: string) => (
+const topicIcon = (
   <span
-    className={`${ICON_MASK_CLASS_NAME} mask-contain forced-colors:bg-[color:LinkText]`}
-    style={getIconMaskStyle(iconUrl)}
+    className={`${LINK_ICON_MASK_CLASS_NAME} mask-contain`}
+    style={getIconMaskStyle(billsIcon)}
   />
 );
 
@@ -20,44 +17,44 @@ const TOPICS: BillTopicTileProps[] = [
   {
     topic: "Podatki i finanse",
     billsCount: 128,
-    icon: topicIcon(documentIcon),
+    icon: topicIcon,
     href: "/ustawy?temat=podatki-i-finanse",
   },
   {
     topic: "Zdrowie",
     billsCount: 64,
-    icon: topicIcon(usersIcon),
+    icon: topicIcon,
     href: "/ustawy?temat=zdrowie",
   },
   {
     topic: "Edukacja i nauka",
     billsCount: 37,
-    icon: topicIcon(speechIcon),
+    icon: topicIcon,
     href: "/ustawy?temat=edukacja-i-nauka",
   },
   {
-    topic: "Obronność",
+    topic: "Bezpieczeństwo",
     billsCount: 21,
-    icon: topicIcon(flagIcon),
-    href: "/ustawy?temat=obronnosc",
+    icon: topicIcon,
+    href: "/ustawy?temat=bezpieczenstwo",
   },
   {
     topic: "Rolnictwo",
     billsCount: 1,
-    icon: topicIcon(documentIcon),
+    icon: topicIcon,
     href: "/ustawy?temat=rolnictwo",
   },
   {
-    topic: "Kultura",
+    topic: "Kultura i sport",
     billsCount: 0,
-    icon: topicIcon(speechIcon),
-    href: "/ustawy?temat=kultura",
+    icon: topicIcon,
+    href: "/ustawy?temat=kultura-i-sport",
   },
   {
-    topic: "Sport",
+    topic: "Ochrona zdrowia psychicznego dzieci i młodzieży",
     billsCount: null,
-    icon: topicIcon(flagIcon),
-    href: "/ustawy?temat=sport",
+    icon: topicIcon,
+    href: "/ustawy?temat=zdrowie-psychiczne",
   },
 ];
 
@@ -70,7 +67,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Topic tile on the bills page: icon, topic name and the number of bills with Polish plural forms. The whole tile is one link. `billsCount: null` hides the count, `0` shows "0 ustaw". The grid belongs to the page. Story icons are placeholders until the AdditionalIcons set exists.',
+          'Topic tile on the bills page: icon, topic name and the number of bills with Polish plural forms. The whole tile is one link. `billsCount: null` hides the count, `0` shows "0 ustaw". The grid belongs to the page. Stories use one placeholder icon until the AdditionalIcons set exists; the parent passes a symbol without padding, the tile sizes it to 20 px.',
       },
     },
   },
@@ -127,7 +124,7 @@ export const LongTopic: Story = {
 
 export const Grid: Story = {
   render: () => (
-    <ul className="m-0 grid list-none grid-cols-4 gap-4 p-0">
+    <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
       {TOPICS.map((topic) => (
         <li key={topic.href}>
           <BillTopicTile {...topic} />
