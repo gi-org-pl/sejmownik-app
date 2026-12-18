@@ -21,11 +21,11 @@ msgstr "(opens sejm.gov.pl in a new tab)"
 #~ msgid "{0} kadencja, obecna"
 #~ msgstr "{0} term, current"
 
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:66
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:65
 msgid "{absent, plural, one {nie głosował} other {nie głosowało}}"
 msgstr "{absent, plural, one {did not vote} other {did not vote}}"
 
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:57
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:56
 msgid "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
 msgstr "{abstain, plural, one {abstained} other {abstained}}"
 
@@ -36,6 +36,10 @@ msgstr "{count, plural, one {# MP} other {# MPs}}"
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:22
 #~ msgid "{count} · także głosy oddane za granicą"
 #~ msgstr "{count} · including votes cast abroad"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:63
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:30
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
@@ -76,6 +80,10 @@ msgstr "{roman} term"
 #: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:60
 msgid "{roman} kadencja, obecna"
 msgstr "{roman} term, current"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:53
+msgid "{sittingNumber}. posiedzenie Sejmu"
+msgstr "Sejm sitting no. {sittingNumber}"
 
 #: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -204,6 +212,10 @@ msgstr "Where it takes place"
 #: src/pages/poslowie.tsx:92
 #~ msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 #~ msgstr "Votes: share of all votes held in this term"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:57
+msgid "Głosowanie nr {votingNumber}"
+msgstr "Vote no. {votingNumber}"
 
 #: src/constants/education.ts:143
 msgid "Głosowanie w Sejmie"
@@ -490,7 +502,7 @@ msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "a recommendation to pass or reject it"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:44
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:51
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:50
 msgid "przeciw"
 msgstr "against"
 
@@ -546,6 +558,14 @@ msgstr "The Sejm rejects an amendment or a motion to reject only by an absolute 
 #: src/constants/education.ts:255
 msgid "Sejm odrzuca weto większością 3/5 głosów w obecności co najmniej 230 posłów"
 msgstr "The Sejm overrides the veto by a 3/5 majority with at least 230 MPs present"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:47
+msgid "Sejm odrzucił ustawę"
+msgstr "The Sejm rejected the act"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:47
+msgid "Sejm przyjął ustawę"
+msgstr "The Sejm passed the act"
 
 #: src/constants/education.ts:61
 #: src/constants/education.ts:168
@@ -703,7 +723,7 @@ msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw
 msgstr "a simple majority is enough: more votes “for” than “against”"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:43
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:45
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:44
 msgid "za"
 msgstr "for"
 

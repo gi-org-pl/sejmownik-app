@@ -21,11 +21,11 @@ msgstr "(otwiera się w nowej karcie na sejm.gov.pl)"
 #~ msgid "{0} kadencja, obecna"
 #~ msgstr "{0} kadencja, obecna"
 
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:66
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:65
 msgid "{absent, plural, one {nie głosował} other {nie głosowało}}"
 msgstr "{absent, plural, one {nie głosował} other {nie głosowało}}"
 
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:57
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:56
 msgid "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
 msgstr "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
 
@@ -36,6 +36,10 @@ msgstr "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other
 #: src/components/mps/ConstituencySummary/ConstituencySummary.tsx:22
 #~ msgid "{count} · także głosy oddane za granicą"
 #~ msgstr "{count} · także głosy oddane za granicą"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:63
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:30
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
@@ -76,6 +80,10 @@ msgstr "{roman} kadencja"
 #: src/components/mps/MpProfileTerms/MpProfileTerms.tsx:60
 msgid "{roman} kadencja, obecna"
 msgstr "{roman} kadencja, obecna"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:53
+msgid "{sittingNumber}. posiedzenie Sejmu"
+msgstr "{sittingNumber}. posiedzenie Sejmu"
 
 #: src/components/mps/MpsList/MpsList.tsx:117
 msgid "{totalCount, plural, one {# poseł} few {# posłowie} many {# posłów} other {# posła}}"
@@ -204,6 +212,10 @@ msgstr "Gdzie się odbywa"
 #: src/pages/poslowie.tsx:92
 #~ msgid "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
 #~ msgstr "Głosowania: udział we wszystkich głosowaniach w tej kadencji"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:57
+msgid "Głosowanie nr {votingNumber}"
+msgstr "Głosowanie nr {votingNumber}"
 
 #: src/constants/education.ts:143
 msgid "Głosowanie w Sejmie"
@@ -490,7 +502,7 @@ msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "propozycję uchwalenia albo odrzucenia"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:44
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:51
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:50
 msgid "przeciw"
 msgstr "przeciw"
 
@@ -546,6 +558,14 @@ msgstr "Sejm odrzuca poprawkę albo wniosek o odrzucenie tylko bezwzględną wi�
 #: src/constants/education.ts:255
 msgid "Sejm odrzuca weto większością 3/5 głosów w obecności co najmniej 230 posłów"
 msgstr "Sejm odrzuca weto większością 3/5 głosów w obecności co najmniej 230 posłów"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:47
+msgid "Sejm odrzucił ustawę"
+msgstr "Sejm odrzucił ustawę"
+
+#: src/components/votings/VoteHero/VoteHero.tsx:47
+msgid "Sejm przyjął ustawę"
+msgstr "Sejm przyjął ustawę"
 
 #: src/constants/education.ts:61
 #: src/constants/education.ts:168
@@ -703,7 +723,7 @@ msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw
 msgstr "wystarcza zwykła większość: więcej głosów „za” niż „przeciw”"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:43
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:45
+#: src/components/votings/ClubVoteList/ClubVoteList.tsx:44
 msgid "za"
 msgstr "za"
 
