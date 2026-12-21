@@ -118,13 +118,13 @@ const LONG_TEXT =
   "Sprawozdawczyni komisji nadzwyczajnej do spraw zmian w kodyfikacjach";
 
 const meta: Meta<RowAsideStoryArgs> = {
-  title: "Shared/RowAside",
+  title: "Shared/Rows/RowAside",
   component: RowAside,
   parameters: {
     docs: {
       description: {
         component: `
-Right-hand column of a list row, passed into \`RowBase\` \`end\`. Three variants: \`icon\` (icon and text in a fixed 180px column), \`twoLines\` (bold text and a note, fixed 180px, both wrap) and \`value\` (value and note, right-aligned, width follows the content). \`note\` is optional; without it only the first line is shown. Empty or blank \`text\` renders "brak danych". The icon is decorative and hidden from assistive tech.
+Right-hand column of a list row, passed into \`RowBase\` \`end\`. Two variants, both in a fixed 180px column, left-aligned: \`icon\` (icon and text; status, vote, attendance, speech kind) and \`twoLines\` (bold value and a note; stage, role, amount, contact). \`note\` is optional; without it only the first line is shown. Empty or blank \`text\` renders "brak danych". The icon is decorative and hidden from assistive tech.
 
 In the \`Icon\` story pick what the aside represents in \`iconGroup\`, then the icon of that group.
 `,
@@ -136,7 +136,7 @@ In the \`Icon\` story pick what the aside represents in \`iconGroup\`, then the 
   argTypes: {
     variant: {
       control: "inline-radio",
-      options: ["icon", "twoLines", "value"],
+      options: ["icon", "twoLines"],
     },
     icon: { table: { disable: true } },
     iconGroup: {
@@ -180,11 +180,11 @@ export const Icon: Story = {
 };
 
 export const TwoLines: Story = {
-  args: { variant: "twoLines", text: "Za", note: "sprawozdawczyni" },
+  args: { variant: "twoLines", text: "Uchwalona przez Sejm" },
 };
 
-export const Value: Story = {
-  args: { variant: "value", text: "Za", note: "sprawozdawczyni" },
+export const TwoLinesWithNote: Story = {
+  args: { variant: "twoLines", text: "11 600 zł", note: "miesięcznie" },
 };
 
 export const Examples: Story = {
@@ -300,15 +300,8 @@ export const LongText: Story = {
         text={LONG_TEXT}
       />
       <RowAside variant="twoLines" text={LONG_TEXT} note={LONG_TEXT} />
-      <div className="w-60">
-        <RowAside variant="value" text={LONG_TEXT} note={LONG_TEXT} />
-      </div>
     </div>
   ),
-};
-
-export const NoNote: Story = {
-  args: { variant: "value", text: "11 z 12 posiedzeń" },
 };
 
 export const EmptyText: Story = {

@@ -1,8 +1,24 @@
 import type { ReactNode } from "react";
 
-export type RowBaseProps = {
+export type RowBaseSize = "large" | "small";
+
+export type RowBaseDate = {
+  day: string;
+  caption: string;
+};
+
+type RowBaseCommonProps = {
   title: string;
-  value?: string;
+  href?: string;
+  date?: RowBaseDate;
+  tags?: string[];
+  tagsStart?: ReactNode;
   end?: ReactNode;
   as?: "li" | "div";
-} & ({ tags?: string[]; caption?: never } | { caption: string; tags?: never });
+};
+
+export type RowBaseProps = RowBaseCommonProps &
+  (
+    | { size?: "large"; description?: string }
+    | { size: "small"; description?: never }
+  );
