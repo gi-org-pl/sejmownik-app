@@ -113,8 +113,8 @@ msgstr "brak danych"
 #: src/components/mps/MpCard/MpCard.tsx:64
 #: src/components/shared/Fact/Fact.tsx:91
 #: src/components/shared/Fact/Fact.tsx:132
+#: src/components/shared/ListRowStatus/ListRowStatus.tsx:7
 #: src/components/shared/ReportRow/ReportRow.tsx:57
-#: src/components/shared/RowAside/RowAside.tsx:8
 #: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:44
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:43

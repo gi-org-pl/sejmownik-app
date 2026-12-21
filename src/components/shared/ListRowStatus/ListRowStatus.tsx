@@ -1,8 +1,8 @@
 import { Trans } from "@lingui/react/macro";
 import { isBlank } from "@/utils/text/isBlank";
-import type { RowAsideProps } from "./RowAside.types";
+import type { ListRowStatusProps } from "./ListRowStatus.types";
 
-export const RowAside = (props: RowAsideProps) => {
+export const ListRowStatus = (props: ListRowStatusProps) => {
   const { variant, text, note } = props;
   const content = isBlank(text) ? <Trans>brak danych</Trans> : text;
   const noteLine = isBlank(note) ? null : (

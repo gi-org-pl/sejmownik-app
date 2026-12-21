@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { AppearanceKindIcon } from "../AppearanceKindIcon/AppearanceKindIcon";
 import { InterpellationStatusIcon } from "../InterpellationStatusIcon/InterpellationStatusIcon";
 import { VoteIcon } from "../VoteIcon/VoteIcon";
-import { RowAside } from "./RowAside";
+import { ListRowStatus } from "./ListRowStatus";
 
 type IconOption = { label: string; icon: ReactNode };
 
@@ -82,7 +82,8 @@ type StoryIconArgs = {
   interpellationStatusIcon?: keyof typeof ICON_GROUPS.interpellationStatus.icons;
 };
 
-type RowAsideStoryArgs = ComponentProps<typeof RowAside> & StoryIconArgs;
+type ListRowStatusStoryArgs = ComponentProps<typeof ListRowStatus> &
+  StoryIconArgs;
 
 const ICON_ARG_BY_GROUP = {
   vote: "voteIcon",
@@ -117,14 +118,14 @@ const getStoryIcon = (args: StoryIconArgs) => {
 const LONG_TEXT =
   "Sprawozdawczyni komisji nadzwyczajnej do spraw zmian w kodyfikacjach";
 
-const meta: Meta<RowAsideStoryArgs> = {
-  title: "Shared/Rows/RowAside",
-  component: RowAside,
+const meta: Meta<ListRowStatusStoryArgs> = {
+  title: "Shared/Rows/ListRowStatus",
+  component: ListRowStatus,
   parameters: {
     docs: {
       description: {
         component: `
-Right-hand column of a list row, passed into \`RowBase\` \`end\`. Two variants, both in a fixed 180px column, left-aligned: \`icon\` (icon and text; status, vote, attendance, speech kind) and \`twoLines\` (bold value and a note; stage, role, amount, contact). \`note\` is optional; without it only the first line is shown. Empty or blank \`text\` renders "brak danych". The icon is decorative and hidden from assistive tech.
+Right-hand column of a list row, passed into \`ListRow\` \`end\`. Two variants, both in a fixed 180px column, left-aligned: \`icon\` (icon and text; status, vote, attendance, speech kind) and \`twoLines\` (bold value and a note; stage, role, amount, contact). \`note\` is optional; without it only the first line is shown. Empty or blank \`text\` renders "brak danych". The icon is decorative and hidden from assistive tech.
 
 In the \`Icon\` story pick what the aside represents in \`iconGroup\`, then the icon of that group.
 `,
@@ -161,19 +162,19 @@ In the \`Icon\` story pick what the aside represents in \`iconGroup\`, then the 
   },
   render: ({ variant, text, note, ...iconArgs }) =>
     variant === "icon" ? (
-      <RowAside
+      <ListRowStatus
         variant="icon"
         icon={getStoryIcon(iconArgs)}
         text={text}
         note={note}
       />
     ) : (
-      <RowAside variant={variant} text={text} note={note} />
+      <ListRowStatus variant={variant} text={text} note={note} />
     ),
 };
 
 export default meta;
-type Story = StoryObj<RowAsideStoryArgs>;
+type Story = StoryObj<ListRowStatusStoryArgs>;
 
 export const Icon: Story = {
   args: { variant: "icon", text: "Za" },
@@ -193,18 +194,22 @@ export const Examples: Story = {
       <section className="flex flex-col gap-2">
         <p className="m-0 text-sm text-gi-dark-gray">Głos (MPVotingRow)</p>
         <div className="flex flex-wrap gap-12">
-          <RowAside variant="icon" icon={<VoteIcon vote="yes" />} text="Za" />
-          <RowAside
+          <ListRowStatus
+            variant="icon"
+            icon={<VoteIcon vote="yes" />}
+            text="Za"
+          />
+          <ListRowStatus
             variant="icon"
             icon={<VoteIcon vote="no" />}
             text="Przeciw"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<VoteIcon vote="abstain" />}
             text="Wstrzymał się"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<VoteIcon vote="absent" />}
             text="Nie głosował"
@@ -216,22 +221,22 @@ export const Examples: Story = {
           Rodzaj wystąpienia (SpeechRow v2)
         </p>
         <div className="flex flex-wrap gap-12">
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<AppearanceKindIcon kind="debate" />}
             text="Debata"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<AppearanceKindIcon kind="statement" />}
             text="Oświadczenie"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<AppearanceKindIcon kind="question" />}
             text="Pytanie"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<AppearanceKindIcon kind="procedural" />}
             text="Sprawa formalna"
@@ -243,12 +248,12 @@ export const Examples: Story = {
           Obecność (CommitteeMeetingRow)
         </p>
         <div className="flex flex-wrap gap-12">
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<VoteIcon vote="yes" />}
             text="Obecna"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<VoteIcon vote="no" />}
             text="Nieobecna"
@@ -260,27 +265,27 @@ export const Examples: Story = {
           Status interpelacji (InterpellationRow)
         </p>
         <div className="flex flex-wrap gap-12">
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<InterpellationStatusIcon status="positive" />}
             text="Odpowiedź udzielona"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<InterpellationStatusIcon status="partial" />}
             text="Odpowiedź częściowa"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<InterpellationStatusIcon status="negative" />}
             text="Odmowa odpowiedzi"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<InterpellationStatusIcon status="pending" />}
             text="Zostało 9 dni"
           />
-          <RowAside
+          <ListRowStatus
             variant="icon"
             icon={<InterpellationStatusIcon status="overdue" />}
             text="Po terminie o 29 dni"
@@ -294,12 +299,12 @@ export const Examples: Story = {
 export const LongText: Story = {
   render: () => (
     <div className="flex flex-wrap gap-12">
-      <RowAside
+      <ListRowStatus
         variant="icon"
         icon={<AppearanceKindIcon kind="procedural" />}
         text={LONG_TEXT}
       />
-      <RowAside variant="twoLines" text={LONG_TEXT} note={LONG_TEXT} />
+      <ListRowStatus variant="twoLines" text={LONG_TEXT} note={LONG_TEXT} />
     </div>
   ),
 };

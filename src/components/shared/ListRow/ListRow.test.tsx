@@ -1,12 +1,12 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import type { MockInstance } from "vitest";
-import { RowBase } from "./RowBase";
+import { ListRow } from "./ListRow";
 import {
-  ROW_BASE_CONTENT_GAP_CLASS_NAMES,
-  ROW_BASE_TITLE_CLASS_NAMES,
-} from "./RowBase.constants";
-import type { RowBaseProps } from "./RowBase.types";
+  LIST_ROW_CONTENT_GAP_CLASS_NAMES,
+  LIST_ROW_TITLE_CLASS_NAMES,
+} from "./ListRow.constants";
+import type { ListRowProps } from "./ListRow.types";
 
 const TITLE = "Interpelacja nr 1234 w sprawie dostępności leków";
 const DESCRIPTION = "Projekt skraca czas oczekiwania na decyzję o refundacji.";
@@ -17,11 +17,11 @@ const TAGS_START_TEXT = "Wnioskodawca: Rada Ministrów";
 const TAGS_START = <span>{TAGS_START_TEXT}</span>;
 const HREF = "/glosowania/104";
 
-const renderRow = (props: RowBaseProps) =>
+const renderRow = (props: ListRowProps) =>
   render(
     <MemoryRouter>
       <ul>
-        <RowBase {...props} />
+        <ListRow {...props} />
       </ul>
     </MemoryRouter>,
   );
@@ -36,7 +36,7 @@ const getTagTexts = () =>
 const isBefore = (first: Element, second: Element) =>
   first.compareDocumentPosition(second) === Node.DOCUMENT_POSITION_FOLLOWING;
 
-describe("<RowBase />", () => {
+describe("<ListRow />", () => {
   let warn: MockInstance<typeof console.warn>;
 
   beforeEach(() => {
@@ -74,10 +74,10 @@ describe("<RowBase />", () => {
       renderRow({ title: TITLE });
 
       expect(screen.getByText(TITLE)).toHaveClass(
-        ...ROW_BASE_TITLE_CLASS_NAMES.large.split(" "),
+        ...LIST_ROW_TITLE_CLASS_NAMES.large.split(" "),
       );
       expect(screen.getByText(TITLE).parentElement).toHaveClass(
-        ROW_BASE_CONTENT_GAP_CLASS_NAMES.large,
+        LIST_ROW_CONTENT_GAP_CLASS_NAMES.large,
       );
     });
 
@@ -94,10 +94,10 @@ describe("<RowBase />", () => {
       renderRow({ title: TITLE, size: "small", tags: TAGS });
 
       expect(screen.getByText(TITLE)).toHaveClass(
-        ...ROW_BASE_TITLE_CLASS_NAMES.small.split(" "),
+        ...LIST_ROW_TITLE_CLASS_NAMES.small.split(" "),
       );
       expect(screen.getByText(TITLE).parentElement).toHaveClass(
-        ROW_BASE_CONTENT_GAP_CLASS_NAMES.small,
+        LIST_ROW_CONTENT_GAP_CLASS_NAMES.small,
       );
     });
 
@@ -106,7 +106,7 @@ describe("<RowBase />", () => {
         title: TITLE,
         size: "small",
         description: DESCRIPTION,
-      } as unknown as RowBaseProps;
+      } as unknown as ListRowProps;
 
       renderRow(props);
 
@@ -197,7 +197,7 @@ describe("<RowBase />", () => {
   });
 
   describe("given no tags", () => {
-    it.each<RowBaseProps>([
+    it.each<ListRowProps>([
       { title: TITLE },
       { title: TITLE, tags: [] },
       { title: TITLE, tags: ["", "   "] },
@@ -249,7 +249,7 @@ describe("<RowBase />", () => {
 
   describe('given as="div"', () => {
     it("renders the row as a div", () => {
-      const { container } = render(<RowBase title={TITLE} as="div" />);
+      const { container } = render(<ListRow title={TITLE} as="div" />);
 
       expect(container.firstElementChild?.tagName).toBe("DIV");
       expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
@@ -258,18 +258,18 @@ describe("<RowBase />", () => {
 
   describe("given an empty title", () => {
     it("renders nothing and warns in development", () => {
-      const { container } = render(<RowBase title="  " as="div" />);
+      const { container } = render(<ListRow title="  " as="div" />);
 
       expect(container).toBeEmptyDOMElement();
       expect(warn).toHaveBeenCalledWith(
-        "RowBase: empty title, nothing is rendered.",
+        "ListRow: empty title, nothing is rendered.",
       );
     });
 
     it("does not warn in production", () => {
       vi.stubEnv("DEV", false);
 
-      render(<RowBase title="" as="div" />);
+      render(<ListRow title="" as="div" />);
 
       expect(warn).not.toHaveBeenCalled();
     });
