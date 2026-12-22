@@ -21,11 +21,11 @@ msgstr "(otwiera się w nowej karcie na sejm.gov.pl)"
 #~ msgid "{0} kadencja, obecna"
 #~ msgstr "{0} kadencja, obecna"
 
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:65
+#: src/utils/votes/getVoteLegendItems.ts:38
 msgid "{absent, plural, one {nie głosował} other {nie głosowało}}"
 msgstr "{absent, plural, one {nie głosował} other {nie głosowało}}"
 
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:56
+#: src/utils/votes/getVoteLegendItems.ts:29
 msgid "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
 msgstr "{abstain, plural, one {wstrzymał się} other {wstrzymało się}}"
 
@@ -44,6 +44,14 @@ msgstr "{count, plural, one {# poseł} few {# posłowie} many {# posłów} other
 #: src/components/votings/VoteHero/VoteHero.tsx:63
 msgid "{day}, {time}"
 msgstr "{day}, {time}"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:29
+msgid "{days, plural, one {Po terminie o # dzień} other {Po terminie o # dni}}"
+msgstr "{days, plural, one {Po terminie o # dzień} other {Po terminie o # dni}}"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:20
+msgid "{days, plural, one {Został # dzień} few {Zostały # dni} many {Zostało # dni} other {Zostało # dni}}"
+msgstr "{days, plural, one {Został # dzień} few {Zostały # dni} many {Zostało # dni} other {Zostało # dni}}"
 
 #: src/components/education/EducationQuizCard/EducationQuizCardPills/EducationQuizCardPills.tsx:30
 msgid "{durationMinutes, plural, one {# min} few {# min} many {# min} other {# min}}"
@@ -69,7 +77,7 @@ msgstr "{label}: brak danych"
 msgid "{name}, {part}"
 msgstr "{name}, {part}"
 
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:54
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:48
 msgid "{name}: {yes} za, {no} przeciw, {abstain} wstrzymał się, {absent} nie głosował"
 msgstr "{name}: {yes} za, {no} przeciw, {abstain} wstrzymał się, {absent} nie głosował"
 
@@ -106,7 +114,7 @@ msgid "bez większości 3/5 ustawa nie dochodzi do skutku"
 msgstr "bez większości 3/5 ustawa nie dochodzi do skutku"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:7
+#: src/constants/votes.ts:7
 msgid "vote-badge.null"
 msgstr "brak danych"
 
@@ -115,7 +123,7 @@ msgstr "brak danych"
 #: src/components/shared/Fact/Fact.tsx:132
 #: src/components/shared/ListRowStatus/ListRowStatus.tsx:7
 #: src/components/shared/ReportRow/ReportRow.tsx:57
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:44
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:38
 #: src/components/shared/SplitBar/SplitBar.tsx:95
 #: src/components/shared/Stat/Stat.tsx:43
 #: src/components/shared/TimeChart/TimeChartTable/TimeChartTable.tsx:34
@@ -166,6 +174,10 @@ msgstr "Co to znaczy?"
 #: src/constants/education.ts:22
 msgid "Czytanie"
 msgstr "Czytanie"
+
+#: src/constants/mps.ts:9
+msgid "Debata"
+msgstr "Debata"
 
 #. Deadline of a future bill event, e.g. do 7 lis 2026
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:56
@@ -338,13 +350,13 @@ msgid "Nazwisko Ż–A"
 msgstr "Nazwisko Ż–A"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:16
+#: src/constants/votes.ts:16
 msgid "vote-badge.absent"
 msgstr "Nie głosował"
 
 #: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:19
-msgid "Nie głosował"
-msgstr "Nie głosował"
+#~ msgid "Nie głosował"
+#~ msgstr "Nie głosował"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:46
 msgid "nie głosowało"
@@ -362,6 +374,10 @@ msgstr "Nie znaleziono posłów"
 msgid "Nie znaleziono posłów dla „{query}”"
 msgstr "Nie znaleziono posłów dla „{query}”"
 
+#: src/constants/votes.ts:24
+msgid "Nieobecna"
+msgstr "Nieobecna"
+
 #: src/constants/education.ts:202
 msgid "nieodrzucenie wniosku o odrzucenie oznacza, że ustawa nie dochodzi do skutku"
 msgstr "nieodrzucenie wniosku o odrzucenie oznacza, że ustawa nie dochodzi do skutku"
@@ -369,6 +385,26 @@ msgstr "nieodrzucenie wniosku o odrzucenie oznacza, że ustawa nie dochodzi do s
 #: src/constants/education.ts:241
 msgid "niezgodność całej ustawy oznacza odmowę podpisu"
 msgstr "niezgodność całej ustawy oznacza odmowę podpisu"
+
+#: src/constants/votes.ts:23
+msgid "Obecna"
+msgstr "Obecna"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:26
+msgid "Oczekuje na odpowiedź"
+msgstr "Oczekuje na odpowiedź"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:17
+msgid "Odmowa odpowiedzi"
+msgstr "Odmowa odpowiedzi"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:15
+msgid "Odpowiedź częściowa"
+msgstr "Odpowiedź częściowa"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:13
+msgid "Odpowiedź udzielona"
+msgstr "Odpowiedź udzielona"
 
 #: src/constants/education.ts:160
 msgid "odrzucenie projektu na tym etapie kończy postępowanie"
@@ -410,6 +446,10 @@ msgstr "Omówienie projektu ustawy w Sejmie."
 msgid "orzeczenie o zgodności z Konstytucją zobowiązuje Prezydenta do podpisu"
 msgstr "orzeczenie o zgodności z Konstytucją zobowiązuje Prezydenta do podpisu"
 
+#: src/constants/mps.ts:10
+msgid "Oświadczenie"
+msgstr "Oświadczenie"
+
 #: src/components/shared/ReportRow/ReportRow.tsx:76
 msgid "Oświadczenie (PDF)"
 msgstr "Oświadczenie (PDF)"
@@ -429,6 +469,10 @@ msgstr "pierwsze w tej kadencji"
 #: src/constants/education.ts:259
 msgid "po ponownym uchwaleniu Prezydent podpisuje ustawę w ciągu 7 dni i nie może zawetować jej drugi raz ani skierować do Trybunału"
 msgstr "po ponownym uchwaleniu Prezydent podpisuje ustawę w ciągu 7 dni i nie może zawetować jej drugi raz ani skierować do Trybunału"
+
+#: src/utils/mps/getInterpellationStatusLabel.ts:33
+msgid "Po terminie"
+msgstr "Po terminie"
 
 #: src/constants/education.ts:219
 msgid "podpisać ustawę i zarządzić jej ogłoszenie w Dzienniku Ustaw"
@@ -510,18 +554,18 @@ msgid "propozycję uchwalenia albo odrzucenia"
 msgstr "propozycję uchwalenia albo odrzucenia"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:44
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:50
+#: src/utils/votes/getVoteLegendItems.ts:23
 msgid "przeciw"
 msgstr "przeciw"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:14
+#: src/constants/votes.ts:14
 msgid "vote-badge.no"
 msgstr "Przeciw"
 
 #: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:17
-msgid "Przeciw"
-msgstr "Przeciw"
+#~ msgid "Przeciw"
+#~ msgstr "Przeciw"
 
 #: src/constants/education.ts:223
 msgid "przed podpisem skierować ją do Trybunału Konstytucyjnego"
@@ -539,11 +583,15 @@ msgstr "przyjąć ustawę bez zmian"
 msgid "przyjęte poprawki"
 msgstr "przyjęte poprawki"
 
+#: src/constants/mps.ts:11
+msgid "Pytanie"
+msgstr "Pytanie"
+
 #: src/constants/education.ts:63
 msgid "Rada Ministrów"
 msgstr "Rada Ministrów"
 
-#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:40
+#: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:34
 msgid "Rozkład głosów na sali"
 msgstr "Rozkład głosów na sali"
 
@@ -599,6 +647,10 @@ msgstr "Sortuj:"
 #: src/components/shared/SearchToolbar/SearchToolbar.tsx:39
 msgid "Sortuj: {currentSortLabel}"
 msgstr "Sortuj: {currentSortLabel}"
+
+#: src/constants/mps.ts:12
+msgid "Sprawa formalna"
+msgstr "Sprawa formalna"
 
 #: src/constants/education.ts:115
 msgid "Sprawozdanie komisji zawiera"
@@ -694,13 +746,13 @@ msgid "Wróć"
 msgstr "Wróć"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:15
+#: src/constants/votes.ts:15
 msgid "vote-badge.abstain"
 msgstr "Wstrzymał się"
 
 #: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:18
-msgid "Wstrzymał się"
-msgstr "Wstrzymał się"
+#~ msgid "Wstrzymał się"
+#~ msgstr "Wstrzymał się"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:45
 msgid "wstrzymało się"
@@ -731,18 +783,18 @@ msgid "wystarcza zwykła większość: więcej głosów „za” niż „przeciw
 msgstr "wystarcza zwykła większość: więcej głosów „za” niż „przeciw”"
 
 #: src/components/shared/TimelineEvent/TimelineEvent.tsx:43
-#: src/components/votings/ClubVoteList/ClubVoteList.tsx:44
+#: src/utils/votes/getVoteLegendItems.ts:17
 msgid "za"
 msgstr "za"
 
 #. js-lingui-explicit-id
-#: src/components/shared/VoteBadge/VoteBadge.constants.ts:13
+#: src/constants/votes.ts:13
 msgid "vote-badge.yes"
 msgstr "Za"
 
 #: src/components/shared/SeatGridVotes/SeatGridVotes.tsx:16
-msgid "Za"
-msgstr "Za"
+#~ msgid "Za"
+#~ msgstr "Za"
 
 #: src/components/shared/VoteAxis/VoteAxis.tsx:57
 msgid "Za: {forText}, Przeciw: {againstText}"

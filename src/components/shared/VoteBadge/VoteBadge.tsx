@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react";
 import { VoteIcon } from "@/components/shared/VoteIcon/VoteIcon";
-import { getVoteBadgeLabel, VOTE_BADGE_TEST_ID } from "./VoteBadge.constants";
+import { getVoteLabel } from "@/constants/votes";
+import { VOTE_BADGE_TEST_ID } from "./VoteBadge.constants";
 import type { VoteBadgeProps } from "./VoteBadge.types";
 
 export const VoteBadge = ({ vote, showLabel = true }: VoteBadgeProps) => {
@@ -17,7 +18,7 @@ export const VoteBadge = ({ vote, showLabel = true }: VoteBadgeProps) => {
           showLabel ? "text-base leading-5 text-gi-primary" : "sr-only"
         }
       >
-        {_(getVoteBadgeLabel(vote))}
+        {_(getVoteLabel(vote))}
       </span>
     </span>
   );
