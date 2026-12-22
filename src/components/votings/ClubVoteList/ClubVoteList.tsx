@@ -1,18 +1,16 @@
-import { plural } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react";
 import { useEffect } from "react";
 import { PartyLogo } from "@/components/shared/PartyLogo/PartyLogo";
 import { SplitBarLegend } from "@/components/shared/SplitBarLegend/SplitBarLegend";
-import type { SplitBarLegendItem } from "@/components/shared/SplitBarLegend/SplitBarLegend.types";
 import { VoteSplitBar } from "@/components/shared/VoteSplitBar/VoteSplitBar";
-import { formatGroupedNumber } from "@/utils/number/formatGroupedNumber";
 import { toValidCount } from "@/utils/number/toValidCount";
+import { getVoteLegendItems } from "@/utils/votes/getVoteLegendItems";
 import type { ClubVoteListClub, ClubVoteListProps } from "./ClubVoteList.types";
 
 const hasName = ({ name }: ClubVoteListClub): boolean => name.trim() !== "";
 
 export const ClubVoteList = ({ clubs }: ClubVoteListProps) => {
-  const { t } = useLingui();
+  useLingui();
 
   const rows = clubs.filter(hasName);
   const blankNameCount = clubs.length - rows.length;
@@ -37,38 +35,7 @@ export const ClubVoteList = ({ clubs }: ClubVoteListProps) => {
         const abstain = toValidCount(votes.abstain);
         const absent = toValidCount(votes.absent);
 
-        const legendItems: SplitBarLegendItem[] = [
-          {
-            id: "yes",
-            count: formatGroupedNumber(yes),
-            label: t`za`,
-            tone: "positive",
-          },
-          {
-            id: "no",
-            count: formatGroupedNumber(no),
-            label: t`przeciw`,
-            tone: "negative",
-          },
-          {
-            id: "abstain",
-            count: formatGroupedNumber(abstain),
-            label: plural(abstain, {
-              one: "wstrzymał się",
-              other: "wstrzymało się",
-            }),
-            tone: "caution",
-          },
-          {
-            id: "absent",
-            count: formatGroupedNumber(absent),
-            label: plural(absent, {
-              one: "nie głosował",
-              other: "nie głosowało",
-            }),
-            tone: "neutral",
-          },
-        ];
+        const legendItems = getVoteLegendItems({ yes, no, abstain, absent });
 
         return (
           <li

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PartyLogo } from "@/components/shared/PartyLogo/PartyLogo";
 import { VOTE_ICON_BY_VOTE } from "@/components/shared/VoteIcon/VoteIcon.constants";
-import { VOTES } from "@/constants/votes";
+import { VOTE_LABELS, VOTES } from "@/constants/votes";
 import { toValidCount } from "@/utils/number/toValidCount";
 import {
   LEGEND_TILE_CLASS_NAME,
@@ -11,13 +11,7 @@ import {
 import type { SeatGridVotesProps } from "./SeatGridVotes.types";
 
 export const SeatGridVotes = ({ title, clubs }: SeatGridVotesProps) => {
-  const { t } = useLingui();
-  const voteLabels = {
-    yes: t`Za`,
-    no: t`Przeciw`,
-    abstain: t`Wstrzymał się`,
-    absent: t`Nie głosował`,
-  };
+  const { t, i18n } = useLingui();
 
   const rows = clubs
     .map((club) => ({
@@ -92,7 +86,7 @@ export const SeatGridVotes = ({ title, clubs }: SeatGridVotesProps) => {
                   className={`${LEGEND_TILE_CLASS_NAME} ${VOTE_ICON_BY_VOTE[vote].circleClassName}`}
                 />
                 <span className="text-sm leading-5 text-gi-dark-gray">
-                  {voteLabels[vote]}
+                  {i18n._(VOTE_LABELS[vote])}
                 </span>
               </li>
             ))}
