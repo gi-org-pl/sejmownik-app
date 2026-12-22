@@ -1,32 +1,32 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { render, screen } from "@testing-library/react";
-import { RowBase } from "../RowBase/RowBase";
-import { RowAside } from "./RowAside";
-import type { RowAsideProps } from "./RowAside.types";
+import { ListRow } from "../ListRow/ListRow";
+import { ListRowStatus } from "./ListRowStatus";
+import type { ListRowStatusProps } from "./ListRowStatus.types";
 
 const TEXT = "Za";
 const NOTE = "sprawozdawczyni";
 const ROW_TITLE = "Projekt ustawy o zmianie Kodeksu karnego";
-const ICON_TEST_ID = "row-aside-test-icon";
+const ICON_TEST_ID = "list-row-status-test-icon";
 const ICON = <svg data-testid={ICON_TEST_ID} />;
 const LONG_TEXT = `${"Sprawozdawczyni komisji nadzwyczajnej ".repeat(4)}${"a".repeat(80)}`;
 
-const renderAside = (props: RowAsideProps) =>
+const renderAside = (props: ListRowStatusProps) =>
   render(
     <I18nProvider i18n={i18n}>
-      <RowAside {...props} />
+      <ListRowStatus {...props} />
     </I18nProvider>,
   );
 
-const renderInRow = (props: RowAsideProps) =>
+const renderInRow = (props: ListRowStatusProps) =>
   render(
     <I18nProvider i18n={i18n}>
-      <RowBase as="div" title={ROW_TITLE} end={<RowAside {...props} />} />
+      <ListRow as="div" title={ROW_TITLE} end={<ListRowStatus {...props} />} />
     </I18nProvider>,
   );
 
-describe("<RowAside />", () => {
+describe("<ListRowStatus />", () => {
   describe("given variant icon", () => {
     it("renders the hidden icon and the text", () => {
       const { container } = renderAside({
@@ -82,32 +82,12 @@ describe("<RowAside />", () => {
     });
   });
 
-  describe("given variant value", () => {
-    it("renders the value right-aligned with the note", () => {
-      const { container } = renderAside({
-        variant: "value",
-        text: TEXT,
-        note: NOTE,
-      });
-
-      expect(container.firstElementChild).toHaveClass(
-        "items-end",
-        "text-right",
-      );
-      expect(container.firstElementChild).not.toHaveClass("w-45");
-      expect(screen.getByText(TEXT).nextElementSibling).toBe(
-        screen.getByText(NOTE),
-      );
-    });
-  });
-
   describe("given no note", () => {
-    it.each<RowAsideProps>([
+    it.each<ListRowStatusProps>([
       { variant: "icon", icon: ICON, text: TEXT },
       { variant: "twoLines", text: TEXT },
-      { variant: "value", text: TEXT },
       { variant: "twoLines", text: TEXT, note: "" },
-      { variant: "value", text: TEXT, note: "   " },
+      { variant: "icon", icon: ICON, text: TEXT, note: "   " },
     ])("renders only the first line for %j", (props) => {
       const { container } = renderAside(props);
 
@@ -117,10 +97,9 @@ describe("<RowAside />", () => {
   });
 
   describe("given empty text", () => {
-    it.each<RowAsideProps>([
+    it.each<ListRowStatusProps>([
       { variant: "icon", icon: ICON, text: "" },
       { variant: "twoLines", text: "   " },
-      { variant: "value", text: "" },
     ])('renders "brak danych" for %j', (props) => {
       const { container } = renderAside(props);
 
@@ -137,7 +116,7 @@ describe("<RowAside />", () => {
   });
 
   describe("given a long text", () => {
-    it.each<RowAsideProps>([
+    it.each<ListRowStatusProps>([
       { variant: "icon", icon: ICON, text: LONG_TEXT, note: LONG_TEXT },
       { variant: "twoLines", text: LONG_TEXT, note: LONG_TEXT },
     ])("keeps it in full and wraps it in the fixed width for $variant", (props) => {
@@ -150,26 +129,10 @@ describe("<RowAside />", () => {
     });
   });
 
-  describe("given a long value", () => {
-    it("keeps it in full and wraps it inside the available width", () => {
-      const { container } = renderAside({
-        variant: "value",
-        text: LONG_TEXT,
-        note: LONG_TEXT,
-      });
-
-      expect(container.firstElementChild).toHaveClass("max-w-full");
-      for (const line of screen.getAllByText(LONG_TEXT)) {
-        expect(line).toHaveClass("wrap-anywhere");
-      }
-    });
-  });
-
-  describe("given it is the end of a RowBase", () => {
-    it.each<RowAsideProps>([
+  describe("given it is the end of a ListRow", () => {
+    it.each<ListRowStatusProps>([
       { variant: "icon", icon: ICON, text: TEXT, note: NOTE },
       { variant: "twoLines", text: TEXT, note: NOTE },
-      { variant: "value", text: TEXT, note: NOTE },
     ])("renders the $variant aside after the title", (props) => {
       renderInRow(props);
 
